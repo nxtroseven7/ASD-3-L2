@@ -1,0 +1,83 @@
+---
+title: Exercice 3 — Paramètres pointeurs
+description: Contenu de la liste L = {1, 2, 3} après chaque procédure avec des paramètres I/ et IO/.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Considérer les procédures suivantes, où `Plist` est un pointeur vers un nœud d’une liste d’entiers :
+
+```text
+Procedure modifList1(I/ L :Plist) ;
+Begin
+    While L≠Nil Do
+        L^.Data ← 2*L^.Data ;
+        L ← L^.Next ;
+    Endwhile ;
+End ;
+
+Procedure modifList2(IO/ L :Plist) ;
+Begin
+    While L≠Nil Do
+        L^.Data ← 2*L^.Data ;
+        L ← L^.Next ;
+    Endwhile ;
+End ;
+
+Procedure modifList3(IO/ L :Plist) ;
+Var V :Plist ;
+Begin
+    V ← L ;
+    While V≠Nil Do
+        V^.Data ← 2*V^.Data ;
+        V ← V^.Next ;
+    Endwhile ;
+End ;
+
+Procedure NextList1(I/ L :Plist) ;
+Begin
+    If L≠Nil Then
+        L ← L^.Next ;
+    Endif ;
+End ;
+
+Procedure NextList2(IO/ L :Plist) ;
+Begin
+    If L≠Nil Then
+        L ← L^.Next ;
+    Endif ;
+End ;
+```
+
+Considérer la liste **L** = \{1, 2, 3\}. Donner le contenu de **L** après l’exécution de chacune des
+procédures ci-dessus.
+
+## Solution
+
+<Solution>
+
+`Exercise_3.hpp` contient les cinq procédures en C++. Un paramètre `I/` devient `Node *Head` (la
+procédure reçoit une copie du pointeur) et un paramètre `IO/` devient `Node *&Head` (une référence
+vers le pointeur de l’appelant), sauf `modifList3`, qui reçoit `Node *Head`. Le fichier ne contient
+pas de `main` : chaque ligne du tableau correspond à un appel sur une nouvelle liste
+L = \{1, 2, 3\}.
+
+| Procédure | Liste **L** après l’appel | Explication |
+| :--- | :--- | :--- |
+| `modifList1(Node *Head)` | \{2, 4, 6\} | Seule la copie du pointeur avance, mais les nœuds modifiés sont ceux de l’appelant. L pointe toujours vers le premier nœud. |
+| `modifList2(Node *&Head)` | Nil (vide) | Les valeurs sont doublées et la boucle fait avancer L jusqu’à `nullptr`. Les nœuds \{2, 4, 6\} existent toujours, mais L ne les atteint plus. |
+| `modifList3(Node *Head)` | \{2, 4, 6\} | Le parcours utilise le pointeur local `V`, donc `Head` ne bouge pas. |
+| `NextList1(Node *Head)` | Indéfini : L pointe vers un nœud supprimé | La fonction supprime le premier nœud (`delete V`) et ne déplace que sa copie locale de `Head`. L de l’appelant contient toujours l’adresse du nœud libéré. |
+| `NextList2(Node *&Head)` | \{2, 3\} | Le premier nœud est supprimé et L avance vers le deuxième nœud. |
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_3.hpp" />
+
+Le fichier déclare également la structure `Node` (réutilisée dans [l’exercice 4](/fr/td/series-0/exercise-4/)),
+une procédure `ShowList` pour afficher une liste et `CreatingList` pour en construire une selon la politique FIFO.
+
+</Solution>

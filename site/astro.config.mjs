@@ -29,23 +29,41 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'DSA3 — TD & TP',
+			title: {
+				en: 'DSA3 — TD & TP',
+				fr: 'ASD3 — TD & TP',
+			},
+			defaultLocale: 'root',
+			locales: {
+				root: { label: 'English', lang: 'en' },
+				fr: { label: 'Français', lang: 'fr' },
+			},
 			// The 404 page is src/content/docs/404.md, rendered by the docs route.
 			disable404Route: true,
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Younesidk/ASD-3-L2' }],
-			customCss: ['katex/dist/katex.min.css'],
+			social: [
+				{ icon: 'github', label: 'ASD-3-L2 (nxtroseven7)', href: 'https://github.com/nxtroseven7/ASD-3-L2' },
+				{ icon: 'github', label: 'ASD-3-L2 (Younesidk)', href: 'https://github.com/Younesidk/ASD-3-L2' },
+			],
+			customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
+			components: {
+				// Hides the header search bar on the home page.
+				Search: './src/components/Search.astro',
+				SocialIcons: './src/components/SocialIcons.astro',
+			},
 			sidebar: [
 				{
 					label: 'TD (Tutorials)',
+					translations: { fr: 'TD (Tutoriels)' },
 					items: [
-						{ label: 'Series 0 — Basics revision', items: [{ autogenerate: { directory: 'td/series-0' } }] },
+						{ label: 'Series 0 — Basics revision', translations: { fr: 'Série 0 — Révision des bases' }, items: [{ autogenerate: { directory: 'td/series-0' } }] },
 					],
 				},
 				{
 					label: 'TP (Labs)',
+					translations: { fr: 'TP (Travaux pratiques)' },
 					items: [
-						{ label: 'Lab 2 — Linked lists', items: [{ autogenerate: { directory: 'tp/lab-2' } }] },
-						{ label: 'Lab 4 — Recursion', items: [{ autogenerate: { directory: 'tp/lab-4' } }] },
+						{ label: 'Lab 2 — Linked lists', translations: { fr: 'TP 2 — Listes chaînées' }, items: [{ autogenerate: { directory: 'tp/lab-2' } }] },
+						{ label: 'Lab 4 — Recursion', translations: { fr: 'TP 4 — Récursivité' }, items: [{ autogenerate: { directory: 'tp/lab-4' } }] },
 					],
 				},
 			],

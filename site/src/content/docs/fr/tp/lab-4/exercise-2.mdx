@@ -1,0 +1,31 @@
+---
+title: Exercice 2 — Listes chaînées
+description: Fonctions récursives sur une liste d’entiers — affichage inversé et sommes des K premiers ou derniers éléments.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soit **L** une liste d’entiers ; écrire les fonctions récursives suivantes :
+
+1. Afficher les éléments de **L** dans l’ordre inverse.
+2. Calculer la somme des **K** premiers éléments.
+3. Calculer la somme des **K** derniers éléments.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-2.cpp" />
+
+| Sous-question | Fonction dans `Lab4-2.cpp` |
+| :--- | :--- |
+| 1 | `void DisplaySLL(Node *Head)` |
+| 2 | `int SumFirst(Node *Head, int K)` |
+| 3 | `int SumLast(Node *Head, int K, int Length)`, qui reçoit la longueur de la liste en paramètre |
+
+</Solution>

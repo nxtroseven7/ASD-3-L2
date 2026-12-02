@@ -1,0 +1,36 @@
+---
+title: Exercice 4 — Mots palindromes
+description: Liste de mots, fonction Palindrome, procédure DetachPal et liste ListPal.
+sidebar:
+  order: 4
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soit **L** une liste de mots de longueur maximale 25 caractères.
+
+1. Donner la déclaration de cette liste.
+2. Écrire une fonction **Palindrome** qui vérifie si un mot donné est un palindrome.
+3. Écrire une procédure **DetachPal** qui retourne l’adresse du premier mot palindrome de la liste **L** et le retire de la liste sans le **supprimer**.
+4. À l’aide de **DetachPal**, écrire une procédure **ListPal** qui crée une liste **LP** contenant tous les mots palindromes de **L**, dans l’ordre inverse de leur apparition dans **L** (**sans créer une nouvelle liste**).
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_4.cpp" />
+
+| Sous-question | Réponse |
+| :--- | :--- |
+| 1. Déclaration | `struct Node` (champs `Data`, `Word`, `next`), déclaré dans `Exercise_3.hpp` et inclus au début du fichier. Voir [l’exercice 3](/fr/td/series-0/exercise-3/). |
+| 2. **Palindrome** | `bool Palindrome(string Word1)` |
+| 3. **DetachPal** | `Node *DetachPal(Node *Head)` : retourne le nœud détaché, ou `nullptr` s’il n’y a aucun palindrome. |
+| 4. **ListPal** | `void ListPal(Node *&Head, Node *&NewHead)` : `NewHead` est la liste **LP**, construite en insérant chaque nœud détaché en tête. |
+
+`main` construit la liste avec `CreatingList` de `Exercise_3.hpp`, appelle `ListPal`, puis affiche
+la liste restante et la liste des palindromes.
+
+</Solution>

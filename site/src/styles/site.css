@@ -1,0 +1,269 @@
+:root {
+	--sl-color-accent-low: hsl(166, 52%, 19%);
+	--sl-color-accent: hsl(166, 76%, 46%);
+	--sl-color-accent-high: hsl(166, 65%, 78%);
+	--sl-color-bg: hsl(224, 18%, 8%);
+	--sl-color-bg-nav: hsla(224, 18%, 10%, 0.92);
+	--sl-color-bg-sidebar: hsl(224, 16%, 10%);
+	--sl-color-hairline-light: hsla(224, 20%, 72%, 0.18);
+	--sl-color-hairline: hsla(224, 20%, 72%, 0.11);
+	--sl-color-hairline-shade: hsla(224, 30%, 4%, 0.65);
+	--sl-shadow-sm: 0 2px 8px hsla(224, 30%, 3%, 0.16);
+	--sl-shadow-md: 0 14px 36px hsla(224, 30%, 3%, 0.2);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(166, 50%, 91%);
+	--sl-color-accent: hsl(166, 68%, 31%);
+	--sl-color-accent-high: hsl(166, 68%, 20%);
+	--sl-color-bg: hsl(210, 30%, 98%);
+	--sl-color-bg-nav: hsla(210, 30%, 98%, 0.9);
+	--sl-color-bg-sidebar: hsl(210, 24%, 96%);
+	--sl-color-hairline-light: hsla(224, 20%, 32%, 0.17);
+	--sl-color-hairline: hsla(224, 20%, 32%, 0.1);
+	--sl-color-hairline-shade: hsla(224, 30%, 40%, 0.12);
+	--sl-shadow-sm: 0 2px 8px hsla(224, 30%, 30%, 0.06);
+	--sl-shadow-md: 0 14px 36px hsla(224, 30%, 30%, 0.09);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background-image: radial-gradient(ellipse at 70% 0%, hsla(166, 45%, 40%, 0.07), transparent 34rem);
+}
+
+.header {
+	backdrop-filter: blur(16px);
+}
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	animation: page-enter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero::before {
+	position: absolute;
+	z-index: -1;
+	inset: 10% 12%;
+	border-radius: 50%;
+	background: radial-gradient(ellipse, hsla(166, 75%, 40%, 0.12), transparent 68%);
+	content: '';
+	filter: blur(24px);
+	animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.hero h1 {
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+
+.hero .tagline {
+	max-width: 58ch;
+	line-height: 1.7;
+	text-wrap: pretty;
+}
+
+.hero .actions {
+	gap: 0.8rem;
+}
+
+.hero .action {
+	border-radius: 0.8rem;
+	transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.hero .action:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--sl-shadow-md);
+}
+
+.sl-link-card {
+	min-height: 7rem;
+	overflow: hidden;
+	border-color: var(--sl-color-hairline-light);
+	border-radius: 0.9rem;
+	background: color-mix(in srgb, var(--sl-color-bg) 92%, var(--sl-color-accent-low));
+	transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.sl-link-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--sl-color-accent);
+	box-shadow: var(--sl-shadow-md);
+}
+
+.sl-link-card .icon {
+	transition: transform 200ms ease, color 200ms ease;
+}
+
+.sl-link-card:hover .icon {
+	transform: translateX(3px);
+	color: var(--sl-color-accent);
+}
+
+.sl-markdown-content {
+	animation: page-enter 450ms ease-out both;
+}
+
+.sl-markdown-content h1 {
+	letter-spacing: -0.035em;
+}
+
+.sl-markdown-content h2 {
+	margin-top: 2.4rem;
+	padding-bottom: 0.55rem;
+	border-bottom-color: var(--sl-color-hairline-light);
+	letter-spacing: -0.025em;
+}
+
+.sl-markdown-content > p,
+.sl-markdown-content > ol,
+.sl-markdown-content > ul {
+	line-height: 1.8;
+}
+
+.sl-markdown-content a:not(.sl-link-card a) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: color 160ms ease;
+}
+
+.sl-markdown-content :not(pre) > code {
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.4rem;
+	padding: 0.12em 0.4em;
+	color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content .expressive-code,
+.sl-markdown-content pre {
+	margin-block: 1.35rem;
+	border-radius: 0.8rem;
+	box-shadow: var(--sl-shadow-sm);
+}
+
+.sl-markdown-content table {
+	display: block;
+	width: 100%;
+	overflow-x: auto;
+	border-spacing: 0;
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.75rem;
+	box-shadow: var(--sl-shadow-sm);
+}
+
+.sl-markdown-content th {
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content :is(th, td) {
+	padding: 0.75rem 1rem;
+	border-color: var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content tr:nth-child(even) {
+	background: color-mix(in srgb, var(--sl-color-bg-sidebar) 75%, transparent);
+}
+
+.sl-markdown-content blockquote {
+	border-radius: 0 0.7rem 0.7rem 0;
+	background: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
+}
+
+.solution {
+	overflow: hidden;
+	border-color: var(--sl-color-hairline-light);
+	border-radius: 0.8rem;
+	background: color-mix(in srgb, var(--sl-color-bg-sidebar) 72%, transparent);
+	transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.solution:hover,
+.solution[open] {
+	border-color: color-mix(in srgb, var(--sl-color-accent) 60%, var(--sl-color-hairline-light));
+	box-shadow: var(--sl-shadow-sm);
+}
+
+.solution > summary {
+	padding: 0.9rem 1.1rem;
+	transition: background-color 160ms ease;
+}
+
+.solution > summary:hover {
+	background: color-mix(in srgb, var(--sl-color-accent-low) 45%, transparent);
+}
+
+.solution[open] > summary {
+	border-bottom-color: var(--sl-color-hairline-light);
+}
+
+.solution-body {
+	padding: 0.25rem clamp(0.8rem, 3vw, 1.3rem) 1rem;
+}
+
+@media (min-width: 72rem) {
+	[data-has-sidebar][data-has-toc] {
+		--sl-toc-width: 14rem;
+	}
+
+	[data-has-toc] .right-sidebar-container {
+		width: var(--sl-toc-width);
+	}
+
+	[data-has-sidebar][data-has-toc] .main-pane {
+		width: min(
+			calc(100% - var(--sl-toc-width)),
+			calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-toc-width)) / 2)
+		);
+	}
+
+	.right-sidebar-panel .sl-container {
+		width: calc(var(--sl-toc-width) - 2 * var(--sl-sidebar-pad-x));
+		max-width: calc(var(--sl-toc-width) - 2 * var(--sl-sidebar-pad-x));
+	}
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 3px;
+}
+
+@keyframes page-enter {
+	from {
+		opacity: 0;
+		transform: translateY(0.55rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes ambient-drift {
+	from {
+		transform: translate3d(-1.5%, -2%, 0) scale(0.95);
+	}
+	to {
+		transform: translate3d(1.5%, 2%, 0) scale(1.08);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

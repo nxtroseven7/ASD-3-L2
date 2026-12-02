@@ -1,0 +1,42 @@
+---
+title: ASD3 — TD & TP
+description: Questions et solutions des tutoriels et travaux pratiques d’ASD3, L2 Informatique, ESST.
+template: splash
+hero:
+  tagline: Un espace clair et organisé pour les tutoriels et travaux pratiques d’ASD3. Consultez chaque énoncé, puis affichez sa solution quand vous le souhaitez.
+  actions:
+    - text: Commencer par la série 0
+      link: /fr/td/series-0/
+      icon: right-arrow
+    - text: Voir sur GitHub
+      link: https://github.com/Younesidk/ASD-3-L2
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## TD (Tutoriels)
+
+<CardGrid>
+	<LinkCard
+		title="Série 0 — Révisions des bases algorithmiques"
+		description="Racine cubique, tableaux, pointeurs et listes de mots. 4 exercices."
+		href="/fr/td/series-0/"
+	/>
+</CardGrid>
+
+## TP (Travaux pratiques)
+
+<CardGrid>
+	<LinkCard
+		title="TP 2 — Listes chaînées"
+		description="Listes simplement chaînées, doublement chaînées et circulaires. 3 exercices."
+		href="/fr/tp/lab-2/"
+	/>
+	<LinkCard
+		title="TP 4 — Récursivité"
+		description="Récursivité sur les entiers, les listes chaînées et les piles. 3 exercices."
+		href="/fr/tp/lab-4/"
+	/>
+</CardGrid>

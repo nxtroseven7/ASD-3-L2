@@ -1,0 +1,38 @@
+---
+title: Exercice 1 — Racine cubique
+description: Calcul itératif de la racine cubique d’un réel A ≥ 0.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Pour calculer la racine cubique d’un réel $A \ge 0$, on peut utiliser la méthode itérative suivante :
+on choisit une valeur initiale $x_1 = A/3$, puis on calcule les termes successifs $x_2, x_3, \ldots$
+de la suite définie par :
+
+$$
+x_{n+1} = \frac{2x_n + \dfrac{A}{x_n^2}}{3}
+$$
+
+Après chaque itération, on compare $x_{n+1}$ à $x_n$ et on arrête le processus lorsque
+$|x_{n+1} - x_n| < 10^{-6}$. Dans ce cas, $x_n$ représente la racine cubique de $A$. Écrire un
+algorithme qui calcule la racine cubique d’un réel $A$ à l’aide de la méthode décrite.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_1.cpp" />
+
+| Énoncé | Dans `Exercise_1.cpp` |
+| :--- | :--- |
+| $A \ge 0$ | La boucle de saisie `do … while (A < 0)` ; le cas $A = 0$ est traité directement. |
+| $x_1 = A/3$ | `x_new = A / 3.0` |
+| $x_{n+1} = \left(2x_n + A/x_n^2\right)/3$ | `x_new = ((2 * x_old) + (A / (x_old * x_old))) / 3.0` |
+| Arrêter lorsque $\lvert x_{n+1} - x_n\rvert < 10^{-6}$ | La boucle continue tant que `fabs(x_new - x_old) >= 0.000001`. |
+
+</Solution>

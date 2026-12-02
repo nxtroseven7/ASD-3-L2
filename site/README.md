@@ -6,6 +6,11 @@ repository: one page per exercise, with the question first and the solution code
 The solution code is read at build time from the original files in `../TD Exercices/` and
 `../TP Exercices/`, so the site always shows their current contents.
 
+The home page links to each tutorial and lab, and the GitHub icon in the header opens a menu to
+choose between `nxtroseven7/ASD-3-L2` and `Younesidk/ASD-3-L2`. The header language selector switches
+between English (`DSA3`) and French (`ASD3`). Shared styling includes reduced-motion-aware
+animations and polished exercise pages.
+
 ## Commands (run inside `site/`)
 
 | Command | Action |

@@ -1,0 +1,35 @@
+---
+title: Exercice 2 — DLL
+description: Liste doublement chaînée — création FIFO, affichage, suppression, rotation à droite et test de suffixe.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+1. Écrire une fonction **CreateFifoDLL** qui crée une liste doublement chaînée de **n** entiers aléatoires selon la politique FIFO.
+2. Écrire une fonction **DisplayDLL** qui affiche les éléments d’une DLL.
+3. Écrire une fonction **DeleteValueDLL** qui supprime une valeur précise **V** d’une DLL.
+4. Écrire une procédure **RightRotation** qui décale les éléments d’une DLL d’une position vers la droite et replace le dernier élément en tête de liste.
+5. Écrire une fonction **isSuffix** qui vérifie si une liste L1 est un suffixe d’une autre liste L2.
+6. Écrire un programme qui utilise toutes les fonctions précédentes.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main2.c" />
+
+| Sous-question | Fonction dans `main2.c` |
+| :--- | :--- |
+| 1 | `DNode* CreateFifoDLL(int n)` |
+| 2 | `void DisplayDLL(DNode* H)` |
+| 3 | `void DeleteValueDLL(DNode** H, int V)` |
+| 4 | `void RightRotation(DNode** H)` |
+| 5 | `int isSuffix(DNode* L1, DNode* L2)` (retourne 1 ou 0) |
+| 6 | `int main()` |
+
+</Solution>

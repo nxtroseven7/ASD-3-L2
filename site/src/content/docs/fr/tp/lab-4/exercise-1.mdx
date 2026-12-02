@@ -1,0 +1,33 @@
+---
+title: Exercice 1 — Entiers
+description: Fonctions récursives sur les entiers — chiffres pairs, conversion binaire-décimal, PGCD et PPCM.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Écrire les fonctions récursives suivantes :
+
+1. Afficher les chiffres pairs d’un entier **n**, de droite à gauche.
+2. Convertir un nombre binaire en son équivalent décimal.
+3. Calculer le **PGCD** de deux entiers positifs.
+4. Calculer le **PPCM** de deux entiers positifs.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-1.cpp" />
+
+| Sous-question | Fonction dans `Lab4-1.cpp` |
+| :--- | :--- |
+| 1 | `void DisplayReverse(int n)` |
+| 2 | `int BinaryToDecimal(int n)` (le nombre binaire est représenté par un entier décimal, par exemple `101`) |
+| 3 | `int GCD(int A, int B)` (par soustractions), et une deuxième version `int GCD2(int A, int B)` (par reste) |
+| 4 | `int LCM(int A, int B)`, qui utilise `GCD` |
+
+</Solution>

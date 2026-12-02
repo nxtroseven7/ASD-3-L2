@@ -1,0 +1,25 @@
+---
+title: Exercice 2 — Suppression des valeurs nulles
+description: Supprimer toutes les valeurs nulles d’un tableau à une dimension de N ≤ 100 entiers.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soit `T` un tableau à une dimension contenant `N` entiers (avec `N ≤ 100`). Écrire un algorithme
+qui supprime toutes les valeurs nulles du tableau `T`.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_2.cpp" />
+
+La boucle `while (j != N)` parcourt chaque élément avec `j` et copie chaque valeur non nulle à la
+position `i` ; la nouvelle taille devient `N = i`.
+
+</Solution>

@@ -1,0 +1,37 @@
+---
+title: Exercice 1 — SLL
+description: Liste simplement chaînée — création LIFO/FIFO, affichage, suppression d’une valeur et des doublons, test de préfixe.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+1. Écrire une fonction **CreateLifoSLL** qui crée une liste simplement chaînée de **n** entiers aléatoires selon la politique LIFO.
+2. Écrire une fonction **CreateFifoSLL** qui crée une liste simplement chaînée de **n** entiers aléatoires selon la politique FIFO.
+3. Écrire une fonction **DisplaySLL** qui affiche les éléments d’une SLL.
+4. Écrire une fonction **DeleteValueSLL** qui supprime une valeur précise **V** d’une SLL.
+5. Écrire une fonction **DeleteDuplicate** qui supprime toutes les valeurs en double (une seule occurrence de chaque valeur est conservée).
+6. Écrire une fonction **isPrefix** qui vérifie si une liste L1 est un préfixe d’une autre liste L2.
+7. Écrire un programme qui utilise toutes les fonctions précédentes.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main.c" />
+
+| Sous-question | Fonction dans `main.c` |
+| :--- | :--- |
+| 1 | `Node* CreateLifoSLL(int n)` |
+| 2 | `Node* CreateFifoSLL(int n)` |
+| 3 | `void DisplaySLL(Node* H)` |
+| 4 | `void DeleteValueSLL(Node** H, int V)` |
+| 5 | `void DeleteDuplicate(Node* H)` |
+| 6 | `int isPrefix(Node* L1, Node* L2)` (retourne 1 ou 0) |
+| 7 | `int main()` |
+
+</Solution>

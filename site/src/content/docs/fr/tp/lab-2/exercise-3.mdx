@@ -1,0 +1,43 @@
+---
+title: Exercice 3 — CLL
+description: Liste chaînée circulaire — évolution d’un mot formé des lettres A, B et C.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+On veut construire un mot à partir des trois lettres A, B et C en respectant les règles suivantes :
+au début (à l’étape 0), le mot est réduit à A. À chaque étape, le mot évolue ainsi :
+
+- **A** est remplacé par **B A C** ;
+- **B** est remplacé par **C A B** ;
+- **C** est supprimé.
+
+**Exemple :**
+
+| Étape 0 | Étape 1 | Étape 2 | Étape 3 | |
+| :---: | :---: | :---: | :---: | :---: |
+| A | BAC | CAB BAC | BAC CAB CAB BAC | … |
+
+On veut déterminer le mot à une étape donnée ***n*** à l’aide d’une liste chaînée circulaire dont
+chaque nœud contient une lettre (A, B ou C).
+
+1. Écrire une procédure **DisplayCLL** pour afficher les éléments de cette liste.
+2. Écrire un programme qui suit l’évolution du mot et affiche le mot obtenu à chaque étape.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main3.c" />
+
+| Sous-question | Réponse |
+| :--- | :--- |
+| 1 | `void DisplayCLL(CNode* H)` |
+| 2 | `int main()`, qui appelle `CNode* NextStep(CNode* H)` pour construire le mot de l’étape suivante et `FreeCLL` pour libérer la liste précédente. Le programme exécute `steps = 3` étapes. |
+
+</Solution>

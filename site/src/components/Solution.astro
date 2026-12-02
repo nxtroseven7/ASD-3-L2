@@ -12,12 +12,13 @@
  *
  * </Solution>
  */
+const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 ---
 
 <details class="solution">
 	<summary>
-		<span class="when-closed">Show solution</span>
-		<span class="when-open">Hide solution</span>
+		<span class="when-closed">{isFrench ? 'Afficher la solution' : 'Show solution'}</span>
+		<span class="when-open">{isFrench ? 'Masquer la solution' : 'Hide solution'}</span>
 	</summary>
 	<div class="solution-body">
 		<slot />

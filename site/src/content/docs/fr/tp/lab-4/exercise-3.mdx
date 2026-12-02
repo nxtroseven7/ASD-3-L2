@@ -1,0 +1,34 @@
+---
+title: Exercice 3 — Piles
+description: Procédures récursives InsertBottom et ReverseStack sur une pile d’entiers.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soit **S** une pile d’entiers :
+
+1. Écrire une procédure **récursive** **InsertBottom** qui insère une valeur **V** au bas de la pile.
+2. À l’aide de **InsertBottom**, écrire une procédure **récursive** **ReverseStack** qui inverse les éléments de la pile.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-3.c" />
+
+| Sous-question | Procédure dans `Lab4-3.c` |
+| :--- | :--- |
+| 1 | `void InsertBottom(Stack *S, TypeElm V)` |
+| 2 | `void ReverseStack(Stack *S)` |
+
+**Bibliothèque auxiliaire.** `Lab4-3.c` inclut la bibliothèque de piles et files ci-dessous, qui
+fournit `Stack`, `TypeElm`, `InitStack`, `Push`, `Pop` et `isSEmpty`.
+
+<SolutionFile file="TP Exercices/TP Lab 4/LibStackQueue.c" />
+
+</Solution>
