@@ -11,6 +11,7 @@ const outDir = fileURLToPath(new URL('../public/subjects/', import.meta.url));
 const subjects: Record<string, string> = {
 	'TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf': 'td-series-0.pdf',
 	'TP Exercices/TP Lab 2/Lab-2.pdf': 'tp-lab-2.pdf',
+	'TP Exercices/TP Lab 3/Lab-3.pdf': 'tp-lab-3.pdf',
 	'TP Exercices/TP Lab 4/Lab-4.pdf': 'tp-lab-4.pdf',
 };
 

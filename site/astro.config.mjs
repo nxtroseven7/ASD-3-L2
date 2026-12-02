@@ -63,6 +63,7 @@ export default defineConfig({
 					translations: { fr: 'TP (Travaux pratiques)' },
 					items: [
 						{ label: 'Lab 2 — Linked lists', translations: { fr: 'TP 2 — Listes chaînées' }, items: [{ autogenerate: { directory: 'tp/lab-2' } }] },
+						{ label: 'Lab 3 — Stacks and queues', translations: { fr: 'TP 3 — Piles et files' }, items: [{ autogenerate: { directory: 'tp/lab-3' } }] },
 						{ label: 'Lab 4 — Recursion', translations: { fr: 'TP 4 — Récursivité' }, items: [{ autogenerate: { directory: 'tp/lab-4' } }] },
 					],
 				},
