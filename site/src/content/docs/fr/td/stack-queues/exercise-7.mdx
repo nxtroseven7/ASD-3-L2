@@ -5,11 +5,29 @@ sidebar:
   order: 7
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Inversez les K premiers éléments ou les K derniers éléments d’une file à l’aide d’une pile auxiliaire.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Soit `Q` une file d’entiers :
+
+1. Écrire une procédure itérative `ReverseFK` qui inverse les `K` premiers éléments (`K > 1`), puis donner ses complexités au meilleur et au pire cas.
+2. Écrire une procédure itérative `ReverseLK` qui inverse les `K` derniers éléments (`K > 1`), puis donner ses complexités au meilleur et au pire cas.
+
+## Solution
+
+<Solution>
+
+**Idée.** Pour les `K` premiers éléments, les placer dans une pile puis les dépiler dans une file temporaire avant d’ajouter le reste. Pour les `K` derniers, compter d’abord les éléments, mettre le préfixe de côté, puis utiliser une pile pour inverser le segment final avant de reconstruire la file.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo7.algo" />
-</details>
+
+<Complexity>
+
+Pour une file non vide de `n` éléments et `K > 1`, les deux procédures prennent **Θ(n)** au meilleur et au pire cas et utilisent **O(n)** d’espace auxiliaire. `ReverseLK` limite `K` à `n` si nécessaire.
+
+</Complexity>
+
+</Solution>

@@ -5,11 +5,28 @@ sidebar:
   order: 2
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Use two stacks to reorganize an integer array by separating its even and odd values.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Let `A` be an array of `n` integers, where `n ≤ 100`. Move the even numbers to the beginning of the array, preserving their original order, then place the odd numbers in reverse order.
+
+Example: `[2, 5, 4, 6, 7, 1, 9, 3, 12, 15, 17, 0]` becomes `[2, 4, 6, 12, 0, 17, 15, 3, 9, 1, 7, 5]`.
+
+## Solution
+
+<Solution>
+
+**Idea.** Push even values onto one stack and odd values onto another. Transfer the even stack onto the odd stack, then pop the combined stack back into the array. This preserves the evens' order and reverses the odds.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo2.algo" />
-</details>
+
+<Complexity>
+
+The algorithm takes **O(n)** time and uses **O(n)** auxiliary space for the two stacks.
+
+</Complexity>
+
+</Solution>

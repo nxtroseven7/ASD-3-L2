@@ -5,12 +5,32 @@ sidebar:
   order: 1
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Pratiquez les opérations courantes sur une pile : afficher ses éléments, compter les occurrences,
-supprimer les multiples, insérer une valeur dans l’ordre et inverser la pile.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Écrire les fonctions suivantes pour une pile `S` et donner la complexité de chacune :
+
+1. `DisplayStackRev(S)` affiche les éléments de `S` dans l’ordre inverse.
+2. `Occurrence(S, val)` compte les occurrences de `val` dans `S`.
+3. `DeleteMul(S, val)` supprime de `S` tous les multiples de `val`.
+4. `Insert(S, val)` insère `val` dans `S`, triée par ordre croissant.
+5. `ReverseStack(S)` inverse le contenu de `S`.
+
+## Solution
+
+<Solution>
+
+**Idée.** Des piles temporaires permettent de parcourir les éléments dans l’ordre nécessaire. Les éléments sont remis dans la pile d’origine lorsqu’elle doit être préservée; la suppression et l’insertion reconstruisent la pile avec le contenu demandé.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo1.algo" />
-</details>
+
+<Complexity>
+
+Chaque fonction prend **O(n)** en temps et utilise **O(n)** d’espace auxiliaire au pire, où `n` est le nombre d’éléments de la pile.
+
+</Complexity>
+
+</Solution>

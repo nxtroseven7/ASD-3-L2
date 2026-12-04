@@ -5,6 +5,7 @@ Var
     c, x : Character
     Valid : Boolean
 Begin
+
     InitStack(S);
     Valid <- True;
     i <- 1;
@@ -33,5 +34,7 @@ Begin
     If (NOT isSEmpty(S)) Then
         Valid <- False;
     EndIf;
+
     Return Valid;
+
 End;

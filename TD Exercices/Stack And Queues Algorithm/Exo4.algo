@@ -4,9 +4,11 @@ Var
     x1, x2 : Integer
     Valid : Boolean
 Begin
+
     Valid <- True;
     InitStack(R1);
     InitStack(R2);
+
     While (NOT isSEmpty(S1) AND NOT isSEmpty(S2) AND Valid) Do
         If (Top(S1) <> Top(S2)) Then
             Valid <- False;
@@ -28,7 +30,9 @@ Begin
         Pop(R2, x2);
         Push(S2, x2);
     EndWhile;
+
     Return Valid;
+
 End;
 
 Algorithm Exo4_2
@@ -37,6 +41,7 @@ Var
     x1, x2, n, m, i : Integer
     Valid : Boolean
 Begin
+
     InitQueue(T1);
     InitQueue(T2);
 
@@ -46,6 +51,7 @@ Begin
     EndFor;
 
     Valid <- True;
+
     While (NOT isQEmpty(Q1) AND NOT isQEmpty(Q2) AND Valid) Do
         If (Head(Q1) <> Head(Q2)) Then
             Valid <- False;
@@ -65,6 +71,7 @@ Begin
         Dequeue(Q1, x1);
         Enqueue(T1, x1);
     EndWhile;
+
     While (NOT isQEmpty(Q2)) Do
         Dequeue(Q2, x2);
         Enqueue(T2, x2);
@@ -74,6 +81,7 @@ Begin
         Dequeue(T1, x1);
         Enqueue(Q1, x1);
     EndWhile;
+
     While (NOT isQEmpty(T2)) Do
         Dequeue(T2, x2);
         Enqueue(Q2, x2);
@@ -84,4 +92,5 @@ Begin
     Else
         Write("Q2 is not a suffix of Q1");
     EndIf;
+
 End;

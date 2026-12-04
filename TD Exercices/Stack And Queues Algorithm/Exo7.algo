@@ -4,8 +4,10 @@ Var
     x : Integer
     R : Queue
 Begin
+
     InitStack(S);
     InitQueue(R);
+
     While (NOT isQEmpty(Q) AND K <> 0) Do
         Dequeue(Q, x);
         Push(S, x);
@@ -22,6 +24,7 @@ Begin
         Enqueue(R, x);
     EndWhile;
     Q <- R;
+
 End;
 
 Procedure ReverseLK(IO/ Q : Queue, K : Integer)
@@ -30,9 +33,11 @@ Var
     T : Queue
     S : Stack
 Begin
+
     InitQueue(T);
     InitStack(S);
     n <- 0;
+
     While (NOT isQEmpty(Q)) Do
         Dequeue(Q, x);
         Enqueue(T, x);
@@ -63,4 +68,5 @@ Begin
         Enqueue(T, x);
     EndWhile;
     Q <- T;
+
 End;

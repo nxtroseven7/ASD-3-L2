@@ -4,6 +4,7 @@ Var
     n, x, i : Integer
     S, R : Stack
 Begin
+
     InitStack(S);
     InitStack(R);
 
@@ -21,9 +22,11 @@ Begin
     EndWhile;
 
     i <- 1;
+
     While (NOT isSEmpty(R)) Do
         Pop(R, x);
         A[i] <- x;
         i <- i + 1;
     EndWhile;
+
 End;

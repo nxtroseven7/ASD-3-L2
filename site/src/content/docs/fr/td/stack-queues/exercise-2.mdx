@@ -5,11 +5,28 @@ sidebar:
   order: 2
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Utilisez deux piles pour réorganiser un tableau d’entiers en séparant ses valeurs paires et impaires.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Soit `A` un tableau de `n` entiers, avec `n ≤ 100`. Placer les nombres pairs au début du tableau en conservant leur ordre initial, puis placer les nombres impairs dans l’ordre inverse.
+
+Exemple : `[2, 5, 4, 6, 7, 1, 9, 3, 12, 15, 17, 0]` devient `[2, 4, 6, 12, 0, 17, 15, 3, 9, 1, 7, 5]`.
+
+## Solution
+
+<Solution>
+
+**Idée.** Empiler les valeurs paires dans une pile et les valeurs impaires dans une autre. Transférer la pile des valeurs paires sur celle des impaires, puis dépiler l’ensemble dans le tableau. L’ordre des nombres pairs est ainsi conservé et celui des impairs est inversé.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo2.algo" />
-</details>
+
+<Complexity>
+
+L’algorithme prend **O(n)** en temps et utilise **O(n)** d’espace auxiliaire pour les deux piles.
+
+</Complexity>
+
+</Solution>

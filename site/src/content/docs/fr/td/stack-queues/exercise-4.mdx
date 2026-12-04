@@ -5,12 +5,28 @@ sidebar:
   order: 4
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Vérifiez si une pile est un préfixe d’une autre, puis si une file est un suffixe d’une autre.
-Restaurez les structures après la comparaison.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+1. Soient `SA` et `SB` deux piles d’entiers. Écrire une fonction itérative `IsPrefix` qui vérifie si `SA` est un préfixe de `SB` (autrement dit, si `SB` commence par `SA`).
+2. Créer deux files `QA` et `QB` de tailles `n` et `m`. Vérifier si `QA` est un suffixe de `QB` (autrement dit, si `QB` se termine par `QA`).
+3. Donner la fonction de temps en fonction des tailles des files, puis sa complexité asymptotique.
+
+## Solution
+
+<Solution>
+
+**Idée.** Comparer les sommets des piles jusqu’à une différence ou jusqu’à épuiser la pile la plus courte, en stockant temporairement les éléments égaux pour restaurer les deux piles. Pour les files, déplacer le préfixe de la file la plus longue vers une structure temporaire, comparer les éléments restants, puis restaurer les deux files. Dans le pseudo-code fourni, utiliser `Q1 = QB` et `Q2 = QA`.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo4.algo" />
-</details>
+
+<Complexity>
+
+Pour des piles de tailles `a` et `b`, `IsPrefix` prend **O(min(a, b))** en temps et **O(min(a, b))** d’espace auxiliaire. Pour des files de tailles `n` et `m`, le test prend **O(n + m)** en temps et **O(n + m)** d’espace auxiliaire.
+
+</Complexity>
+
+</Solution>

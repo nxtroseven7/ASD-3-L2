@@ -5,12 +5,29 @@ sidebar:
   order: 7
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Reverse either the first K elements or the last K elements of a queue, using an auxiliary
-stack to reorder the selected segment.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Let `Q` be a queue of integers:
+
+1. Write an iterative procedure `ReverseFK` that reverses the first `K` elements (`K > 1`), then give its best- and worst-case complexity.
+2. Write an iterative procedure `ReverseLK` that reverses the last `K` elements (`K > 1`), then give its best- and worst-case complexity.
+
+## Solution
+
+<Solution>
+
+**Idea.** For the first `K` values, move them to a stack and pop them into a temporary queue before appending the untouched remainder. For the last `K`, first count the queue, move the prefix aside, then use a stack to reverse the final segment before rebuilding the queue.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo7.algo" />
-</details>
+
+<Complexity>
+
+For a nonempty queue of `n` elements and `K > 1`, both procedures take **Θ(n)** time in the best and worst cases and use **O(n)** auxiliary space. `ReverseLK` caps `K` at `n` when necessary.
+
+</Complexity>
+
+</Solution>

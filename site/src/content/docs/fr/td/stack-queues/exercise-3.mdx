@@ -5,12 +5,26 @@ sidebar:
   order: 3
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Utilisez une pile pour vérifier que chaque parenthèse, crochet et accolade ouvrant dans une chaîne
-possède un délimiteur fermant correspondant dans le bon ordre.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Étant donnée une chaîne contenant uniquement `(`, `)`, `[`, `]`, `{` et `}`, écrire une fonction qui vérifie que chaque délimiteur ouvrant a un délimiteur fermant correspondant et que l’imbrication est correcte.
+
+## Solution
+
+<Solution>
+
+**Idée.** Empiler chaque délimiteur ouvrant. Pour chaque délimiteur fermant, dépiler le dernier ouvrant et vérifier que la paire correspond. La séquence est invalide si un fermant n’a pas d’ouvrant, si une paire ne correspond pas ou s’il reste des ouvrants à la fin.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo3.algo" />
-</details>
+
+<Complexity>
+
+Pour une chaîne de longueur `n`, la fonction prend **O(n)** en temps et utilise **O(n)** d’espace auxiliaire au pire.
+
+</Complexity>
+
+</Solution>

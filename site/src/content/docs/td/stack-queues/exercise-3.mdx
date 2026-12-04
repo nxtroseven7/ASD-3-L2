@@ -5,12 +5,26 @@ sidebar:
   order: 3
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Use a stack to determine whether every opening parenthesis, bracket, and brace in a string
-has a matching closing delimiter in the correct order.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Given a string containing only `(`, `)`, `[`, `]`, `{`, and `}`, write a function that checks whether all opening brackets have matching closing brackets and that the brackets are correctly nested.
+
+## Solution
+
+<Solution>
+
+**Idea.** Push each opening bracket onto a stack. For every closing bracket, pop the most recent opening bracket and check that the pair matches. The sequence is invalid if a closing bracket has no opener, a pair does not match, or openers remain at the end.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo3.algo" />
-</details>
+
+<Complexity>
+
+For a string of length `n`, the function takes **O(n)** time and uses **O(n)** auxiliary space in the worst case.
+
+</Complexity>
+
+</Solution>

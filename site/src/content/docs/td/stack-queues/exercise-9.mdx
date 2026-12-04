@@ -5,12 +5,28 @@ sidebar:
   order: 9
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Build a sorted queue by inserting each value into its correct position. Compare the iterative
-sorting procedure with its recursive variant.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+1. Let `A` be a queue sorted in descending order from head to tail. Write `InsertSort` to insert a value `V` into `A`.
+2. Use `InsertSort` to write `SortQueue`, which sorts a queue `Q` in descending order from head to tail.
+3. Give and justify the asymptotic complexity of `SortQueue`.
+
+## Solution
+
+<Solution>
+
+**Idea.** `InsertSort` moves larger values into a temporary queue, inserts the new value, then appends the remaining values. `SortQueue` removes each input value and inserts it into its correct position in a growing sorted queue.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo9.algo" />
-</details>
+
+<Complexity>
+
+`InsertSort` takes **O(n)** time for a queue of size `n`. Repeating it for all `n` values gives **Θ(n²)** time for `SortQueue`; the temporary queue uses **O(n)** auxiliary space. The recursive variant also uses **O(n)** call-stack space.
+
+</Complexity>
+
+</Solution>

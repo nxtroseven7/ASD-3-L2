@@ -5,12 +5,28 @@ sidebar:
   order: 9
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Construisez une file triée en insérant chaque valeur à sa position correcte. Comparez les versions
-itérative et récursive de l’algorithme.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+1. Soit `A` une file triée par ordre décroissant de la tête vers la queue. Écrire `InsertSort` pour y insérer une valeur `V`.
+2. Utiliser `InsertSort` pour écrire `SortQueue`, qui trie une file `Q` par ordre décroissant de la tête vers la queue.
+3. Donner et justifier la complexité asymptotique de `SortQueue`.
+
+## Solution
+
+<Solution>
+
+**Idée.** `InsertSort` déplace les valeurs plus grandes dans une file temporaire, insère la nouvelle valeur, puis ajoute les éléments restants. `SortQueue` retire chaque valeur de la file d’entrée et l’insère à sa place dans une file triée qui grandit progressivement.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo9.algo" />
-</details>
+
+<Complexity>
+
+`InsertSort` prend **O(n)** pour une file de taille `n`. Répéter cette insertion pour les `n` valeurs donne **Θ(n²)** pour `SortQueue`; la file temporaire utilise **O(n)** d’espace auxiliaire. La version récursive utilise aussi **O(n)** d’espace pour la pile d’appels.
+
+</Complexity>
+
+</Solution>

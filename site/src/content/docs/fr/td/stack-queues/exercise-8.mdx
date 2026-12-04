@@ -5,11 +5,28 @@ sidebar:
   order: 8
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Traitez une séquence dans une file et utilisez une pile pour inverser le segment croissant choisi.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Soit `Q` une file d’entiers. Écrire `ReverseSeq` pour inverser la première séquence croissante dans `Q`.
+
+Exemple : `[8, 6, 5, 0, 3, 8, 5, 1, 9, 2]` devient `[8, 6, 5, 8, 3, 0, 5, 1, 9, 2]`.
+
+## Solution
+
+<Solution>
+
+**Idée.** Déplacer le préfixe initial non croissant vers une file temporaire. Empiler la première suite strictement croissante, puis la dépiler dans la file temporaire pour l’inverser. Ajouter ensuite le reste de la file.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo8.algo" />
-</details>
+
+<Complexity>
+
+Pour `n` éléments, la procédure prend **O(n)** en temps et utilise **O(n)** d’espace auxiliaire.
+
+</Complexity>
+
+</Solution>

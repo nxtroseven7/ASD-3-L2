@@ -25,7 +25,134 @@ if (code === undefined) {
 }
 
 const title = file.split('/').pop();
-const lang = file.endsWith('.algo') ? 'plaintext' : file.endsWith('.c') ? 'c' : 'cpp';
+const isAlgorithm = file.endsWith('.algo');
+const lang = isAlgorithm ? 'plaintext' : file.endsWith('.c') ? 'c' : 'cpp';
 ---
 
-<Code code={code} lang={lang} title={title} />
+<Code code={code} lang={lang} title={title} class={isAlgorithm ? 'algo-source' : undefined} />
+
+<script>
+	const keywords = new Set([
+		'algorithm',
+		'begin',
+		'do',
+		'else',
+		'elseif',
+		'endif',
+		'endfor',
+		'endwhile',
+		'end',
+		'for',
+		'function',
+		'if',
+		'return',
+		'then',
+		'to',
+		'var',
+		'while',
+	]);
+	const controlFlow = new Set(['if', 'elseif', 'else', 'then', 'while', 'do', 'for', 'to', 'return']);
+	const types = new Set([
+		'array',
+		'boolean',
+		'character',
+		'integer',
+		'queue',
+		'stack',
+		'string',
+	]);
+	const booleans = new Set(['false', 'true']);
+	const builtins = new Set([
+		'dequeue',
+		'head',
+		'initqueue',
+		'initstack',
+		'isqempty',
+		'issempty',
+		'length',
+		'pop',
+		'push',
+		'read',
+		'top',
+		'write',
+	]);
+	const tokenPattern =
+		/\/\/[^\r\n]*|#[^\r\n]*|'(?:''|[^'])*'|"(?:\\.|[^"\\])*"|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|<-|<=|>=|<>|\s+|[^\s]/g;
+
+	function appendToken(fragment: DocumentFragment, token: string, source: string, end: number, previous: string) {
+		if (/^\s+$/.test(token)) {
+			fragment.append(document.createTextNode(token));
+			return;
+		}
+
+		let category = '';
+		const normalized = token.toLowerCase();
+		const next = source.slice(end).trimStart();
+
+		if (token.startsWith('//') || token.startsWith('#')) {
+			category = 'comment';
+		} else if (token.startsWith('"') || token.startsWith("'")) {
+			category = 'literal';
+		} else if (keywords.has(normalized)) {
+			category = controlFlow.has(normalized) ? 'control' : 'keyword';
+		} else if (types.has(normalized)) {
+			category = 'type';
+		} else if (booleans.has(normalized)) {
+			category = 'boolean';
+		} else if (builtins.has(normalized)) {
+			category = 'builtin';
+		} else if (/^\d/.test(token)) {
+			category = 'number';
+		} else if (
+			['and', 'mod', 'not', 'or'].includes(normalized) ||
+			/^(<-|<=|>=|<>|=|[+\-*\/])$/.test(token)
+		) {
+			category = 'operator';
+		} else if (previous === 'function' || previous === 'procedure' || previous === 'algorithm') {
+			category = 'function-definition';
+		} else if (/^[A-Za-z_]/.test(token) && next.startsWith('(')) {
+			category = 'function-call';
+		} else if (normalized === 'i' || normalized === 'io') {
+			category = 'keyword';
+		} else if (/^[()[\]{}]$/.test(token)) {
+			category = 'delimiter';
+		} else if (/^[,;:]$/.test(token)) {
+			category = 'punctuation';
+		} else if (/^[A-Za-z_]/.test(token)) {
+			category = 'variable';
+		}
+
+		if (!category) {
+			fragment.append(document.createTextNode(token));
+			return;
+		}
+
+		const span = document.createElement('span');
+		span.className = `algo-token algo-${category}`;
+		span.textContent = token;
+		fragment.append(span);
+	}
+
+	document.querySelectorAll('.algo-source pre code').forEach((codeBlock) => {
+		const walker = document.createTreeWalker(codeBlock, NodeFilter.SHOW_TEXT);
+		const textNodes: Text[] = [];
+		while (walker.nextNode()) {
+			textNodes.push(walker.currentNode as Text);
+		}
+
+		for (const textNode of textNodes) {
+			const source = textNode.data;
+			const fragment = document.createDocumentFragment();
+			let previous = '';
+			let match: RegExpExecArray | null;
+			tokenPattern.lastIndex = 0;
+			while ((match = tokenPattern.exec(source)) !== null) {
+				appendToken(fragment, match[0], source, tokenPattern.lastIndex, previous);
+				if (/^[A-Za-z_]/.test(match[0])) {
+					previous = match[0].toLowerCase();
+				}
+			}
+			textNode.replaceWith(fragment);
+		}
+	});
+</script>

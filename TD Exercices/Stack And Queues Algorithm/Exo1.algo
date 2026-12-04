@@ -3,7 +3,9 @@ Var
     R : Stack
     x : Integer
 Begin
+
     InitStack(R);
+
     While (NOT isSEmpty(S)) Do
         Pop(S, x);
         Push(R, x);
@@ -14,6 +16,7 @@ Begin
         Write(x);
         Push(S, x);
     EndWhile;
+
 End;
 
 Function Occurrence(IO/ S : Stack, Val : Integer) : Integer
@@ -21,8 +24,10 @@ Var
     R : Stack
     x, Counter : Integer
 Begin
+
     Counter <- 0;
     InitStack(R);
+
     While (NOT isSEmpty(S)) Do
         Pop(S, x);
         If (x = Val) Then
@@ -35,7 +40,9 @@ Begin
         Pop(R, x);
         Push(S, x);
     EndWhile;
+
     Return Counter;
+
 End;
 
 Procedure DeleteMul(IO/ S : Stack, Mul : Integer)
@@ -43,7 +50,9 @@ Var
     R : Stack
     x : Integer
 Begin
+
     InitStack(R);
+
     While (NOT isSEmpty(S)) Do
         Pop(S, x);
         Push(R, x);
@@ -55,6 +64,7 @@ Begin
             Push(S, x);
         EndIf;
     EndWhile;
+
 End;
 
 Procedure Insert(IO/ S : Stack, Val : Integer)
@@ -62,17 +72,21 @@ Var
     R : Stack
     x : Integer
 Begin
+
     InitStack(R);
+
     While (NOT isSEmpty(S) AND Top(S) > Val) Do
         Pop(S, x);
         Push(R, x);
     EndWhile;
 
     Push(S, Val);
+
     While (NOT isSEmpty(R)) Do
         Pop(R, x);
         Push(S, x);
     EndWhile;
+
 End;
 
 Procedure ReverseStack(IO/ S : Stack)
@@ -80,11 +94,14 @@ Var
     R : Stack
     x : Integer
 Begin
+
     InitStack(R);
+
     While (NOT isSEmpty(S)) Do
         Pop(S, x);
         Push(R, x);
     EndWhile;
 
     S <- R;
+
 End;

@@ -5,12 +5,30 @@ sidebar:
   order: 6
 ---
 
+import Solution from '../../../../../components/Solution.astro';
+import Complexity from '../../../../../components/Complexity.astro';
 import SolutionFile from '../../../../../components/SolutionFile.astro';
 
-Utilisez la récursivité pour supprimer les doublons d’une pile en conservant une occurrence
-de chaque valeur.
+## Énoncé
 
-<details>
-<summary>Afficher le pseudo-code USTHB</summary>
+Soit `S` une pile d’entiers :
+
+1. Écrire une fonction récursive `ExistIn` qui vérifie si une valeur `V` existe dans `S`.
+2. Utiliser `ExistIn` pour écrire une procédure récursive `RemoveDuplicates` qui supprime les doublons en conservant une occurrence de chaque valeur.
+3. Donner la complexité asymptotique de `RemoveDuplicates`.
+
+## Solution
+
+<Solution>
+
+**Idée.** `ExistIn` dépile temporairement le sommet, recherche récursivement dans le reste, puis restaure la pile. `RemoveDuplicates` traite récursivement le reste de la pile et ne conserve une valeur que si elle n’apparaît pas plus bas.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo6.algo" />
-</details>
+
+<Complexity>
+
+`ExistIn` prend **O(n)** en temps et **O(n)** d’espace récursif. `RemoveDuplicates` prend **O(n²)** en temps, car la recherche peut parcourir le reste de la pile pour chaque valeur, et utilise **O(n)** d’espace récursif.
+
+</Complexity>
+
+</Solution>

@@ -25,6 +25,24 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 	</div>
 </details>
 
+<script>
+	document.querySelectorAll('.solution').forEach((solution) => {
+		solution.addEventListener('toggle', () => {
+			if (solution.hasAttribute('open')) return;
+			solution.querySelectorAll('.complexity[open]').forEach((complexity) => {
+				complexity.removeAttribute('open');
+			});
+		});
+	});
+
+	document.addEventListener('visibilitychange', () => {
+		if (!document.hidden) return;
+		document.querySelectorAll('.solution[open]').forEach((solution) => {
+			solution.removeAttribute('open');
+		});
+	});
+</script>
+
 <style>
 	.solution {
 		border: 1px solid var(--sl-color-gray-5);
@@ -39,7 +57,11 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		user-select: none;
 	}
 	.solution[open] > summary {
-		border-bottom: 1px solid var(--sl-color-gray-5);
+		border-bottom: 1px solid hsla(145, 68%, 42%, 0.45);
+		color: hsl(145, 68%, 42%);
+	}
+	.solution[open] > summary:hover {
+		background: hsla(145, 68%, 42%, 0.1);
 	}
 	.solution .when-open,
 	.solution[open] .when-closed {

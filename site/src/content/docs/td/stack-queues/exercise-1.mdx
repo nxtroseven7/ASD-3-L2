@@ -5,12 +5,32 @@ sidebar:
   order: 1
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Practice common stack operations: display the elements, count occurrences, delete multiples,
-insert a value in order, and reverse the stack.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Write the following functions for a stack `S`, and give the complexity of each:
+
+1. `DisplayStackRev(S)` displays the elements of `S` in reverse order.
+2. `Occurrence(S, val)` counts the occurrences of `val` in `S`.
+3. `DeleteMul(S, val)` removes all multiples of `val` from `S`.
+4. `Insert(S, val)` inserts `val` into `S`, which is sorted in ascending order.
+5. `ReverseStack(S)` reverses the contents of `S`.
+
+## Solution
+
+<Solution>
+
+**Idea.** Temporary stacks let each function access elements in the needed order. Elements are moved back when the original stack must be preserved; deletion and insertion rebuild it with the requested contents.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo1.algo" />
-</details>
+
+<Complexity>
+
+Each function takes **O(n)** time and uses **O(n)** auxiliary space in the worst case, where `n` is the number of stack elements.
+
+</Complexity>
+
+</Solution>

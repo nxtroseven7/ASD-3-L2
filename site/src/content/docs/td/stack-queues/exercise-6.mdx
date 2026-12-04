@@ -5,11 +5,30 @@ sidebar:
   order: 6
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Use recursion to remove duplicate values from a stack while keeping one occurrence of each value.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Let `S` be a stack of integers:
+
+1. Write a recursive function `ExistIn` that checks whether a value `V` exists in `S`.
+2. Use `ExistIn` to write a recursive procedure `RemoveDuplicates` that removes duplicate values while keeping one occurrence of each.
+3. Give the asymptotic complexity of `RemoveDuplicates`.
+
+## Solution
+
+<Solution>
+
+**Idea.** `ExistIn` temporarily removes the top value and recursively searches the rest, then restores the stack. `RemoveDuplicates` recursively processes the rest of the stack and keeps a value only if it does not already occur below it.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo6.algo" />
-</details>
+
+<Complexity>
+
+`ExistIn` takes **O(n)** time and **O(n)** recursion space. `RemoveDuplicates` takes **O(n²)** time because it may search the remaining stack for each value, and uses **O(n)** recursion space.
+
+</Complexity>
+
+</Solution>

@@ -5,12 +5,28 @@ sidebar:
   order: 4
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Check whether one stack is a prefix of another, then check whether one queue is a suffix
-of another. Restore the input structures after comparing them.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+1. Let `SA` and `SB` be stacks of integers. Write an iterative function `IsPrefix` that checks whether `SA` is a prefix of `SB` (that is, `SB` starts with `SA`).
+2. Create queues `QA` and `QB` with sizes `n` and `m`. Check whether `QA` is a suffix of `QB` (that is, `QB` ends with `QA`).
+3. Give the time function in terms of the queue sizes, then state the asymptotic complexity.
+
+## Solution
+
+<Solution>
+
+**Idea.** Compare stack tops until a mismatch or the shorter stack is exhausted, storing matching items temporarily so both stacks can be restored. For the queue check, align the beginning of the longer queue with temporary storage, compare the remaining items, then restore both queues. In the provided algorithm, use `Q1 = QB` and `Q2 = QA`.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo4.algo" />
-</details>
+
+<Complexity>
+
+For stacks of sizes `a` and `b`, `IsPrefix` takes **O(min(a, b))** time and **O(min(a, b))** auxiliary space. For queues of sizes `n` and `m`, the check takes **O(n + m)** time and **O(n + m)** auxiliary space.
+
+</Complexity>
+
+</Solution>

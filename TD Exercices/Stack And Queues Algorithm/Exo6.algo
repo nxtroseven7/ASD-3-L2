@@ -3,6 +3,7 @@ Var
     Check : Boolean
     x : Integer
 Begin
+
     If (isSEmpty(S)) Then
         Return False;
     ElseIf (V = Top(S)) Then
@@ -13,12 +14,14 @@ Begin
     Check <- ExistIn(S, V);
     Push(S, x);
     Return Check;
+
 End;
 
 Procedure RemoveDuplicates(IO/ S : Stack)
 Var
     x : Integer
 Begin
+
     If (NOT isSEmpty(S)) Then
         Pop(S, x);
         RemoveDuplicates(S);
@@ -26,4 +29,5 @@ Begin
             Push(S, x);
         EndIf;
     EndIf;
+
 End;

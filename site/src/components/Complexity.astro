@@ -1,0 +1,10 @@
+---
+const isFrench = Astro.locals.starlightRoute.locale === 'fr';
+---
+
+<details class="complexity">
+	<summary>{isFrench ? 'Afficher la complexité' : 'Show complexity'}</summary>
+	<div class="complexity-body">
+		<slot />
+	</div>
+</details>

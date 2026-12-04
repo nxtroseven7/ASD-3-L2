@@ -4,6 +4,7 @@ Var
     Q2 : Queue
     x : Integer
 Begin
+
     InitStack(S1);
     InitQueue(Q2);
 
@@ -16,6 +17,7 @@ Begin
         EndWhile;
 
         Push(S1, x);
+
         While (NOT isQEmpty(Q) AND Head(Q) > x) Do
             Dequeue(Q, x);
             Push(S1, x);
@@ -33,4 +35,5 @@ Begin
     EndIf;
 
     Q <- Q2;
+
 End;

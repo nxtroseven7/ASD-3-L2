@@ -47,6 +47,7 @@ export default defineConfig({
 			customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
 			components: {
 				SocialIcons: './src/components/SocialIcons.astro',
+				Footer: './src/components/Footer.astro',
 			},
 			sidebar: [
 				{

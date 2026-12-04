@@ -5,12 +5,32 @@ sidebar:
   order: 5
 ---
 
+import Solution from '../../../../components/Solution.astro';
+import Complexity from '../../../../components/Complexity.astro';
 import SolutionFile from '../../../../components/SolutionFile.astro';
 
-Practice queue operations: display elements in reverse, count occurrences, delete the first
-matching value, insert in order, and reverse the queue.
+## Question
 
-<details>
-<summary>Show USTHB-style pseudocode</summary>
+Write the following functions for a queue `Q`, and give the complexity of each:
+
+1. `DisplayQueueRev(Q)` displays the elements of `Q` in reverse order.
+2. `OccurrenceQueue(Q, val)` counts the occurrences of `val` in `Q`.
+3. `DeleteQueueFirst(Q, val)` removes the first occurrence of `val`.
+4. `InsertQueue(Q, val)` inserts `val` into `Q`, which is sorted in ascending order.
+5. `ReverseQueue(Q)` reverses the contents of `Q`.
+
+## Solution
+
+<Solution>
+
+**Idea.** Temporary stacks or queues allow the operations to traverse the queue while preserving its order where needed. For deletion and insertion, rebuild a temporary queue around the removed or inserted value, then replace the original queue.
+
 <SolutionFile file="TD Exercices/Stack And Queues Algorithm/Exo5.algo" />
-</details>
+
+<Complexity>
+
+Each operation takes **O(n)** time and uses **O(n)** auxiliary space in the worst case, where `n` is the number of queue elements.
+
+</Complexity>
+
+</Solution>
