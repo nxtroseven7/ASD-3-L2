@@ -61,23 +61,18 @@ procédures ci-dessus.
 
 <Solution>
 
-`Exercise_3.hpp` contient les cinq procédures en C++. Un paramètre `I/` devient `Node *Head` (la
-procédure reçoit une copie du pointeur) et un paramètre `IO/` devient `Node *&Head` (une référence
-vers le pointeur de l’appelant), sauf `modifList3`, qui reçoit `Node *Head`. Le fichier ne contient
-pas de `main` : chaque ligne du tableau correspond à un appel sur une nouvelle liste
-L = \{1, 2, 3\}.
+Chaque procédure est appliquée séparément à une nouvelle liste L = \{1, 2, 3\}. Un paramètre `I/`
+est une copie locale du pointeur de tête ; un paramètre `IO/` peut modifier le pointeur de tête de
+l’appelant.
 
 | Procédure | Liste **L** après l’appel | Explication |
 | :--- | :--- | :--- |
-| `modifList1(Node *Head)` | \{2, 4, 6\} | Seule la copie du pointeur avance, mais les nœuds modifiés sont ceux de l’appelant. L pointe toujours vers le premier nœud. |
-| `modifList2(Node *&Head)` | Nil (vide) | Les valeurs sont doublées et la boucle fait avancer L jusqu’à `nullptr`. Les nœuds \{2, 4, 6\} existent toujours, mais L ne les atteint plus. |
-| `modifList3(Node *Head)` | \{2, 4, 6\} | Le parcours utilise le pointeur local `V`, donc `Head` ne bouge pas. |
-| `NextList1(Node *Head)` | Indéfini : L pointe vers un nœud supprimé | La fonction supprime le premier nœud (`delete V`) et ne déplace que sa copie locale de `Head`. L de l’appelant contient toujours l’adresse du nœud libéré. |
-| `NextList2(Node *&Head)` | \{2, 3\} | Le premier nœud est supprimé et L avance vers le deuxième nœud. |
+| `modifList1` | \{2, 4, 6\} | Les nœuds sont modifiés, mais le pointeur de tête de l’appelant reste inchangé (`I/`). |
+| `modifList2` | \{\} (`Nil`) | `L` est `IO/`, donc la tête de l’appelant devient `Nil` ; les nœuds doublés ne sont plus accessibles par `L`. |
+| `modifList3` | \{2, 4, 6\} | Le parcours utilise `CurrentNode`, donc `L` reste à la tête. |
+| `NextList1` | \{1, 2, 3\} | Seule la copie locale du pointeur avance. |
+| `NextList2` | \{2, 3\} | La tête de l’appelant avance au deuxième nœud. |
 
-<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_3.hpp" />
-
-Le fichier déclare également la structure `Node` (réutilisée dans [l’exercice 4](/fr/td/series-0/exercise-4/)),
-une procédure `ShowList` pour afficher une liste et `CreatingList` pour en construire une selon la politique FIFO.
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exo3.algo" />
 
 </Solution>

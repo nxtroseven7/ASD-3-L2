@@ -26,13 +26,13 @@ algorithme qui calcule la racine cubique d’un réel $A$ à l’aide de la mét
 
 <Solution>
 
-<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_1.cpp" />
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exo1.algo" />
 
-| Énoncé | Dans `Exercise_1.cpp` |
+| Énoncé | Dans `Exo1.algo` |
 | :--- | :--- |
-| $A \ge 0$ | La boucle de saisie `do … while (A < 0)` ; le cas $A = 0$ est traité directement. |
-| $x_1 = A/3$ | `x_new = A / 3.0` |
-| $x_{n+1} = \left(2x_n + A/x_n^2\right)/3$ | `x_new = ((2 * x_old) + (A / (x_old * x_old))) / 3.0` |
-| Arrêter lorsque $\lvert x_{n+1} - x_n\rvert < 10^{-6}$ | La boucle continue tant que `fabs(x_new - x_old) >= 0.000001`. |
+| $A \ge 0$ | `InputValue` est lu jusqu’à ce qu’il soit positif ou nul. |
+| $x_1 = A/3$ | `CurrentEstimate <- InputValue / 3` |
+| $x_{n+1} = \left(2x_n + A/x_n^2\right)/3$ | `NextEstimate` est calculé à partir de `CurrentEstimate`. |
+| Arrêter lorsque $\lvert x_{n+1} - x_n\rvert < 10^{-6}$ | `Difference` est comparée à `Tolerance`. |
 
 </Solution>

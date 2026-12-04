@@ -1,0 +1,65 @@
+Type
+    Word = String[25];
+    PList = ^Node;
+    Node = Record
+        Data : Word;
+        Next : PList;
+    EndRecord;
+
+Function Palindrome(I/ WordValue : Word) : Boolean
+Var
+    LeftIndex, RightIndex : Integer;
+Begin
+    LeftIndex <- 1;
+    RightIndex <- Length(WordValue);
+
+    While (LeftIndex < RightIndex) Do
+        If (WordValue[LeftIndex] <> WordValue[RightIndex]) Then
+            Return False;
+        EndIf;
+
+        LeftIndex <- LeftIndex + 1;
+        RightIndex <- RightIndex - 1;
+    EndWhile;
+
+    Return True;
+End;
+
+Procedure DetachPal(IO/ L : PList, O/ DetachedNode : PList);
+Var
+    CurrentNode, PreviousNode : PList;
+Begin
+    DetachedNode <- Nil;
+    CurrentNode <- L;
+    PreviousNode <- Nil;
+
+    While (CurrentNode <> Nil AND NOT Palindrome(CurrentNode^.Data)) Do
+        PreviousNode <- CurrentNode;
+        CurrentNode <- CurrentNode^.Next;
+    EndWhile;
+
+    If (CurrentNode <> Nil) Then
+        If (PreviousNode = Nil) Then
+            L <- CurrentNode^.Next;
+        Else
+            PreviousNode^.Next <- CurrentNode^.Next;
+        EndIf;
+
+        CurrentNode^.Next <- Nil;
+        DetachedNode <- CurrentNode;
+    EndIf;
+End;
+
+Procedure ListPal(IO/ L : PList, O/ LP : PList)
+Var
+    DetachedNode : PList;
+Begin
+    LP <- Nil;
+    DetachPal(L, DetachedNode);
+
+    While (DetachedNode <> Nil) Do
+        DetachedNode^.Next <- LP;
+        LP <- DetachedNode;
+        DetachPal(L, DetachedNode);
+    EndWhile;
+End;

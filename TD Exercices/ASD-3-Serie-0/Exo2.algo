@@ -1,0 +1,16 @@
+Procedure RemoveNullValues(IO/ Values : Array[1..100] Of Integer,IO/ ElementCount : Integer);
+
+Var
+    ReadIndex, WriteIndex : Integer;
+Begin
+    WriteIndex <- 0;
+
+    For ReadIndex <- 1 To ElementCount Do
+        If (Values[ReadIndex] <> 0) Then
+            WriteIndex <- WriteIndex + 1;
+            Values[WriteIndex] <- Values[ReadIndex];
+        EndIf;
+    EndFor;
+
+    ElementCount <- WriteIndex;
+End;

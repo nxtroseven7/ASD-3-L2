@@ -21,16 +21,13 @@ Soit **L** une liste de mots de longueur maximale 25 caractères.
 
 <Solution>
 
-<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_4.cpp" />
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exo4.algo" />
 
 | Sous-question | Réponse |
 | :--- | :--- |
-| 1. Déclaration | `struct Node` (champs `Data`, `Word`, `next`), déclaré dans `Exercise_3.hpp` et inclus au début du fichier. Voir [l’exercice 3](/fr/td/series-0/exercise-3/). |
-| 2. **Palindrome** | `bool Palindrome(string Word1)` |
-| 3. **DetachPal** | `Node *DetachPal(Node *Head)` : retourne le nœud détaché, ou `nullptr` s’il n’y a aucun palindrome. |
-| 4. **ListPal** | `void ListPal(Node *&Head, Node *&NewHead)` : `NewHead` est la liste **LP**, construite en insérant chaque nœud détaché en tête. |
-
-`main` construit la liste avec `CreatingList` de `Exercise_3.hpp`, appelle `ListPal`, puis affiche
-la liste restante et la liste des palindromes.
+| 1. Déclaration | `Word`, `PList` et `Node` définissent la liste de mots. |
+| 2. **Palindrome** | Compare les caractères en partant des deux extrémités de `WordValue`. |
+| 3. **DetachPal** | Retire le premier nœud palindrome de `L` et le retourne dans `DetachedNode`. |
+| 4. **ListPal** | Détache successivement les nœuds palindromes et les insère en tête de `LP`, inversant leur ordre initial sans allouer de nœuds. |
 
 </Solution>

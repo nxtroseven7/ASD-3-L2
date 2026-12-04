@@ -1,0 +1,27 @@
+Algorithm CubicRoot;
+Var
+    InputValue, CurrentEstimate, NextEstimate, Difference : Real;
+    Tolerance : Real;
+Begin
+    Tolerance <- 0.000001;
+
+    Repeat
+        Write("Enter a non-negative real number: ");
+        Read(InputValue);
+    Until (InputValue >= 0);
+
+    If (InputValue = 0) Then
+        CurrentEstimate <- 0;
+    Else
+        CurrentEstimate <- InputValue / 3;
+
+        Repeat
+            NextEstimate <- (2 * CurrentEstimate
+                            + InputValue / (CurrentEstimate * CurrentEstimate)) / 3;
+            Difference <- Abs(NextEstimate - CurrentEstimate);
+            CurrentEstimate <- NextEstimate;
+        Until (Difference < Tolerance);
+    EndIf;
+
+    Write("The cubic root is: ", CurrentEstimate);
+End.

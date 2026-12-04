@@ -1,0 +1,48 @@
+Type
+    PList = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PList;
+    EndRecord;
+
+Procedure modifList1(I/ L : PList)
+Begin
+    While (L <> Nil) Do
+        L^.Data <- 2 * L^.Data;
+        L <- L^.Next;
+    EndWhile;
+End;
+
+Procedure modifList2(IO/ L : PList)
+Begin
+    While (L <> Nil) Do
+        L^.Data <- 2 * L^.Data;
+        L <- L^.Next;
+    EndWhile;
+End;
+
+Procedure modifList3(IO/ L : PList)
+Var
+    CurrentNode : PList;
+Begin
+    CurrentNode <- L;
+
+    While (CurrentNode <> Nil) Do
+        CurrentNode^.Data <- 2 * CurrentNode^.Data;
+        CurrentNode <- CurrentNode^.Next;
+    EndWhile;
+End;
+
+Procedure NextList1(I/ L : PList)
+Begin
+    If (L <> Nil) Then
+        L <- L^.Next;
+    EndIf;
+End;
+
+Procedure NextList2(IO/ L : PList)
+Begin
+    If (L <> Nil) Then
+        L <- L^.Next;
+    EndIf;
+End;

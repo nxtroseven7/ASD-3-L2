@@ -61,22 +61,17 @@ procedures below.
 
 <Solution>
 
-`Exercise_3.hpp` writes the five procedures in C++. An `I/` parameter becomes `Node *Head` (the procedure
-gets a copy of the pointer) and an `IO/` parameter becomes `Node *&Head` (a reference to the caller's
-pointer), except `modifList3`, which takes `Node *Head`. The file has no `main`, so each row below is one
-procedure called on a fresh list L = \{1, 2, 3\}.
+Each procedure is applied separately to a fresh list L = \{1, 2, 3\}. An `I/` parameter is a local
+copy of the head pointer; an `IO/` parameter can change the caller's head pointer.
 
 | Procedure | List **L** after the call | Why |
 | :--- | :--- | :--- |
-| `modifList1(Node *Head)` | \{2, 4, 6\} | Only the copy of the pointer moves, but the nodes it doubles are the caller's nodes. L still points to the first node. |
-| `modifList2(Node *&Head)` | Nil (empty) | The values are doubled, and the loop moves L itself until it is `nullptr`. The nodes \{2, 4, 6\} still exist but L no longer reaches them. |
-| `modifList3(Node *Head)` | \{2, 4, 6\} | The walk uses the local pointer `V`, so `Head` never moves. |
-| `NextList1(Node *Head)` | Undefined: L points to a deleted node | The function deletes the first node (`delete V`) and moves only its local copy of `Head`. The caller's L still holds the address of the freed node. |
-| `NextList2(Node *&Head)` | \{2, 3\} | The first node is deleted and L itself moves to the second node. |
+| `modifList1` | \{2, 4, 6\} | The nodes are modified, but the caller's head pointer is unchanged (`I/`). |
+| `modifList2` | \{\} (`Nil`) | `L` is `IO/`, so the caller's head becomes `Nil`; the doubled nodes are no longer reachable through `L`. |
+| `modifList3` | \{2, 4, 6\} | Traversal uses `CurrentNode`, so `L` stays at the head. |
+| `NextList1` | \{1, 2, 3\} | Only the local copy of the pointer moves. |
+| `NextList2` | \{2, 3\} | The caller's head moves to the second node. |
 
-<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_3.hpp" />
-
-The file also declares the `Node` structure (used again in [Exercise 4](/td/series-0/exercise-4/)), a
-`ShowList` procedure to display a list, and `CreatingList` to build one in FIFO order.
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exo3.algo" />
 
 </Solution>

@@ -24,16 +24,13 @@ Let **L** be a list of words of maximal size 25 characters.
 
 <Solution>
 
-<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_4.cpp" />
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exo4.algo" />
 
 | Sub-question | Answered by |
 | :--- | :--- |
-| 1. Declaration | `struct Node` (fields `Data`, `Word`, `next`), declared in `Exercise_3.hpp` and included at the top of the file. See [Exercise 3](/td/series-0/exercise-3/). |
-| 2. **Palindrome** | `bool Palindrome(string Word1)` |
-| 3. **DetachPal** | `Node *DetachPal(Node *Head)`: returns the detached node, or `nullptr` if there is no palindrome. |
-| 4. **ListPal** | `void ListPal(Node *&Head, Node *&NewHead)`: `NewHead` is the list **LP**, built by pushing each detached node at its head. |
-
-`main` builds the list with `CreatingList` from `Exercise_3.hpp`, calls `ListPal`, then prints the
-remaining list and the palindrome list.
+| 1. Declaration | `Word`, `PList`, and `Node` define the list of words. |
+| 2. **Palindrome** | Compares characters from the two ends of `WordValue`. |
+| 3. **DetachPal** | Removes the first palindrome node from `L` and returns it through `DetachedNode`. |
+| 4. **ListPal** | Repeatedly detaches palindrome nodes and prepends them to `LP`, reversing their original order without allocating nodes. |
 
 </Solution>
