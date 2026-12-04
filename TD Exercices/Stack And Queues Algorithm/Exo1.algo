@@ -1,0 +1,90 @@
+Procedure DisplayStackRev(IO/ S : Stack)
+Var
+    R : Stack
+    x : Integer
+Begin
+    InitStack(R);
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Push(R, x);
+    EndWhile;
+
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        Write(x);
+        Push(S, x);
+    EndWhile;
+End;
+
+Function Occurrence(IO/ S : Stack, Val : Integer) : Integer
+Var
+    R : Stack
+    x, Counter : Integer
+Begin
+    Counter <- 0;
+    InitStack(R);
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        If (x = Val) Then
+            Counter <- Counter + 1;
+        EndIf;
+        Push(R, x);
+    EndWhile;
+
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        Push(S, x);
+    EndWhile;
+    Return Counter;
+End;
+
+Procedure DeleteMul(IO/ S : Stack, Mul : Integer)
+Var
+    R : Stack
+    x : Integer
+Begin
+    InitStack(R);
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Push(R, x);
+    EndWhile;
+
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        If (x MOD Mul <> 0) Then
+            Push(S, x);
+        EndIf;
+    EndWhile;
+End;
+
+Procedure Insert(IO/ S : Stack, Val : Integer)
+Var
+    R : Stack
+    x : Integer
+Begin
+    InitStack(R);
+    While (NOT isSEmpty(S) AND Top(S) > Val) Do
+        Pop(S, x);
+        Push(R, x);
+    EndWhile;
+
+    Push(S, Val);
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        Push(S, x);
+    EndWhile;
+End;
+
+Procedure ReverseStack(IO/ S : Stack)
+Var
+    R : Stack
+    x : Integer
+Begin
+    InitStack(R);
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Push(R, x);
+    EndWhile;
+
+    S <- R;
+End;

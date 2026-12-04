@@ -1,0 +1,87 @@
+Function IsPrefix(I/ S1 : Stack, I/ S2 : Stack) : Boolean
+Var
+    R1, R2 : Stack
+    x1, x2 : Integer
+    Valid : Boolean
+Begin
+    Valid <- True;
+    InitStack(R1);
+    InitStack(R2);
+    While (NOT isSEmpty(S1) AND NOT isSEmpty(S2) AND Valid) Do
+        If (Top(S1) <> Top(S2)) Then
+            Valid <- False;
+        Else
+            Pop(S1, x1);
+            Push(R1, x1);
+            Pop(S2, x2);
+            Push(R2, x2);
+        EndIf;
+    EndWhile;
+
+    If (NOT isSEmpty(S1)) Then
+        Valid <- False;
+    EndIf;
+
+    While (NOT isSEmpty(R1) AND NOT isSEmpty(R2)) Do
+        Pop(R1, x1);
+        Push(S1, x1);
+        Pop(R2, x2);
+        Push(S2, x2);
+    EndWhile;
+    Return Valid;
+End;
+
+Algorithm Exo4_2
+Var
+    Q1, Q2, T1, T2 : Queue
+    x1, x2, n, m, i : Integer
+    Valid : Boolean
+Begin
+    InitQueue(T1);
+    InitQueue(T2);
+
+    For (i <- 1 To n - m) Do
+        Dequeue(Q1, x1);
+        Enqueue(T1, x1);
+    EndFor;
+
+    Valid <- True;
+    While (NOT isQEmpty(Q1) AND NOT isQEmpty(Q2) AND Valid) Do
+        If (Head(Q1) <> Head(Q2)) Then
+            Valid <- False;
+        Else
+            Dequeue(Q1, x1);
+            Enqueue(T1, x1);
+            Dequeue(Q2, x2);
+            Enqueue(T2, x2);
+        EndIf;
+    EndWhile;
+
+    If (NOT isQEmpty(Q2)) Then
+        Valid <- False;
+    EndIf;
+
+    While (NOT isQEmpty(Q1)) Do
+        Dequeue(Q1, x1);
+        Enqueue(T1, x1);
+    EndWhile;
+    While (NOT isQEmpty(Q2)) Do
+        Dequeue(Q2, x2);
+        Enqueue(T2, x2);
+    EndWhile;
+
+    While (NOT isQEmpty(T1)) Do
+        Dequeue(T1, x1);
+        Enqueue(Q1, x1);
+    EndWhile;
+    While (NOT isQEmpty(T2)) Do
+        Dequeue(T2, x2);
+        Enqueue(Q2, x2);
+    EndWhile;
+
+    If (Valid) Then
+        Write("Q2 is a suffix of Q1");
+    Else
+        Write("Q2 is not a suffix of Q1");
+    EndIf;
+End;

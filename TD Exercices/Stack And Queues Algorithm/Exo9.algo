@@ -1,0 +1,42 @@
+Procedure InsertSort(IO/ Q : Queue, V : Integer)
+Var
+    T : Queue
+    x : Integer
+Begin
+    InitQueue(T);
+    While (NOT isQEmpty(Q) AND Head(Q) > V) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+
+    Enqueue(T, V);
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+    Q <- T;
+End;
+
+Procedure SortQueue(IO/ Q : Queue)
+Var
+    T : Queue
+    x : Integer
+Begin
+    InitQueue(T);
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        InsertSort(T, x);
+    EndWhile;
+    Q <- T;
+End;
+
+Procedure SortQueueRecursion(IO/ Q : Queue, IO/ T : Queue)
+Var
+    x : Integer
+Begin
+    If (NOT isQEmpty(Q)) Then
+        Dequeue(Q, x);
+        InsertSort(T, x);
+        SortQueueRecursion(Q, T);
+    EndIf;
+End;

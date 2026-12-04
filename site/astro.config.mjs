@@ -30,8 +30,8 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: {
-				en: 'DSA3 — TD & TP',
-				fr: 'ASD3 — TD & TP',
+				en: 'DSA3',
+				fr: 'ASD3',
 			},
 			defaultLocale: 'root',
 			locales: {
@@ -46,25 +46,23 @@ export default defineConfig({
 			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
 			components: {
-				// Hides the header search bar on the home page.
-				Search: './src/components/Search.astro',
 				SocialIcons: './src/components/SocialIcons.astro',
 			},
 			sidebar: [
 				{
-					label: 'TD (Tutorials)',
-					translations: { fr: 'TD (Tutoriels)' },
+					label: 'Travaux dirigés',
 					items: [
-						{ label: 'Series 0 — Basics revision', translations: { fr: 'Série 0 — Révision des bases' }, items: [{ autogenerate: { directory: 'td/series-0' } }] },
+						{ label: 'Series 0 — Basics revision', translations: { fr: 'Série 0 — Révision des bases' }, collapsed: true, items: [{ autogenerate: { directory: 'td/series-0' } }] },
+						{ label: 'Series 3 — Stacks and Queues', translations: { fr: 'Série 3 — Piles et files' }, collapsed: true, items: [{ autogenerate: { directory: 'td/stack-queues' } }] },
 					],
 				},
 				{
 					label: 'TP (Labs)',
 					translations: { fr: 'TP (Travaux pratiques)' },
 					items: [
-						{ label: 'Lab 2 — Linked lists', translations: { fr: 'TP 2 — Listes chaînées' }, items: [{ autogenerate: { directory: 'tp/lab-2' } }] },
-						{ label: 'Lab 3 — Stacks and queues', translations: { fr: 'TP 3 — Piles et files' }, items: [{ autogenerate: { directory: 'tp/lab-3' } }] },
-						{ label: 'Lab 4 — Recursion', translations: { fr: 'TP 4 — Récursivité' }, items: [{ autogenerate: { directory: 'tp/lab-4' } }] },
+						{ label: 'Lab 2 — Linked lists', translations: { fr: 'TP 2 — Listes chaînées' }, collapsed: true, items: [{ autogenerate: { directory: 'tp/lab-2' } }] },
+						{ label: 'Lab 3 — Stacks and queues', translations: { fr: 'TP 3 — Piles et files' }, collapsed: true, items: [{ autogenerate: { directory: 'tp/lab-3' } }] },
+						{ label: 'Lab 4 — Recursion', translations: { fr: 'TP 4 — Récursivité' }, collapsed: true, items: [{ autogenerate: { directory: 'tp/lab-4' } }] },
 					],
 				},
 			],

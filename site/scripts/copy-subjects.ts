@@ -10,6 +10,7 @@ const outDir = fileURLToPath(new URL('../public/subjects/', import.meta.url));
 /** Source path (relative to the repository root) → public file name. */
 const subjects: Record<string, string> = {
 	'TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf': 'td-series-0.pdf',
+	'TD Exercices/Stack And Queues Algorithm/Series 3 Stacks-and-Queues2027.pdf': 'td-series-3.pdf',
 	'TP Exercices/TP Lab 2/Lab-2.pdf': 'tp-lab-2.pdf',
 	'TP Exercices/TP Lab 3/Lab-3.pdf': 'tp-lab-3.pdf',
 	'TP Exercices/TP Lab 4/Lab-4.pdf': 'tp-lab-4.pdf',

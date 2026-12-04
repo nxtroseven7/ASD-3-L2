@@ -1,0 +1,29 @@
+Algorithm Exo2
+Var
+    A : Array[1..100] Of Integer
+    n, x, i : Integer
+    S, R : Stack
+Begin
+    InitStack(S);
+    InitStack(R);
+
+    For (i <- 1 To n) Do
+        If (A[i] MOD 2 = 0) Then
+            Push(S, A[i]);
+        Else
+            Push(R, A[i]);
+        EndIf;
+    EndFor;
+
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Push(R, x);
+    EndWhile;
+
+    i <- 1;
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        A[i] <- x;
+        i <- i + 1;
+    EndWhile;
+End;

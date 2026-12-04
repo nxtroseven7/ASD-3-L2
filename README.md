@@ -5,7 +5,30 @@
 [![University](https://img.shields.io/badge/Institution-ESST-blue?style=flat-square)]()
 [![Semester](https://img.shields.io/badge/Semester-3-orange?style=flat-square)]()
 
-> Practical lab implementations (**TP**) and tutorial worksheets (**TD**) for the **Data Structures & Algorithms 3 (DSA3)** module at **École Supérieure des Sciences et Technologies (ESST)**, supervised by **Dr. B. Bessaa**. Solutions are written in **C** and **C++**.
+> Practical lab implementations (**TP**) and **Travaux dirigés (TD)** for the **Data Structures & Algorithms 3 (DSA3)** module at **École Supérieure des Sciences et Technologies (ESST)**, supervised by **Dr. B. Bessaa**. Solutions are written in **C** and **C++**.
+
+---
+
+## Website
+
+This repository includes a bilingual English/French [Astro Starlight website](site/) that presents
+the TD series and TP labs as individual exercise pages. Each page shows the exercise prompt and
+solution, with solutions revealed on demand. The site also provides downloadable subject PDFs,
+English/French navigation, and a searchable exercise index.
+
+Solutions are read from the original files in `TD Exercices/` and `TP Exercices/`, so the website
+reflects the current source files.
+
+### Adding a series or lab to the website
+
+1. Add an overview page and one page per exercise under `site/src/content/docs/td/` or
+   `site/src/content/docs/tp/`.
+2. Wrap each solution in `<Solution>...</Solution>` and show source files with
+   `<SolutionFile file="path/from/repository/root" />`.
+3. Add the sidebar group in `site/astro.config.mjs`, a homepage card in
+   `site/src/content/docs/index.mdx`, and the subject PDF mapping in `site/scripts/copy-subjects.ts`.
+
+See [`site/AGENTS.md`](site/AGENTS.md) for page templates and detailed website-maintenance guidance.
 
 ---
 
@@ -14,11 +37,13 @@
 ```text
 ASD3-L2/
 ├── TD Exercices/
-│   └── ASD-3-Serie-0/      # Series 0 tutorial solutions (.cpp / .hpp)
+│   ├── ASD-3-Serie-0/          # Series 0 revision solutions (.cpp / .hpp)
+│   └── Stack And Queues Algorithm/ # Series 3 USTHB pseudocode and PDF
 ├── TP Exercices/
 │   ├── TP Lab 2/           # Linked lists implementations (.c)
 │   ├── TP Lab 3/           # Stacks & queues implementations (.c)
 │   └── TP Lab 4/           # Recursion implementations (.c / .cpp)
+├── site/                   # Bilingual Astro/Starlight documentation website
 └── README.md
 ```
 
@@ -61,7 +86,7 @@ ASD3-L2/
 
 ---
 
-## Tutorial Exercises (`TD Exercices`)
+## Travaux dirigés (`TD Exercices`)
 
 ### Series 0 — Reminders on Basics of Algorithms
 *Subject reference:* `TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf`
@@ -72,3 +97,9 @@ ASD3-L2/
 | **`Exercise_2.cpp`** | 1D Arrays | Removing all null (`0`) values from an integer array `T` of size $N \le 100$ |
 | **`Exercise_3.hpp`** | Pointers & Parameter Passing | Tracing list mutations and pointer traversal across pass-by-value (`I/`) vs. pass-by-reference (`IO/`) procedures |
 | **`Exercise_4.cpp`** | Linked Lists & Strings | Declaration of a word list (max 25 chars), `Palindrome` check, `DetachPal` node extraction, and building `LP` in inverse order |
+
+### Series 3 — Stacks and Queues
+*Subject reference:* `TD Exercices/Stack And Queues Algorithm/Series 3 Stacks-and-Queues2027.pdf`
+
+Nine USTHB-style algorithm exercises covering stack and queue operations, balanced delimiters,
+sequence checks, recursive processing, and sorting. The pseudocode sources are in `.algo` files.

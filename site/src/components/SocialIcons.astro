@@ -25,13 +25,57 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		</div>
 	</details>
 )}
+<details class="accent-picker">
+	<summary aria-label={isFrench ? 'Choisir la couleur du site' : 'Choose site accent color'} title={isFrench ? 'Couleur du site' : 'Site color'}>
+		<span class="accent-indicator" aria-hidden="true"></span>
+	</summary>
+	<div class="accent-menu" role="group" aria-label={isFrench ? 'Couleur du site' : 'Site accent color'}>
+		<p>{isFrench ? 'Couleur du site' : 'Site accent color'}</p>
+		{[
+			{ value: 'blue', label: isFrench ? 'Bleu' : 'Blue' },
+			{ value: 'green', label: isFrench ? 'Vert' : 'Green' },
+			{ value: 'red', label: isFrench ? 'Rouge' : 'Red' },
+			{ value: 'purple', label: isFrench ? 'Violet' : 'Purple' },
+		].map(({ value, label }) => (
+			<button type="button" class="accent-option" data-accent-choice={value}>
+				<span class:list={['accent-swatch', `swatch-${value}`]} aria-hidden="true"></span>
+				{label}
+			</button>
+		))}
+	</div>
+</details>
+
+<script>
+	const supportedAccents = ['blue', 'green', 'red', 'purple'];
+	const storedAccent = localStorage.getItem('site-accent');
+	const initialAccent = supportedAccents.includes(storedAccent) ? storedAccent : 'blue';
+	document.documentElement.dataset.accent = initialAccent;
+
+	document.querySelectorAll('[data-accent-choice]').forEach((button) => {
+		const accent = button.dataset.accentChoice;
+		button.setAttribute('aria-pressed', String(accent === initialAccent));
+		button.addEventListener('click', () => {
+			document.documentElement.dataset.accent = accent;
+			localStorage.setItem('site-accent', accent);
+			document.querySelectorAll('[data-accent-choice]').forEach((option) => {
+				option.setAttribute('aria-pressed', String(option === button));
+			});
+			button.closest('details').open = false;
+		});
+	});
+</script>
 
 <style>
+	.accent-picker {
+		position: relative;
+	}
+
 	.repository-picker {
 		position: relative;
 	}
 
-	summary {
+	.repository-picker summary,
+	.accent-picker summary {
 		display: grid;
 		width: 2.5rem;
 		height: 2.5rem;
@@ -43,23 +87,42 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 	}
 
-	summary::-webkit-details-marker {
+	.repository-picker summary::-webkit-details-marker,
+	.accent-picker summary::-webkit-details-marker {
 		display: none;
 	}
 
-	summary:hover,
-	.repository-picker[open] summary {
-		background: var(--sl-color-accent-low);
-		color: var(--sl-color-white);
+	.repository-picker summary:hover,
+	.repository-picker[open] summary,
+	.accent-picker summary {
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 70%, transparent);
+		background: color-mix(in srgb, var(--sl-color-accent) 14%, var(--sl-color-bg));
+		box-shadow: 0 0 10px color-mix(in srgb, var(--sl-color-accent) 45%, transparent), inset 0 0 8px color-mix(in srgb, var(--sl-color-accent) 20%, transparent);
+	}
+
+	.accent-picker summary:hover,
+	.accent-picker[open] summary {
+		background: color-mix(in srgb, var(--sl-color-accent) 25%, var(--sl-color-bg));
+		box-shadow: 0 0 18px color-mix(in srgb, var(--sl-color-accent) 75%, transparent), inset 0 0 10px color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
 		transform: translateY(-1px);
 	}
 
-	summary :global(svg) {
+	.repository-picker summary :global(svg) {
 		width: 1.25rem;
 		height: 1.25rem;
 	}
 
-	.repository-menu {
+	.accent-indicator {
+		width: 1rem;
+		height: 1rem;
+		border: 2px solid var(--sl-color-white);
+		border-radius: 50%;
+		background: hsl(var(--accent-hue), 100%, 65%);
+		box-shadow: 0 0 8px hsl(var(--accent-hue), 100%, 65%), inset 0 0 0 3px var(--sl-color-bg);
+	}
+
+	.repository-menu,
+	.accent-menu {
 		position: absolute;
 		z-index: 20;
 		top: calc(100% + 0.65rem);
@@ -74,7 +137,8 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		animation: menu-enter 160ms ease-out both;
 	}
 
-	.repository-menu p {
+	.repository-menu p,
+	.accent-menu p {
 		margin: 0;
 		padding: 0.55rem 0.7rem 0.4rem;
 		color: var(--sl-color-gray-3);
@@ -84,7 +148,8 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		text-transform: uppercase;
 	}
 
-	.repository-menu a {
+	.repository-menu a,
+	.accent-option {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -97,14 +162,42 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		transition: color 160ms ease, background-color 160ms ease;
 	}
 
+	.accent-option {
+		width: 100%;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		text-align: left;
+	}
+
 	.repository-menu a:hover {
 		background: var(--sl-color-accent-low);
 		color: var(--sl-color-text-accent);
 	}
 
+	.accent-option:hover,
+	.accent-option[aria-pressed='true'] {
+		background: color-mix(in srgb, var(--sl-color-accent) 20%, var(--sl-color-bg));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 75%, transparent), 0 0 12px color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+		color: var(--sl-color-white);
+	}
+
 	.repository-menu a span {
 		color: var(--sl-color-gray-3);
 	}
+
+	.accent-swatch {
+		width: 0.8rem;
+		height: 0.8rem;
+		flex: 0 0 auto;
+		border-radius: 50%;
+		box-shadow: 0 0 9px currentColor;
+	}
+
+	.swatch-blue { color: hsl(220, 100%, 65%); background: currentColor; }
+	.swatch-green { color: hsl(145, 100%, 50%); background: currentColor; }
+	.swatch-red { color: hsl(4, 100%, 62%); background: currentColor; }
+	.swatch-purple { color: hsl(275, 100%, 70%); background: currentColor; }
 
 	@keyframes menu-enter {
 		from {
@@ -121,7 +214,8 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 		.repository-menu {
 			animation: none;
 		}
-		summary,
+		.repository-picker summary,
+		.accent-picker summary,
 		.repository-menu a {
 			transition: none;
 		}

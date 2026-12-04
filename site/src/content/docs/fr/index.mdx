@@ -1,11 +1,15 @@
 ---
-title: ASD3 — TD & TP
-description: Questions et solutions des tutoriels et travaux pratiques d’ASD3, L2 Informatique, ESST.
+title: Algorithmique & Structures
+description: Des tutoriels d’algorithmique clairs et des travaux pratiques pour l’ASD3.
 template: splash
 hero:
-  tagline: Un espace clair et organisé pour les tutoriels et travaux pratiques d’ASD3. Consultez chaque énoncé, puis affichez sa solution quand vous le souhaitez.
+  title: Prêt à pratiquer l’algorithmique ?
+  tagline: Explorez les idées algorithmiques, entraînez-vous avec des exercices guidés et consultez les solutions à votre rythme.
   actions:
-    - text: Commencer par la série 0
+    - text: Découvrir la série 3 — Piles et files
+      link: /fr/td/stack-queues/
+      icon: right-arrow
+    - text: Parcourir les tutoriels
       link: /fr/td/series-0/
       icon: right-arrow
     - text: Voir sur GitHub
@@ -16,9 +20,14 @@ hero:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## TD (Tutoriels)
+## Travaux dirigés
 
 <CardGrid>
+	<LinkCard
+		title="Série 3 — Piles et files"
+		description="Neuf exercices d’algorithmique au format USTHB autour des piles, des files et de leurs applications."
+		href="/fr/td/stack-queues/"
+	/>
 	<LinkCard
 		title="Série 0 — Révisions des bases algorithmiques"
 		description="Racine cubique, tableaux, pointeurs et listes de mots. 4 exercices."

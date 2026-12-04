@@ -1,0 +1,37 @@
+Function IsValid(Str : String) : Boolean
+Var
+    S : Stack
+    i : Integer
+    c, x : Character
+    Valid : Boolean
+Begin
+    InitStack(S);
+    Valid <- True;
+    i <- 1;
+
+    While (i <= Length(Str) AND Valid) Do
+        c <- Str[i];
+
+        If (c = '(' OR c = '[' OR c = '{') Then
+            Push(S, c);
+        Else
+            If (isSEmpty(S)) Then
+                Valid <- False;
+            Else
+                Pop(S, x);
+                If ((c = ')' AND x <> '(') OR
+                    (c = ']' AND x <> '[') OR
+                    (c = '}' AND x <> '{')) Then
+                    Valid <- False;
+                EndIf;
+            EndIf;
+        EndIf;
+
+        i <- i + 1;
+    EndWhile;
+
+    If (NOT isSEmpty(S)) Then
+        Valid <- False;
+    EndIf;
+    Return Valid;
+End;

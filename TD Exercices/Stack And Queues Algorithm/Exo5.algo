@@ -1,0 +1,100 @@
+Function DisplayQueueRev(IO/ Q : Queue) : Queue
+Var
+    S, R : Stack
+    x : Integer
+Begin
+    InitStack(S);
+    InitStack(R);
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Push(S, x);
+    EndWhile;
+
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Write(x);
+        Push(R, x);
+    EndWhile;
+
+    While (NOT isSEmpty(R)) Do
+        Pop(R, x);
+        Enqueue(Q, x);
+    EndWhile;
+    Return Q;
+End;
+
+Function OccurrenceQueue(IO/ Q : Queue, Val : Integer) : Integer
+Var
+    T : Queue
+    x, Counter : Integer
+Begin
+    InitQueue(T);
+    Counter <- 0;
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        If (x = Val) Then
+            Counter <- Counter + 1;
+        EndIf;
+        Enqueue(T, x);
+    EndWhile;
+    Q <- T;
+    Return Counter;
+End;
+
+Procedure DeleteQueueFirst(IO/ Q : Queue, Val : Integer)
+Var
+    T : Queue
+    x : Integer
+Begin
+    InitQueue(T);
+    While (NOT isQEmpty(Q) AND Head(Q) <> Val) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+
+    If (NOT isQEmpty(Q)) Then
+        Dequeue(Q, x);
+    EndIf;
+
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+    Q <- T;
+End;
+
+Procedure InsertQueue(IO/ Q : Queue, Val : Integer)
+Var
+    T : Queue
+    x : Integer
+Begin
+    InitQueue(T);
+    While (NOT isQEmpty(Q) AND Head(Q) < Val) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+
+    Enqueue(T, Val);
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+    Q <- T;
+End;
+
+Procedure ReverseQueue(IO/ Q : Queue)
+Var
+    S : Stack
+    x : Integer
+Begin
+    InitStack(S);
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Push(S, x);
+    EndWhile;
+
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Enqueue(Q, x);
+    EndWhile;
+End;

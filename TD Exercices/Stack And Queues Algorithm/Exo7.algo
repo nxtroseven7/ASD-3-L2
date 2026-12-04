@@ -1,0 +1,66 @@
+Procedure ReverseFK(IO/ Q : Queue, K : Integer)
+Var
+    S : Stack
+    x : Integer
+    R : Queue
+Begin
+    InitStack(S);
+    InitQueue(R);
+    While (NOT isQEmpty(Q) AND K <> 0) Do
+        Dequeue(Q, x);
+        Push(S, x);
+        K <- K - 1;
+    EndWhile;
+
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Enqueue(R, x);
+    EndWhile;
+
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(R, x);
+    EndWhile;
+    Q <- R;
+End;
+
+Procedure ReverseLK(IO/ Q : Queue, K : Integer)
+Var
+    n, i, x : Integer
+    T : Queue
+    S : Stack
+Begin
+    InitQueue(T);
+    InitStack(S);
+    n <- 0;
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+        n <- n + 1;
+    EndWhile;
+
+    If (K > n) Then
+        K <- n;
+    EndIf;
+
+    For (i <- 1 To n - K) Do
+        Dequeue(T, x);
+        Enqueue(Q, x);
+    EndFor;
+
+    While (NOT isQEmpty(T)) Do
+        Dequeue(T, x);
+        Push(S, x);
+    EndWhile;
+
+    While (NOT isQEmpty(Q)) Do
+        Dequeue(Q, x);
+        Enqueue(T, x);
+    EndWhile;
+
+    While (NOT isSEmpty(S)) Do
+        Pop(S, x);
+        Enqueue(T, x);
+    EndWhile;
+    Q <- T;
+End;
