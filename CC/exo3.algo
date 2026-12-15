@@ -1,0 +1,14 @@
+Function SumOdds(I/ N : Integer) : Integer;
+Begin
+    If (N < 10) Then
+        If (N Mod 2 <> 0) Then
+            Return N;
+        EndIf;
+        Return 0;
+    EndIf;
+
+    If (N Mod 10 Mod 2 <> 0) Then
+        Return N Mod 10 + SumOdds(N Div 10);
+    EndIf;
+    Return SumOdds(N Div 10);
+End;

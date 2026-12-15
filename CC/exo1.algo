@@ -1,0 +1,27 @@
+procedure RemoveLess(IO \ Head :^Node);
+var
+    P : ^Node;
+    Deletor : ^Node;
+BEGIN
+	if(Head <> Nil){
+        P <- Head;
+        while(P^.next <> Nil){
+            if(P^.data < (p^.next)^.data){
+                if(P^.prev = Nil){
+                    (P^.next)^.prev <- nil;
+                    Head <- P^.next;
+                    free(P);
+                    P <- Head;
+                } else {
+                    (P^.prev)^.next = P^.next;
+                    (P^.next)^.prev <- P^.prev;
+                    Deletor  <- P ;
+                    P <- P^.next;
+                    free(Deletor);
+                }
+            } else {
+                P <- P^.next;            
+            }
+        }
+    } 
+END;
