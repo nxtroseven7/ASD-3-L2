@@ -1,0 +1,46 @@
+Function Prefix(IO/ A : Stack, IO/ B : Stack) : Boolean;
+Var
+    X, Y : Integer;
+    Matches : Boolean;
+Begin
+    If (IsSEmpty(A)) Then
+        Return True;
+    EndIf;
+    If (IsSEmpty(B)) Then
+        Return False;
+    EndIf;
+
+    Pop(A, X);
+    Pop(B, Y);
+    Matches <- (X = Y);
+    If (Matches) Then
+        Matches <- Prefix(A, B);
+    EndIf;
+    Push(B, Y);
+    Push(A, X);
+    Return Matches;
+End;
+
+Function SubStack(IO/ A : Stack, IO/ B : Stack) : Boolean;
+Var
+    X : Integer;
+    Found : Boolean;
+Begin
+    If (IsSEmpty(A)) Then
+        Return True;
+    EndIf;
+    If (IsSEmpty(B)) Then
+        Return False;
+    EndIf;
+
+    If (Prefix(A, B)) Then
+        Return True;
+    EndIf;
+
+    Pop(B, X);
+    Found <- SubStack(A, B);
+    Push(B, X);
+    Return Found;
+End;
+
+{ Prefix takes O(min(a, b)); SubStack takes O(a * b) time. }

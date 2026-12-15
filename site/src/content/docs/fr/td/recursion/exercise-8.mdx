@@ -1,0 +1,35 @@
+---
+title: Exercice 8 — Inverser les K derniers éléments d’une file
+description: Inverser récursivement les K derniers éléments d’une file de taille connue.
+sidebar:
+  order: 8
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `Q` une file de `n` entiers (la taille `n` est connue).
+
+1. Écrire une procédure récursive **ReverseK** qui inverse les `K` derniers éléments de cette file.
+2. Donner sa complexité asymptotique et justifier la réponse.
+
+Exemple : `Q = [1, 2, 3, 4, 5, 6, 7, 8, 9]`, pour `K = 4`, on obtient `Q = [1, 2, 3, 4, 5, 9, 8, 7, 6]`.
+
+## Solution
+
+<Solution>
+
+**Idée.** Faire tourner le préfixe intact derrière le suffixe, inverser récursivement les `K` premiers éléments, puis les laisser revenir derrière le préfixe.
+
+<SolutionFile file="TD Exercices/Recursion/Exo8.algo" />
+
+<Complexity>
+
+La procédure fait tourner `n - K` éléments du préfixe, puis traite récursivement les `K` éléments du suffixe. Le temps total est **O(n)**.
+
+</Complexity>
+
+</Solution>

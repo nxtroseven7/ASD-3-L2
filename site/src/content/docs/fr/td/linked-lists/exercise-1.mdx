@@ -1,0 +1,34 @@
+---
+title: Exercice 1 — Plus longue sous-liste croissante
+description: Trouver puis détacher la première plus longue sous-liste croissante.
+sidebar:
+  order: 1
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `H` la tête d’une liste simplement chaînée. On veut trouver et détacher la plus longue sous-liste croissante de cette liste.
+
+1. Écrire une procédure **LongestSub** qui retourne la taille `Sx` de la première plus longue sous-liste croissante et le pointeur `Px` vers son premier élément.
+2. Écrire une procédure **DetachLong** qui détache la sous-liste `Px` de la liste d’origine `H`.
+3. Donner la complexité asymptotique de la procédure **DetachLong**.
+
+## Solution
+
+<Solution>
+
+**Idée.** Parcourir la liste en conservant le début et la taille de la plus longue suite croissante. Reconnecter ensuite les nœuds avant et après cette suite.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo1.algo" />
+
+<Complexity>
+
+`LongestSub` parcourt au plus `n` nœuds. `DetachLong` l’appelle, puis parcourt au plus `n` autres nœuds pour trouver le prédécesseur et la fin de la suite. Le temps total est donc **O(n)**.
+
+</Complexity>
+
+</Solution>

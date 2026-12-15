@@ -1,0 +1,86 @@
+Type
+    PIntNode = ^IntNode;
+    IntNode = Record
+        Data : Integer;
+        Next : PIntNode;
+    EndRecord;
+
+Procedure DisplayList(I/ L : PIntNode);
+Begin
+    If (L <> Nil) Then
+        Write(L^.Data);
+        DisplayList(L^.Next);
+    EndIf;
+End;
+
+Procedure DisplayListReverse(I/ L : PIntNode);
+Begin
+    If (L <> Nil) Then
+        DisplayListReverse(L^.Next);
+        Write(L^.Data);
+    EndIf;
+End;
+
+Function SearchAddress(I/ L : PIntNode, I/ X : Integer) : PIntNode;
+Begin
+    If (L = Nil OR L^.Data = X) Then
+        Return L;
+    EndIf;
+    Return SearchAddress(L^.Next, X);
+End;
+
+Procedure DeleteAll(IO/ L : PIntNode);
+Var
+    Current : PIntNode;
+Begin
+    If (L <> Nil) Then
+        Current <- L;
+        L <- L^.Next;
+        Free(Current);
+        DeleteAll(L);
+    EndIf;
+End;
+
+Function SumFirstK(I/ L : PIntNode, I/ K : Integer) : Integer;
+Begin
+    If (L = Nil OR K <= 0) Then
+        Return 0;
+    EndIf;
+    Return L^.Data + SumFirstK(L^.Next, K - 1);
+End;
+
+Function SumLastKFrom(I/ L : PIntNode, I/ Skip : Integer,
+                      I/ K : Integer) : Integer;
+Begin
+    If (L = Nil OR K <= 0) Then
+        Return 0;
+    EndIf;
+    If (Skip > 0) Then
+        Return SumLastKFrom(L^.Next, Skip - 1, K);
+    EndIf;
+    Return L^.Data + SumLastKFrom(L^.Next, 0, K - 1);
+End;
+
+Function ListLength(I/ L : PIntNode) : Integer;
+Begin
+    If (L = Nil) Then
+        Return 0;
+    EndIf;
+    Return 1 + ListLength(L^.Next);
+End;
+
+Function SumLastK(I/ L : PIntNode, I/ K : Integer) : Integer;
+Var
+    Length : Integer;
+Begin
+    Length <- ListLength(L);
+    If (K < 0) Then
+        Return 0;
+    EndIf;
+    If (K > Length) Then
+        K <- Length;
+    EndIf;
+    Return SumLastKFrom(L, Length - K, K);
+End;
+
+{ Each operation takes O(n) time; the recursive calls use O(n) stack space. }

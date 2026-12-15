@@ -1,0 +1,30 @@
+---
+title: Exercice 8 — Réordonner les valeurs 0, 1 et 2
+description: Trier un tableau ne contenant que 0, 1 et 2 sans algorithme de tri.
+sidebar:
+  order: 8
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+
+## Énoncé
+
+Soit `A` un tableau de $n$ entiers dont toutes les valeurs sont `0`, `1` ou `2`.
+
+a. Écrire une procédure `Reorder` qui trie les éléments de ce tableau par ordre croissant sans utiliser d’algorithme de tri.
+
+b. Donner la complexité asymptotique de la procédure `Reorder`.
+
+## Solution
+
+<Solution>
+
+Compter le nombre de zéros et de uns. Réécrire ensuite le tableau avec ces zéros, puis ces uns, et remplir les cases restantes avec des deux.
+
+<SolutionFile file="TD Exercices/Complexity/Exo8.algo" />
+
+La procédure parcourt le tableau une fois pour compter les valeurs, puis une seconde fois pour
+le réécrire. Sa complexité temporelle est **O(n)**.
+
+</Solution>

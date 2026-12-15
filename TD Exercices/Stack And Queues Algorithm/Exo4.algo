@@ -1,8 +1,8 @@
-Function IsPrefix(I/ S1 : Stack, I/ S2 : Stack) : Boolean
+Function IsPrefix(I/ S1 : Stack, I/ S2 : Stack) : Boolean;
 Var
-    R1, R2 : Stack
-    x1, x2 : Integer
-    Valid : Boolean
+    R1, R2 : Stack;
+    x1, x2 : Integer;
+    Valid : Boolean;
 Begin
 
     Valid <- True;
@@ -35,11 +35,11 @@ Begin
 
 End;
 
-Algorithm Exo4_2
+Algorithm Exo4_2;
 Var
-    Q1, Q2, T1, T2 : Queue
-    x1, x2, n, m, i : Integer
-    Valid : Boolean
+    Q1, Q2, T1, T2 : Queue;
+    x1, x2, n, m, i : Integer;
+    Valid : Boolean;
 Begin
 
     InitQueue(T1);

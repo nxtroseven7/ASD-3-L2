@@ -1,0 +1,17 @@
+Function ReplaceZeroDigit(I/ Digit : Integer) : Integer;
+Begin
+    If (Digit = 0) Then
+        Return 5;
+    EndIf;
+    Return Digit;
+End;
+
+Function ReplaceZeros(I/ N : Integer) : Integer;
+Begin
+    If (N < 10) Then
+        Return ReplaceZeroDigit(N);
+    EndIf;
+    Return ReplaceZeros(N Div 10) * 10 + ReplaceZeroDigit(N Mod 10);
+End;
+
+{ For a d-digit input, ReplaceZeros takes O(d) time. }

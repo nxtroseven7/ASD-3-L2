@@ -1,0 +1,34 @@
+---
+title: Exercice 9 — Inverser une pile
+description: Insérer une valeur au fond d’une pile et utiliser cette procédure pour l’inverser.
+sidebar:
+  order: 9
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `S` une pile d’entiers.
+
+1. Écrire une procédure récursive **InsertBottom** qui insère une valeur `V` au fond de la pile.
+2. En utilisant **InsertBottom**, écrire une procédure récursive **ReverseStack** qui inverse les éléments d’une pile.
+3. Donner la complexité asymptotique de **ReverseStack** et justifier la réponse.
+
+## Solution
+
+<Solution>
+
+**Idée.** **InsertBottom** retire temporairement les éléments au-dessus du fond. **ReverseStack** retire le sommet, inverse le reste, puis insère l’élément retiré au fond.
+
+<SolutionFile file="TD Exercices/Recursion/Exo9.algo" />
+
+<Complexity>
+
+`InsertBottom` peut retirer puis remettre les `n` éléments : **O(n)** en temps. `ReverseStack` l’appelle une fois par élément; le travail total est `n + (n - 1) + … + 1`, soit **O(n²)**.
+
+</Complexity>
+
+</Solution>

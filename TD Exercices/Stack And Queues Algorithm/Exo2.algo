@@ -1,8 +1,8 @@
 Algorithm Exo2
 Var
-    A : Array[1..100] Of Integer
-    n, x, i : Integer
-    S, R : Stack
+    A : Array[1..100] Of Integer;
+    n, x, i : Integer;
+    S, R : Stack;
 Begin
 
     InitStack(S);

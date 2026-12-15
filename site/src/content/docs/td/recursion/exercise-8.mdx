@@ -1,0 +1,35 @@
+---
+title: Exercise 8 — Reverse the last K queue elements
+description: Recursively reverse the last K elements of a queue of known size.
+sidebar:
+  order: 8
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `Q` be a queue of `n` integers (where the size `n` is known).
+
+1. Write a recursive procedure **ReverseK** to reverse the last `K` elements of this queue.
+2. Provide its asymptotic complexity and justify your answer.
+
+Example: `Q = [1, 2, 3, 4, 5, 6, 7, 8, 9]`, for `K = 4`, we will have `Q = [1, 2, 3, 4, 5, 9, 8, 7, 6]`.
+
+## Solution
+
+<Solution>
+
+**Idea.** Rotate the untouched prefix behind the suffix, reverse the first `K` queue elements recursively, and let those elements move behind the prefix.
+
+<SolutionFile file="TD Exercices/Recursion/Exo8.algo" />
+
+<Complexity>
+
+The procedure rotates `n - K` prefix elements and recursively processes `K` suffix elements. The total time is **O(n)**.
+
+</Complexity>
+
+</Solution>

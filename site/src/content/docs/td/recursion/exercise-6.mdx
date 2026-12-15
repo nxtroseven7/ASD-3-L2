@@ -1,0 +1,33 @@
+---
+title: Exercise 6 — Stack prefix and substack
+description: Recursively check whether one stack is a prefix or substack of another.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Consider two stacks of integers `A` and `B`.
+
+1. Write a recursive function **Prefix** to check if `A` is a prefix of `B` (i.e., if `B` starts with `A`).
+2. Using the function **Prefix**, write a recursive function **SubStack** to check if `A` is a substack of `B`.
+
+## Solution
+
+<Solution>
+
+**Idea.** Compare matching top elements recursively, restoring each popped element before returning. To find a substack, test each possible starting position in `B`.
+
+<SolutionFile file="TD Exercices/Recursion/Exo6.algo" />
+
+<Complexity>
+
+For stack sizes `a` and `b`, `Prefix` compares at most `min(a, b)` pairs: **O(min(a, b))** time. `SubStack` may try up to `b` starting positions and compare up to `a` values at each: **O(a × b)** time.
+
+</Complexity>
+
+</Solution>

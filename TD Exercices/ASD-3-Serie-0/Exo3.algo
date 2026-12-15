@@ -5,7 +5,7 @@ Type
         Next : PList;
     EndRecord;
 
-Procedure modifList1(I/ L : PList)
+Procedure modifList1(I/ L : PList);
 Begin
     While (L <> Nil) Do
         L^.Data <- 2 * L^.Data;
@@ -13,7 +13,7 @@ Begin
     EndWhile;
 End;
 
-Procedure modifList2(IO/ L : PList)
+Procedure modifList2(IO/ L : PList);
 Begin
     While (L <> Nil) Do
         L^.Data <- 2 * L^.Data;
@@ -21,7 +21,7 @@ Begin
     EndWhile;
 End;
 
-Procedure modifList3(IO/ L : PList)
+Procedure modifList3(IO/ L : PList);
 Var
     CurrentNode : PList;
 Begin
@@ -33,14 +33,14 @@ Begin
     EndWhile;
 End;
 
-Procedure NextList1(I/ L : PList)
+Procedure NextList1(I/ L : PList);
 Begin
     If (L <> Nil) Then
         L <- L^.Next;
     EndIf;
 End;
 
-Procedure NextList2(IO/ L : PList)
+Procedure NextList2(IO/ L : PList);
 Begin
     If (L <> Nil) Then
         L <- L^.Next;

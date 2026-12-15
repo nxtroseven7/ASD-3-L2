@@ -1,0 +1,33 @@
+---
+title: Exercice 7 — Position et insertion dans une liste
+description: Trouver récursivement le k-ième nœud et insérer une valeur à une position donnée.
+sidebar:
+  order: 7
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Une liste de `k` éléments peut être définie comme un élément suivi d’une liste de `k - 1` éléments.
+
+1. Écrire une fonction récursive qui retourne l’adresse du `k`-ième élément de la liste.
+2. Écrire une fonction récursive qui insère une valeur `x` à la position `k` dans une liste chaînée (les positions sont comptées depuis la tête et suivent l’ordre de la liste).
+
+## Solution
+
+<Solution>
+
+**Idée.** Avancer d’un nœud et décrémenter la position à chaque appel. À la position 1, chaîner un nouveau nœud avant le nœud courant.
+
+<SolutionFile file="TD Exercices/Recursion/Exo7.algo" />
+
+<Complexity>
+
+Pour une position valide `k`, les deux fonctions parcourent au plus `k` nœuds : **O(k)** en temps. Si `k` dépasse la taille de la liste, elles s’arrêtent à la fin.
+
+</Complexity>
+
+</Solution>

@@ -1,0 +1,30 @@
+Function SequentialSearch(I/ A : Array[1..50] Of Integer,
+                          I/ N : Integer, I/ Val : Integer) : Boolean;
+Begin
+    If (N <= 0) Then
+        Return False;
+    EndIf;
+    If (A[N] = Val) Then
+        Return True;
+    EndIf;
+    Return SequentialSearch(A, N - 1, Val);
+End;
+
+Function BinarySearchDescending(I/ A : Array[1..50] Of Integer,I/ LeftIndex : Integer,I/ RightIndex : Integer,I/ Val : Integer) : Boolean;
+Var
+    Middle : Integer;
+Begin
+    If (LeftIndex > RightIndex) Then
+        Return False;
+    EndIf;
+    Middle <- (LeftIndex + RightIndex) Div 2;
+    If (A[Middle] = Val) Then
+        Return True;
+    EndIf;
+    If (Val > A[Middle]) Then
+        Return BinarySearchDescending(A, LeftIndex, Middle - 1, Val);
+    EndIf;
+    Return BinarySearchDescending(A, Middle + 1, RightIndex, Val);
+End;
+
+{ Sequential search is O(n); binary search is O(log n). }

@@ -1,0 +1,25 @@
+Procedure InsertBottom(IO/ S : Stack, I/ V : Integer);
+Var
+    X : Integer;
+Begin
+    If (IsSEmpty(S)) Then
+        Push(S, V);
+    Else
+        Pop(S, X);
+        InsertBottom(S, V);
+        Push(S, X);
+    EndIf;
+End;
+
+Procedure ReverseStack(IO/ S : Stack);
+Var
+    X : Integer;
+Begin
+    If (NOT IsSEmpty(S)) Then
+        Pop(S, X);
+        ReverseStack(S);
+        InsertBottom(S, X);
+    EndIf;
+End;
+
+{ ReverseStack takes O(n^2) time and O(n) recursive stack space. }

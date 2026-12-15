@@ -1,0 +1,30 @@
+---
+title: Exercice 3 — Comparaison des temps d’exécution
+description: Comparer deux formules de temps d’exécution et trouver leur seuil de croisement.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Les algorithmes $A$ et $B$ s’exécutent exactement en
+$T_A(n)=0.1n^2\log_{10}(n)$ et $T_B(n)=2.5n^2$ microsecondes, respectivement, pour un problème de taille $n$.
+
+1. Choisir l’algorithme qui est meilleur au sens du grand O et trouver une taille $n_0$ telle que, pour toute taille $n>n_0$, l’algorithme choisi soit plus rapide que l’autre.
+2. Si la taille des problèmes vérifie $n\le10^9$, quel algorithme recommander ?
+
+## Solution
+
+<Solution>
+
+1. $A$ s’exécute en $\Theta(n^2\log n)$, tandis que $B$ s’exécute en $\Theta(n^2)$. L’algorithme $B$ est donc meilleur au sens du grand O. Pour $n>10^{25}$, $\log_{10}(n)>25$, donc
+   $T_A(n)>0.1n^2\cdot25=2.5n^2=T_B(n)$. On peut choisir $n_0=10^{25}$ : pour tout $n>n_0$, $B$ est plus rapide.
+2. Pour $1\le n\le10^9$, $\log_{10}(n)\le9$, donc $T_A(n)\le0.9n^2<2.5n^2=T_B(n)$. Pour cette plage, recommander $A$.
+
+Asymptotiquement, le facteur logarithmique rend $A$ plus lent que $B$, même si $A$ est plus
+rapide pour la plage finie allant jusqu’à $10^9$. Le grand O ne suffit donc pas à déterminer
+quel algorithme est le plus rapide pour toutes les tailles pratiques.
+
+</Solution>

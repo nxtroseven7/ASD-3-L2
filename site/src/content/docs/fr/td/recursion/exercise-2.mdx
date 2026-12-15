@@ -1,0 +1,31 @@
+---
+title: Exercice 2 — Remplacer les chiffres zéro
+description: Remplacer récursivement chaque chiffre zéro par cinq et donner la complexité.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+1. Soit `n` un nombre naturel. Écrire une fonction récursive qui remplace tout chiffre `0` de `n` par le chiffre `5`. Exemple : `n = 2050060` devient `2555565`.
+2. Donner la complexité en temps de cette fonction.
+
+## Solution
+
+<Solution>
+
+**Idée.** Traiter récursivement tous les chiffres sauf le dernier, puis ajouter le dernier chiffre après remplacement éventuel.
+
+<SolutionFile file="TD Exercices/Recursion/Exo2.algo" />
+
+<Complexity>
+
+Pour un nombre de `d` chiffres, un appel récursif traite chaque chiffre. Le temps est **O(d)**.
+
+</Complexity>
+
+</Solution>

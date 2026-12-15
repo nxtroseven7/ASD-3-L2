@@ -1,0 +1,50 @@
+---
+title: Exercise 2 — Comparing algorithms
+description: Compare two polynomial costs, prove Big-O bounds, and analyze a loop.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let $T_1(n)$ and $T_2(n)$ be the time complexities of algorithms $A_1$ and $A_2$:
+
+$$
+T_1(n) = 11n^3 + 20n^2 + 8n + 15
+\qquad
+T_2(n) = 9n^2 + 20n + 12
+$$
+
+1. Determine the asymptotic complexity of both algorithms in Big-O notation. Which algorithm has the better asymptotic complexity?
+2. Show that your solutions are correct by using the formal definition of Big-O:
+   $T(n)=O(f(n))$ iff there exist $c>0$ and $n_0\ge0$ such that for every $n\ge n_0$, $T(n)\le c f(n)$.
+3. Consider the algorithm below. What is its asymptotic complexity in the best case and in the worst case? Justify your answers.
+
+```text
+Begin
+    i <- 1;
+    While i < n Do
+        If (cond) Then A1; A2;
+        Else A2;
+        EndIf;
+        i <- i + 1;
+    EndWhile;
+End.
+```
+
+## Solution
+
+<Solution>
+
+1. The leading term gives $T_1(n)=O(n^3)$ and $T_2(n)=O(n^2)$. Therefore, $A_2$ has the better asymptotic complexity.
+2. For every $n\ge1$, each lower power of $n$ is at most the corresponding $n^3$ or $n^2$:
+   $T_1(n)\le54n^3$ and $T_2(n)\le41n^2$. Thus we can choose $(c,n_0)=(54,1)$ for $T_1$ and $(41,1)$ for $T_2$.
+3. The loop runs $n-1$ times. In the best case, only $A_2$ runs per iteration, giving $O(n\cdot n^2)=O(n^3)$. In the worst case, both algorithms run each time; $A_1$ dominates, giving $O(n\cdot n^3)=O(n^4)$.
+
+The polynomial terms of highest degree determine the bounds. Repeating an $O(n^2)$ operation
+$n-1$ times gives $O(n^3)$; repeating an $O(n^3)$ operation that many times gives $O(n^4)$.
+The best and worst bounds are tight under the stated costs: $\Theta(n^3)$ and $\Theta(n^4)$.
+
+</Solution>

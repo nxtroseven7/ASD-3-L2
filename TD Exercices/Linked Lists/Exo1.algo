@@ -1,0 +1,67 @@
+Type
+    PNode = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PNode;
+    EndRecord;
+
+Procedure LongestSub(I/ Head : PNode, O/ Start : PNode, O/ Size : Integer);
+Var
+    Current, RunStart : PNode;
+    RunSize : Integer;
+Begin
+    Start <- Nil;
+    Size <- 0;
+    Current <- Head;
+
+    While (Current <> Nil) Do
+        RunStart <- Current;
+        RunSize <- 1;
+        While (Current^.Next <> Nil AND
+               Current^.Data < Current^.Next^.Data) Do
+            Current <- Current^.Next;
+            RunSize <- RunSize + 1;
+        EndWhile;
+
+        If (RunSize > Size) Then
+            Start <- RunStart;
+            Size <- RunSize;
+        EndIf;
+        Current <- Current^.Next;
+    EndWhile;
+End;
+
+Procedure DetachLong(IO/ Head : PNode, O/ Detached : PNode);
+Var
+    Start, Previous, Last, After : PNode;
+    Size, i : Integer;
+Begin
+    Detached <- Nil;
+    LongestSub(Head, Start, Size);
+
+    If (Start <> Nil) Then
+        Previous <- Nil;
+        If (Start <> Head) Then
+            Previous <- Head;
+            While (Previous^.Next <> Start) Do
+                Previous <- Previous^.Next;
+            EndWhile;
+        EndIf;
+
+        Last <- Start;
+        For (i <- 1 To Size - 1) Do
+            Last <- Last^.Next;
+        EndFor;
+        After <- Last^.Next;
+
+        If (Previous = Nil) Then
+            Head <- After;
+        Else
+            Previous^.Next <- After;
+        EndIf;
+        Last^.Next <- Nil;
+        Detached <- Start;
+    EndIf;
+End;
+
+{ DetachLong is O(n): it scans the list to find the run and its predecessor. }

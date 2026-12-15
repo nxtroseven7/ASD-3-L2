@@ -1,0 +1,55 @@
+---
+title: Exercise 5 — Sum of factorials
+description: Compare two algorithms for calculating the sum of the first n factorials.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let two algorithms calculate the sum $S_n=1!+2!+3!+\cdots+n!$. Provide the time complexity as a function of $n$, then give the asymptotic complexity for each algorithm in Big-Oh notation. What is the best algorithm?
+
+The first algorithm (`SFac1`) updates the factorial as it goes:
+
+```text
+F <- 1; S <- 0;
+For i <- 1 To n Do
+    F <- F * i;
+    S <- S + F;
+EndFor;
+```
+
+The second algorithm (`SFac2`) recomputes each factorial:
+
+```text
+S <- 0;
+For i <- 1 To n Do
+    F <- 1;
+    For j <- 1 To i Do
+        F <- F * j;
+    EndFor;
+    S <- S + F;
+EndFor;
+```
+
+## Solution
+
+<Solution>
+
+For `SFac1`, the loop performs $n$ multiplications and $n$ additions, so its time is linear:
+$T_1(n)=2n+O(1)=O(n)$.
+
+For `SFac2`, the inner loop performs $i$ multiplications for each value of $i$:
+
+$$
+T_2(n)=\sum_{i=1}^{n}i+O(n)=\frac{n(n+1)}{2}+O(n)=O(n^2).
+$$
+
+Therefore, `SFac1` is the better algorithm.
+
+We count each multiplication and addition as one constant-time operation. `SFac1` reuses the
+previous factorial, while `SFac2` repeats work, for a total of $1+2+\cdots+n$ multiplications.
+
+</Solution>

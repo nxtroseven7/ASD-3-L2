@@ -1,0 +1,24 @@
+Function LCM(I/ A : Integer, I/ B : Integer) : Integer;
+Var
+    AValue, BValue, StepValue, Candidate : Integer;
+Begin
+    AValue <- Abs(A);
+    BValue <- Abs(B);
+
+    If (AValue = 0) Or (BValue = 0) Then
+        Return 0;
+    EndIf;
+
+    If (AValue > BValue) Then
+        StepValue <- AValue;
+    Else
+        StepValue <- BValue;
+    EndIf;
+
+    Candidate <- StepValue;
+    While ((Candidate Mod AValue) <> 0) Or ((Candidate Mod BValue) <> 0) Do
+        Candidate <- Candidate + StepValue;
+    EndWhile;
+
+    Return Candidate;
+End;

@@ -1,0 +1,44 @@
+---
+title: Exercice 4 — Évolution d’un mot
+description: Appliquer des règles de remplacement sur une liste circulaire de lettres.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+On veut construire un mot à partir des trois lettres A, B et C en respectant les règles suivantes :
+
+Au début (à l’étape 0), le mot est réduit à A. À chaque étape :
+
+- A est transformé en B A C.
+- B est transformé en C A B.
+- C est supprimé.
+
+Exemple : `A → BAC → CAB BAC → BAC CAB CAB BAC → …`
+
+On veut connaître le mot à une étape `n`. En utilisant une liste chaînée circulaire où chaque nœud contient une lettre (A, B ou C) :
+
+1. Écrire une procédure **Display** qui affiche les éléments de cette liste.
+2. Écrire un algorithme qui suit l’évolution du mot et affiche le mot obtenu à chaque étape.
+3. Donner la complexité de cet algorithme.
+
+## Solution
+
+<Solution>
+
+**Idée.** À chaque étape, traiter uniquement les lettres présentes au début de cette étape. Remplacer A et B et insérer leurs deux lettres supplémentaires; supprimer C.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo4.algo" />
+
+<Complexity>
+
+Chaque A ou B produit deux lettres A/B et un C; le C est supprimé à l’étape suivante. Le nombre de lettres A/B double donc à chaque étape, et le mot contient `3 × 2^(n - 1)` lettres après l’étape `n ≥ 1`. Traiter et afficher toutes les étapes prend **O(2^N)** en temps.
+
+</Complexity>
+
+</Solution>

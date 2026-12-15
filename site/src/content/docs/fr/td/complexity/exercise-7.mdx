@@ -1,0 +1,32 @@
+---
+title: Exercice 7 — Élément égal à la somme des autres
+description: Résoudre le problème du tableau directement, puis améliorer sa complexité.
+sidebar:
+  order: 7
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+
+## Énoncé
+
+Étant donné un tableau de $n$ entiers, déterminer si l’un de ses éléments est égal à la somme des $n-1$ autres éléments.
+
+Exemple : `A = [3, 8, -6, 3, -1, 9]`. Le deuxième élément (`8`) est égal à la somme des cinq autres.
+
+a. Une première approche consiste à calculer la somme des autres éléments pour chaque élément du tableau et à vérifier si elle lui est égale. Écrire cet algorithme et donner sa complexité.
+
+b. Il est possible d’améliorer la complexité de l’algorithme précédent. Écrire ce second algorithme et donner sa complexité.
+
+## Solution
+
+<Solution>
+
+`ExistsByOtherSum` calcule directement la somme en excluant chaque élément. `ExistsByTotalSum` calcule d’abord la somme totale du tableau, puis vérifie si un élément est égal à `total - element`.
+
+<SolutionFile file="TD Exercices/Complexity/Exo7.algo" />
+
+L’approche directe utilise deux boucles imbriquées et prend **O(n²)**. L’approche améliorée
+parcourt le tableau deux fois, donc prend **O(n)**.
+
+</Solution>

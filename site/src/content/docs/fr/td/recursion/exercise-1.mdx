@@ -1,0 +1,46 @@
+---
+title: Exercice 1 — Fonctions récursives
+description: Écrire des fonctions récursives sur les nombres, les mots et les conversions.
+sidebar:
+  order: 1
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Écrire les fonctions récursives suivantes :
+
+1. Calculer la somme des `n` premiers entiers naturels impairs : $1 + 3 + 5 + \dots + (2n - 1)$.
+2. Afficher les `n` premiers nombres naturels multiples de 3 dans l’ordre décroissant.
+3. Compter le nombre de chiffres d’un entier `n`.
+4. Afficher les chiffres pairs d’un entier `n` de gauche à droite.
+5. Calculer $a^b$, où `a` et `b` sont des entiers positifs.
+6. Vérifier si un mot `M` de longueur `n` est un palindrome.
+7. Convertir un nombre binaire en son équivalent décimal.
+8. Calculer le PGCD de deux entiers positifs.
+
+## Solution
+
+<Solution>
+
+**Idée.** Chaque fonction traite un cas de base simple, puis résout le problème restant avec un appel récursif.
+
+<SolutionFile file="TD Exercices/Recursion/Exo1.algo" />
+
+<Complexity>
+
+| Fonction | Temps | Justification |
+| :--- | :--- | :--- |
+| `SumFirstNOdd(n)` | **O(n)** | Un appel pour chaque nombre impair ajouté. |
+| `DisplayMultipleThree(n)` | **O(n)** | Un appel et un affichage par multiple. |
+| `NumberDigits(n)`, `DisplayEven(n)`, `BinaryToDecimal(n)` | **O(d)** | Chaque appel retire un chiffre parmi les `d` chiffres. |
+| `Power(a, b)` | **O(b)** | L’exposant diminue de un à chaque appel. |
+| `Palindrome(M, n)` | **O(n)** | Chaque appel compare une paire de caractères. |
+| `GCD(a, b)` | **O(log min(a, b))** | L’algorithme d’Euclide réduit les arguments par les restes. |
+
+</Complexity>
+
+</Solution>

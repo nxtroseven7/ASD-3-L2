@@ -1,0 +1,27 @@
+---
+title: Exercice 10 — Somme des chiffres
+description: Renvoyer la somme des chiffres d’un entier et analyser l’algorithme.
+sidebar:
+  order: 10
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+
+## Énoncé
+
+Écrire une fonction `SumDigits` qui renvoie la somme des chiffres d’un entier donné `n`, puis donner sa complexité asymptotique.
+
+## Solution
+
+<Solution>
+
+Récupérer le dernier chiffre avec `mod 10`, l’ajouter au résultat, puis le supprimer avec la division entière par 10. La solution accepte les entiers négatifs en utilisant leur valeur absolue.
+
+<SolutionFile file="TD Exercices/Complexity/Exo10.algo" />
+
+Chaque itération supprime un chiffre décimal. Pour un entier non nul ayant $d$ chiffres, la
+fonction s’exécute $d=\lfloor\log_{10}(|n|)\rfloor+1$ fois : sa complexité temporelle est
+**O(log |n|)**. Pour $n=0$, elle renvoie immédiatement zéro.
+
+</Solution>

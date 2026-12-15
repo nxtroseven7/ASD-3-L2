@@ -16,8 +16,7 @@ Begin
         CurrentEstimate <- InputValue / 3;
 
         Repeat
-            NextEstimate <- (2 * CurrentEstimate
-                            + InputValue / (CurrentEstimate * CurrentEstimate)) / 3;
+            NextEstimate <- (2 * CurrentEstimate+ InputValue / (CurrentEstimate * CurrentEstimate)) / 3;
             Difference <- Abs(NextEstimate - CurrentEstimate);
             CurrentEstimate <- NextEstimate;
         Until (Difference < Tolerance);

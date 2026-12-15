@@ -1,0 +1,30 @@
+---
+title: Exercise 6 — Delete from a circular list
+description: Delete a pointed-to node from a circular singly linked list in constant time.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `L` be a circular singly linked list, and let `P` be a pointer to an element `X` in this list. Write a procedure **DeleteX** to remove the element `X` from this list with a time complexity of $O(1)$.
+
+## Solution
+
+<Solution>
+
+**Idea.** Copy the successor's value into the pointed-to node, then unlink and free the successor. Handle a one-node list separately.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo6.algo" />
+
+<Complexity>
+
+The procedure reads and changes only `P`, its successor, and the tail pointer; it never traverses the list. Its time complexity is **O(1)**.
+
+</Complexity>
+
+</Solution>

@@ -1,0 +1,30 @@
+---
+title: Exercise 8 — Reorder values 0, 1, and 2
+description: Sort an array containing only 0, 1, and 2 without a sorting algorithm.
+sidebar:
+  order: 8
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+
+## Question
+
+Let `A` be an array of $n$ integers, where all elements are either `0`, `1`, or `2`.
+
+a. Write a procedure `Reorder` that sorts the elements of this array in ascending order without using any sorting algorithm.
+
+b. Provide the asymptotic complexity of the procedure `Reorder`.
+
+## Solution
+
+<Solution>
+
+Count the number of zeroes and ones. Then overwrite the array with that many zeroes, followed by ones, and fill the remaining positions with twos.
+
+<SolutionFile file="TD Exercices/Complexity/Exo8.algo" />
+
+The procedure scans the array once to count values and once to rewrite it. Its time complexity
+is **O(n)**.
+
+</Solution>

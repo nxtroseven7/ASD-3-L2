@@ -1,0 +1,70 @@
+---
+title: Exercise 4 — Counting loop iterations
+description: Count the iterations of four loops using positive integers m and n.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Determine the time complexity of the following actions according to the number of performed iterations, where $m$ and $n$ are positive integers.
+
+**Action A**
+
+```text
+i <- 1; j <- 1;
+While i <= n And j <= m Do
+    i <- i + 1; j <- j + 1;
+EndWhile;
+```
+
+**Action B**
+
+```text
+i <- 1; j <- 1;
+While i <= n Or j <= m Do
+    i <- i + 1; j <- j + 1;
+EndWhile;
+```
+
+**Action C**
+
+```text
+i <- 1; j <- 1;
+While i <= n Do
+    If j <= m Then j <- j + 1;
+    Else i <- i + 1;
+    EndIf;
+EndWhile;
+```
+
+**Action D**
+
+```text
+i <- 1; j <- 1;
+While i <= n Do
+    If j <= m Then j <- j + 1;
+    Else i <- i + 1; j <- 1;
+    EndIf;
+EndWhile;
+```
+
+## Solution
+
+<Solution>
+
+| Action | Number of iterations | Time complexity |
+| :--- | :--- | :--- |
+| A | $\min(n,m)$ | $O(\min(n,m))$ |
+| B | $\max(n,m)$ | $O(\max(n,m))$ |
+| C | $m+n$ | $O(m+n)$ |
+| D | $n(m+1)$ | $O(nm)$ |
+
+In A, both counters advance together and the `And` condition fails when the smaller bound is
+passed. In B, `Or` remains true until the larger bound is passed. In C, `j` advances $m$ times
+only once, then `i` advances $n$ times. In D, each of the $n$ values of `i` requires $m$
+increments of `j` and one iteration to reset `j` and advance `i`.
+
+</Solution>

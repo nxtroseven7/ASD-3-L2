@@ -1,0 +1,121 @@
+Type
+    PCharNode = ^CharNode;
+    CharNode = Record
+        Letter : Character;
+        Prev, Next : PCharNode;
+    EndRecord;
+
+    CircularWord = Record
+        Head, Tail : PCharNode;
+        Size : Integer;
+    EndRecord;
+
+Procedure Display(I/ W : CircularWord);
+Var
+    Current : PCharNode;
+    i : Integer;
+Begin
+    If (W.Head <> Nil) Then
+        Current <- W.Head;
+        For (i <- 1 To W.Size) Do
+            Write(Current^.Letter);
+            Current <- Current^.Next;
+        EndFor;
+    EndIf;
+    Write(" ");
+End;
+
+Procedure InsertAfter(IO/ W : CircularWord, IO/ Position : PCharNode,
+                      I/ Letter : Character);
+Var
+    NewNode : PCharNode;
+Begin
+    Allocate(NewNode);
+    NewNode^.Letter <- Letter;
+    NewNode^.Prev <- Position;
+    NewNode^.Next <- Position^.Next;
+    Position^.Next^.Prev <- NewNode;
+    Position^.Next <- NewNode;
+    If (Position = W.Tail) Then
+        W.Tail <- NewNode;
+    EndIf;
+    W.Size <- W.Size + 1;
+    Position <- NewNode;
+End;
+
+Procedure EvolveWord(IO/ W : CircularWord);
+Var
+    Current, NextOriginal, Previous : PCharNode;
+    OriginalSize, i : Integer;
+    First, Second, Third : Character;
+Begin
+    OriginalSize <- W.Size;
+    If (OriginalSize > 0) Then
+        Current <- W.Head;
+        For (i <- 1 To OriginalSize) Do
+            NextOriginal <- Current^.Next;
+
+            If (Current^.Letter = 'C') Then
+                If (W.Size = 1) Then
+                    Free(Current);
+                    W.Head <- Nil;
+                    W.Tail <- Nil;
+                    W.Size <- 0;
+                Else
+                    Previous <- Current^.Prev;
+                    Previous^.Next <- Current^.Next;
+                    Current^.Next^.Prev <- Previous;
+                    If (Current = W.Head) Then
+                        W.Head <- Current^.Next;
+                    EndIf;
+                    If (Current = W.Tail) Then
+                        W.Tail <- Previous;
+                    EndIf;
+                    Free(Current);
+                    W.Size <- W.Size - 1;
+                EndIf;
+            Else
+                If (Current^.Letter = 'A') Then
+                    First <- 'B';
+                    Second <- 'A';
+                    Third <- 'C';
+                Else
+                    First <- 'C';
+                    Second <- 'A';
+                    Third <- 'B';
+                EndIf;
+                Current^.Letter <- First;
+                InsertAfter(W, Current, Second);
+                InsertAfter(W, Current, Third);
+            EndIf;
+
+            If (i < OriginalSize AND W.Size > 0) Then
+                Current <- NextOriginal;
+            EndIf;
+        EndFor;
+    EndIf;
+End;
+
+Algorithm Exo4
+Var
+    W : CircularWord;
+    N, Step : Integer;
+Begin
+    Read(N);
+    W.Size <- 1;
+    Allocate(W.Head);
+    W.Head^.Letter <- 'A';
+    W.Head^.Next <- W.Head;
+    W.Head^.Prev <- W.Head;
+    W.Tail <- W.Head;
+
+    Write("Step 0: ");
+    Display(W);
+    For (Step <- 1 To N) Do
+        EvolveWord(W);
+        Write("Step ", Step, ": ");
+        Display(W);
+    EndFor;
+End.
+
+{ After step n >= 1, the word has 3 * 2^(n - 1) letters; evolving and printing through step N takes O(2^N) time. }

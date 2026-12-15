@@ -1,8 +1,8 @@
-Procedure ReverseSeq(IO/ Q : Queue)
+Procedure ReverseSeq(IO/ Q : Queue);
 Var
-    S1 : Stack
-    Q2 : Queue
-    x : Integer
+    S1 : Stack;
+    Q2 : Queue;
+    x : Integer;
 Begin
 
     InitStack(S1);

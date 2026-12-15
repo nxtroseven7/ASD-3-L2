@@ -6,7 +6,7 @@ Type
         Next : PList;
     EndRecord;
 
-Function Palindrome(I/ WordValue : Word) : Boolean
+Function Palindrome(I/ WordValue : Word) : Boolean;
 Var
     LeftIndex, RightIndex : Integer;
 Begin
@@ -50,7 +50,7 @@ Begin
     EndIf;
 End;
 
-Procedure ListPal(IO/ L : PList, O/ LP : PList)
+Procedure ListPal(IO/ L : PList, O/ LP : PList);
 Var
     DetachedNode : PList;
 Begin

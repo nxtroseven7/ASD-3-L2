@@ -1,0 +1,33 @@
+Procedure ReverseQueue(IO/ Q : Queue);
+Var
+    X : Integer;
+Begin
+    If (NOT IsQEmpty(Q)) Then
+        Dequeue(Q, X);
+        ReverseQueue(Q);
+        Enqueue(Q, X);
+    EndIf;
+End;
+
+{ ReverseQueue takes O(n) time and O(n) recursive stack space. }
+
+Procedure ThingStack(IO/ S : Stack);
+Var
+    X : Integer;
+Begin
+    If (NOT IsSEmpty(S)) Then
+        Pop(S, X);
+        ThingStack(S);
+        If (X > 0) Then
+            Push(S, X);
+        EndIf;
+    Else
+        X <- -20;
+    EndIf;
+
+    If (X < 0) Then
+        Push(S, -X);
+    EndIf;
+End;
+
+{ For the given stack, bottom-to-top: [20, 1, 6, 8, 7, 3, 9] (top = 9). }

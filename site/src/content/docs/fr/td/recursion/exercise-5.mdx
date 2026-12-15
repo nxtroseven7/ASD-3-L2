@@ -1,0 +1,48 @@
+---
+title: Exercice 5 — Inverser une file
+description: Inverser récursivement une file et suivre l’exécution d’une procédure sur une pile.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+1. Soit `Q` une file d’entiers. Écrire une procédure récursive **ReverseQueue** qui inverse les éléments de `Q`, puis donner sa complexité.
+2. Soit `S` une pile d’entiers contenant les éléments suivants : `[-1, 6, 8, 0, -7, 0, -3, 9]` (`Top = 9`). Considérer la procédure suivante :
+
+```text
+Procedure ThingStack(I/O S : Stack);
+Var x : integer;
+Begin
+    If Not isEmpty(S) Then
+        Pop(S, x);
+        ThingStack(S);
+        If x > 0 Then Push(S, x) EndIf;
+    Else
+        x ← -20;
+    EndIf;
+    If x < 0 Then Push(S, -x) EndIf;
+End;
+```
+
+Donner le contenu de la pile `S` après l’exécution de cette procédure (préciser le sommet).
+
+## Solution
+
+<Solution>
+
+**Idée.** Retirer l’élément en tête, inverser récursivement le reste de la file, puis remettre cet élément. Pour la pile, suivre les appels jusqu’à la pile vide et appliquer les empilements lors du retour.
+
+<SolutionFile file="TD Exercices/Recursion/Exo5.algo" />
+
+<Complexity>
+
+Pour `n` éléments, `ReverseQueue` retire puis réinsère chaque élément une fois : **O(n)** en temps. `ThingStack` traite également chacun de ses `n` éléments une fois : **O(n)** en temps.
+
+</Complexity>
+
+</Solution>

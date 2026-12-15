@@ -1,0 +1,34 @@
+---
+title: Exercise 1 — Longest increasing sublist
+description: Find the first longest increasing sublist and detach it.
+sidebar:
+  order: 1
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `H` be the head of a singly linked list. We aim to find and detach the longest increasing sublist from this list.
+
+1. Write a procedure **LongestSub** that returns the size `Sx` of the first longest increasing sublist and the pointer `Px` to its first element.
+2. Write a procedure **DetachLong** that detaches the sublist `Px` from the original list `H`.
+3. Provide the asymptotic complexity of the procedure **DetachLong**.
+
+## Solution
+
+<Solution>
+
+**Idea.** Scan the list once, keeping the start and length of the longest increasing run. Then reconnect the nodes before and after that run.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo1.algo" />
+
+<Complexity>
+
+`LongestSub` scans at most `n` nodes. `DetachLong` calls it, then scans at most `n` more nodes to find the predecessor and the end of the run. Thus the total time is **O(n)**.
+
+</Complexity>
+
+</Solution>

@@ -1,0 +1,76 @@
+Type
+    PNode = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PNode;
+    EndRecord;
+
+    PDNode = ^DNode;
+    DNode = Record
+        Data : Integer;
+        Prev, Next : PDNode;
+    EndRecord;
+
+    DList = Record
+        Head, Tail : PDNode;
+    EndRecord;
+
+Function IsPrefix(I/ L1 : PNode, I/ L2 : PNode) : Boolean;
+Begin
+    While (L1 <> Nil AND L2 <> Nil AND L1^.Data = L2^.Data) Do
+        L1 <- L1^.Next;
+        L2 <- L2^.Next;
+    EndWhile;
+    Return (L1 = Nil);
+End;
+
+{ IsPrefix takes O(min(m, n)) time for list lengths m and n. }
+
+Function IsSuffix(I/ L1 : PNode, I/ L2 : PNode) : Boolean;
+Var
+    Start1, Start2 : PNode;
+    Length1, Length2, i : Integer;
+Begin
+    Start1 <- L1;
+    Start2 <- L2;
+    Length1 <- 0;
+    Length2 <- 0;
+    While (L1 <> Nil) Do
+        Length1 <- Length1 + 1;
+        L1 <- L1^.Next;
+    EndWhile;
+    While (L2 <> Nil) Do
+        Length2 <- Length2 + 1;
+        L2 <- L2^.Next;
+    EndWhile;
+
+    If (Length1 > Length2) Then
+        Return False;
+    EndIf;
+
+    L2 <- Start2;
+    For (i <- 1 To Length2 - Length1) Do
+        L2 <- L2^.Next;
+    EndFor;
+    Return IsPrefix(Start1, L2);
+End;
+
+{ A singly linked suffix check takes O(m + n) time. }
+
+Function IsSuffixDoubly(I/ L1 : DList, I/ L2 : DList) : Boolean;
+Var
+    Current1, Current2 : PDNode;
+Begin
+    Current1 <- L1.Tail;
+    Current2 <- L2.Tail;
+    While (Current1 <> Nil AND Current2 <> Nil) Do
+        If (Current1^.Data <> Current2^.Data) Then
+            Return False;
+        EndIf;
+        Current1 <- Current1^.Prev;
+        Current2 <- Current2^.Prev;
+    EndWhile;
+    Return (Current1 = Nil);
+End;
+
+{ With doubly linked lists and tail pointers, IsSuffixDoubly is O(m). }

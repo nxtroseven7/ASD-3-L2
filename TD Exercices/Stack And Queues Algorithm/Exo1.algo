@@ -1,7 +1,7 @@
-Procedure DisplayStackRev(IO/ S : Stack)
+Procedure DisplayStackRev(IO/ S : Stack);
 Var
-    R : Stack
-    x : Integer
+    R : Stack;
+    x : Integer;
 Begin
 
     InitStack(R);
@@ -19,10 +19,10 @@ Begin
 
 End;
 
-Function Occurrence(IO/ S : Stack, Val : Integer) : Integer
+Function Occurrence(IO/ S : Stack, Val : Integer) : Integer;
 Var
-    R : Stack
-    x, Counter : Integer
+    R : Stack;
+    x, Counter : Integer;
 Begin
 
     Counter <- 0;
@@ -45,10 +45,10 @@ Begin
 
 End;
 
-Procedure DeleteMul(IO/ S : Stack, Mul : Integer)
+Procedure DeleteMul(IO/ S : Stack, Mul : Integer);
 Var
-    R : Stack
-    x : Integer
+    R : Stack;
+    x : Integer;
 Begin
 
     InitStack(R);
@@ -67,10 +67,10 @@ Begin
 
 End;
 
-Procedure Insert(IO/ S : Stack, Val : Integer)
+Procedure Insert(IO/ S : Stack, Val : Integer);
 Var
-    R : Stack
-    x : Integer
+    R : Stack;
+    x : Integer;
 Begin
 
     InitStack(R);
@@ -89,10 +89,10 @@ Begin
 
 End;
 
-Procedure ReverseStack(IO/ S : Stack)
+Procedure ReverseStack(IO/ S : Stack);
 Var
-    R : Stack
-    x : Integer
+    R : Stack;
+    x : Integer;
 Begin
 
     InitStack(R);

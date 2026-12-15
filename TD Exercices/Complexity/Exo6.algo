@@ -1,0 +1,23 @@
+Function BinarySearch(I/ N : Integer, I/ A : Array[1..N] Of Integer,
+                      I/ V : Integer) : Boolean;
+Var
+    LeftIndex, RightIndex, Middle : Integer;
+Begin
+    LeftIndex <- 1;
+    RightIndex <- N;
+
+    While (LeftIndex <= RightIndex) Do
+        Middle <- (LeftIndex + RightIndex) Div 2;
+        If (A[Middle] = V) Then
+            Return True;
+        EndIf;
+
+        If (A[Middle] < V) Then
+            LeftIndex <- Middle + 1;
+        Else
+            RightIndex <- Middle - 1;
+        EndIf;
+    EndWhile;
+
+    Return False;
+End;

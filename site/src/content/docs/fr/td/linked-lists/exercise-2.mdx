@@ -1,0 +1,34 @@
+---
+title: Exercice 2 — Préfixes et suffixes
+description: Vérifier les préfixes et suffixes d’une liste et accélérer le test de suffixe.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soient `L1` et `L2` deux listes simplement chaînées d’entiers. On dit que `L1` est un préfixe de `L2` si `L2` commence par `L1`. Exemple : `L1 = {3, 7}` ; `L2 = {3, 7, 1, 4, 0}`.
+
+1. Écrire une fonction **isPrefix** qui vérifie si `L1` est un préfixe de `L2`. Donner sa complexité.
+2. `L1` est un suffixe de `L2` si `L2` se termine par `L1`. Exemple : `L1 = {3, 7}` ; `L2 = {1, 4, 0, 3, 7}`. Expliquer le principe d’une fonction **isSuffix** qui vérifie si une liste `L1` est un suffixe d’une liste `L2`. Donner sa complexité.
+3. Proposer une modification de la structure de la liste afin de réduire la complexité de **isSuffix**, puis écrire cette fonction avec la nouvelle structure.
+
+## Solution
+
+<Solution>
+
+**Idée.** Comparer les nœuds depuis la tête pour tester un préfixe. Pour un suffixe en listes simplement chaînées, aligner d’abord les longueurs. Avec des listes doublement chaînées et des pointeurs de queue, comparer depuis les queues.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo2.algo" />
+
+<Complexity>
+
+Pour des tailles `m` et `n`, `IsPrefix` compare au plus `min(m, n)` nœuds : **O(min(m, n))** en temps. `IsSuffix` compte d’abord les deux listes, puis les aligne et les compare : **O(m + n)**. `IsSuffixDoubly` compare depuis les queues jusqu’à une différence ou la fin de la plus courte liste : **O(min(m, n))**.
+
+</Complexity>
+
+</Solution>

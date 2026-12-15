@@ -1,0 +1,29 @@
+Procedure Reorder(I/ N : Integer, IO/ A : Array[1..N] Of Integer);
+Var
+    I, ZeroCount, OneCount, Position : Integer;
+Begin
+    ZeroCount <- 0;
+    OneCount <- 0;
+
+    For I <- 1 To N Do
+        If (A[I] = 0) Then
+            ZeroCount <- ZeroCount + 1;
+        ElseIf (A[I] = 1) Then
+            OneCount <- OneCount + 1;
+        EndIf;
+    EndFor;
+
+    Position <- 1;
+    For I <- 1 To ZeroCount Do
+        A[Position] <- 0;
+        Position <- Position + 1;
+    EndFor;
+    For I <- 1 To OneCount Do
+        A[Position] <- 1;
+        Position <- Position + 1;
+    EndFor;
+    While (Position <= N) Do
+        A[Position] <- 2;
+        Position <- Position + 1;
+    EndWhile;
+End;

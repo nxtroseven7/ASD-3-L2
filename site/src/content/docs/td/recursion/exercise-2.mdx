@@ -1,0 +1,31 @@
+---
+title: Exercise 2 — Replace zero digits
+description: Recursively replace every zero digit with five and give the time complexity.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+1. Let `n` be a natural number, write a recursive function that replaces any digit `0` in `n` with the digit `5`. Example: `n = 2050060` becomes `2555565`.
+2. Provide the time complexity of this function.
+
+## Solution
+
+<Solution>
+
+**Idea.** Recursively process all digits except the last, then append the transformed last digit.
+
+<SolutionFile file="TD Exercices/Recursion/Exo2.algo" />
+
+<Complexity>
+
+For a `d`-digit number, one recursive call handles each digit. The running time is **O(d)**.
+
+</Complexity>
+
+</Solution>

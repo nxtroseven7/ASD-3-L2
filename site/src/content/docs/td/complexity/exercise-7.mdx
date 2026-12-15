@@ -1,0 +1,32 @@
+---
+title: Exercise 7 — Element equal to the sum of the others
+description: Solve the array problem directly, then improve its time complexity.
+sidebar:
+  order: 7
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+
+## Question
+
+Given an array of $n$ integers, we want to know if one of its elements is equal to the sum of the $n-1$ other elements.
+
+Example: `A = [3, 8, -6, 3, -1, 9]`. The second element (`8`) is equal to the sum of the other five.
+
+a. A first approach consists of calculating the sum of the other elements for each element of the array and checking whether it is equal to the element. Write this algorithm. Give its complexity.
+
+b. We can improve, in the sense of complexity, the previous algorithm. Write this second algorithm and give its complexity.
+
+## Solution
+
+<Solution>
+
+`ExistsByOtherSum` directly calculates the sum excluding each element. `ExistsByTotalSum` first calculates the array total, then checks whether an element equals `total - element`.
+
+<SolutionFile file="TD Exercices/Complexity/Exo7.algo" />
+
+The direct approach uses a nested scan and takes **O(n²)** time. The improved approach makes
+two linear scans, so it takes **O(n)** time.
+
+</Solution>

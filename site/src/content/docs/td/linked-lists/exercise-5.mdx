@@ -1,0 +1,33 @@
+---
+title: Exercise 5 — Compare list sizes
+description: Check whether the second singly linked list is twice as long as the first.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `L1` and `L2` be two singly linked lists of integers.
+
+1. Write a function **Twice** that checks whether the size of `L2` is twice that of `L1`.
+2. Provide its time complexity as a function of the sizes of both lists.
+
+## Solution
+
+<Solution>
+
+**Idea.** Count the nodes in each list and compare the second count with twice the first.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo5.algo" />
+
+<Complexity>
+
+Counting the `m` nodes of `L1` and the `n` nodes of `L2` takes **O(m + n)** time.
+
+</Complexity>
+
+</Solution>

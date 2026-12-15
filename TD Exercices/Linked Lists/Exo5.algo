@@ -1,0 +1,25 @@
+Type
+    PNode = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PNode;
+    EndRecord;
+
+Function Twice(I/ L1 : PNode, I/ L2 : PNode) : Boolean;
+Var
+    Size1, Size2 : Integer;
+Begin
+    Size1 <- 0;
+    Size2 <- 0;
+    While (L1 <> Nil) Do
+        Size1 <- Size1 + 1;
+        L1 <- L1^.Next;
+    EndWhile;
+    While (L2 <> Nil) Do
+        Size2 <- Size2 + 1;
+        L2 <- L2^.Next;
+    EndWhile;
+    Return (Size2 = 2 * Size1);
+End;
+
+{ For list sizes m and n, Twice takes O(m + n) time and O(1) extra space. }

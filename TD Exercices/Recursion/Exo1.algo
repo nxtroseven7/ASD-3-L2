@@ -1,0 +1,83 @@
+{ Exercise 1 }
+Function SumFirstNOdd(I/ N : Integer) : Integer;
+Begin
+    If (N <= 0) Then
+        Return 0;
+    EndIf;
+    Return (2 * N - 1) + SumFirstNOdd(N - 1);
+End;
+
+Procedure DisplayMultipleThree(I/ N : Integer);
+Begin
+    If (N > 0) Then
+        Write(3 * N);
+        DisplayMultipleThree(N - 1);
+    EndIf;
+End;
+
+Function NumberDigits(I/ N : Integer) : Integer;
+Begin
+    If (N < 0) Then
+        Return NumberDigits(-N);
+    EndIf;
+    If (N < 10) Then
+        Return 1;
+    EndIf;
+    Return 1 + NumberDigits(N Div 10);
+End;
+
+Procedure DisplayEven(I/ N : Integer);
+Var
+    Value : Integer;
+    Digit : Integer;
+Begin
+    Value <- Abs(N);
+    If (Value >= 10) Then
+        DisplayEven(Value Div 10);
+    EndIf;
+    Digit <- Value Mod 10;
+    If (Digit Mod 2 = 0) Then
+        Write(Digit);
+    EndIf;
+End;
+
+Function Power(I/ A : Integer, I/ B : Integer) : Integer;
+Begin
+    If (B = 0) Then
+        Return 1;
+    EndIf;
+    Return A * Power(A, B - 1);
+End;
+
+Function PalindromeRange(I/ M : String, I/ LeftIndex : Integer,
+                         I/ RightIndex : Integer) : Boolean;
+Begin
+    If (LeftIndex >= RightIndex) Then
+        Return True;
+    EndIf;
+    If (M[LeftIndex] <> M[RightIndex]) Then
+        Return False;
+    EndIf;
+    Return PalindromeRange(M, LeftIndex + 1, RightIndex - 1);
+End;
+
+Function Palindrome(I/ M : String, I/ N : Integer) : Boolean;
+Begin
+    Return PalindromeRange(M, 1, N);
+End;
+
+Function BinaryToDecimal(I/ N : Integer) : Integer;
+Begin
+    If (N = 0) Then
+        Return 0;
+    EndIf;
+    Return (N Mod 10) + 2 * BinaryToDecimal(N Div 10);
+End;
+
+Function GCD(I/ A : Integer, I/ B : Integer) : Integer;
+Begin
+    If (B = 0) Then
+        Return A;
+    EndIf;
+    Return GCD(B, A Mod B);
+End;

@@ -1,0 +1,79 @@
+Type
+    PNode = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PNode;
+    EndRecord;
+
+    PDNode = ^DNode;
+    DNode = Record
+        Data : Integer;
+        Prev, Next : PDNode;
+    EndRecord;
+
+    CircularSList = Record
+        Tail : PNode;
+    EndRecord;
+
+    CircularDList = Record
+        Head, Tail : PDNode;
+    EndRecord;
+
+Procedure LeftRotation(IO/ Head : PNode);
+Var
+    Tail : PNode;
+Begin
+    If (Head <> Nil AND Head^.Next <> Nil) Then
+        Tail <- Head;
+        While (Tail^.Next <> Nil) Do
+            Tail <- Tail^.Next;
+        EndWhile;
+        Tail^.Next <- Head;
+        Head <- Head^.Next;
+        Tail^.Next^.Next <- Nil;
+    EndIf;
+End;
+
+{ LeftRotation on a singly linked list takes O(n) time. }
+
+Procedure LeftRotationCircular(IO/ L : CircularSList);
+Begin
+    If (L.Tail <> Nil AND L.Tail^.Next <> L.Tail) Then
+        L.Tail <- L.Tail^.Next;
+    EndIf;
+End;
+
+{ A circular singly linked list with a tail pointer rotates left in O(1). }
+
+Procedure RightRotationCircular(IO/ L : CircularSList);
+Var
+    Previous : PNode;
+Begin
+    If (L.Tail <> Nil AND L.Tail^.Next <> L.Tail) Then
+        Previous <- L.Tail^.Next;
+        While (Previous^.Next <> L.Tail) Do
+            Previous <- Previous^.Next;
+        EndWhile;
+        L.Tail <- Previous;
+    EndIf;
+End;
+
+{ RightRotationCircular takes O(n); a doubly linked circular list makes both rotations O(1). }
+
+Procedure LeftRotationDoubly(IO/ L : CircularDList);
+Begin
+    If (L.Head <> Nil AND L.Head <> L.Tail) Then
+        L.Tail <- L.Head;
+        L.Head <- L.Head^.Next;
+    EndIf;
+End;
+
+Procedure RightRotationDoubly(IO/ L : CircularDList);
+Begin
+    If (L.Head <> Nil AND L.Head <> L.Tail) Then
+        L.Head <- L.Tail;
+        L.Tail <- L.Tail^.Prev;
+    EndIf;
+End;
+
+{ Both doubly linked circular rotations take O(1) time. }

@@ -1,0 +1,28 @@
+---
+title: Exercice 9 — Plus petit commun multiple
+description: Calculer le PPCM de deux entiers sans appeler un algorithme de PGCD.
+sidebar:
+  order: 9
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+
+## Énoncé
+
+Écrire une fonction qui calcule le plus petit commun multiple (PPCM) de deux entiers `A` et `B` (sans utiliser le plus grand commun diviseur, PGCD), puis donner sa complexité asymptotique.
+
+## Solution
+
+<Solution>
+
+Commencer par le plus grand entier positif et l’ajouter à lui-même jusqu’à obtenir un candidat divisible par les deux valeurs. La fonction traite aussi les entiers négatifs avec leurs valeurs absolues ; si l’une des valeurs vaut zéro, elle renvoie zéro.
+
+<SolutionFile file="TD Exercices/Complexity/Exo9.algo" />
+
+Soit $M=\max(|A|,|B|)$ et $m=\min(|A|,|B|)$. Le candidat augmente de $M$ jusqu’au PPCM.
+Comme $\operatorname{ppcm}(|A|,|B|)\le |A||B|$, il y a au plus $m$ itérations. La complexité
+temporelle est donc **O(min(|A|, |B|))** (en supposant que les opérations arithmétiques sur les
+entiers prennent un temps constant).
+
+</Solution>

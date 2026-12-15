@@ -1,0 +1,30 @@
+---
+title: Exercice 6 — Suppression dans une liste circulaire
+description: Supprimer en temps constant le nœud pointé dans une liste circulaire simplement chaînée.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `L` une liste circulaire simplement chaînée, et soit `P` un pointeur vers un élément `X` de cette liste. Écrire une procédure **DeleteX** qui supprime l’élément `X` de cette liste en temps $O(1)$.
+
+## Solution
+
+<Solution>
+
+**Idée.** Copier la valeur du successeur dans le nœud pointé, puis supprimer le successeur. Traiter séparément le cas où la liste contient un seul nœud.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo6.algo" />
+
+<Complexity>
+
+La procédure ne consulte et ne modifie que `P`, son successeur et le pointeur de queue; elle ne parcourt pas la liste. Sa complexité temporelle est **O(1)**.
+
+</Complexity>
+
+</Solution>

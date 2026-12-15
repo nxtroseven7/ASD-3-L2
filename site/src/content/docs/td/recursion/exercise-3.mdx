@@ -1,0 +1,33 @@
+---
+title: Exercise 3 — Search a descending array
+description: Implement recursive sequential and binary searches for a descending array.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `A` be an array of `n` integers (`n ≤ 50`) sorted in descending order. Write a recursive function that checks the existence of a given value `Val` in `A`, for each of the following methods:
+
+1. Sequential search.
+2. Binary search.
+
+## Solution
+
+<Solution>
+
+**Idea.** Sequential search checks one more element per call. Binary search halves the remaining interval; because the array is descending, values larger than the middle element are in the left half.
+
+<SolutionFile file="TD Exercices/Recursion/Exo3.algo" />
+
+<Complexity>
+
+Sequential search checks up to all `n` values, so its worst-case time is **O(n)**. Binary search halves the interval on every call, giving **O(log n)** time.
+
+</Complexity>
+
+</Solution>

@@ -1,0 +1,33 @@
+---
+title: Exercice 5 — Comparer les tailles de listes
+description: Vérifier si la deuxième liste est deux fois plus longue que la première.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soient `L1` et `L2` deux listes simplement chaînées d’entiers.
+
+1. Écrire une fonction **Twice** qui vérifie si la taille de `L2` est le double de celle de `L1`.
+2. Donner sa complexité en temps en fonction des tailles des deux listes.
+
+## Solution
+
+<Solution>
+
+**Idée.** Compter les nœuds de chaque liste et comparer la seconde taille au double de la première.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo5.algo" />
+
+<Complexity>
+
+Compter les `m` nœuds de `L1` et les `n` nœuds de `L2` prend **O(m + n)** en temps.
+
+</Complexity>
+
+</Solution>

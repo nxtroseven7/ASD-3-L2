@@ -1,7 +1,7 @@
-Function DisplayQueueRev(IO/ Q : Queue) : Queue
+Function DisplayQueueRev(IO/ Q : Queue) : Queue;
 Var
-    S, R : Stack
-    x : Integer
+    S, R : Stack;
+    x : Integer;
 Begin
 
     InitStack(S);
@@ -27,10 +27,10 @@ Begin
 
 End;
 
-Function OccurrenceQueue(IO/ Q : Queue, Val : Integer) : Integer
+Function OccurrenceQueue(IO/ Q : Queue, Val : Integer) : Integer;
 Var
-    T : Queue
-    x, Counter : Integer
+    T : Queue;
+    x, Counter : Integer;
 Begin
 
     InitQueue(T);
@@ -49,10 +49,10 @@ Begin
 
 End;
 
-Procedure DeleteQueueFirst(IO/ Q : Queue, Val : Integer)
+Procedure DeleteQueueFirst(IO/ Q : Queue, Val : Integer);
 Var
-    T : Queue
-    x : Integer
+    T : Queue;
+    x : Integer;
 Begin
 
     InitQueue(T);
@@ -74,10 +74,10 @@ Begin
 
 End;
 
-Procedure InsertQueue(IO/ Q : Queue, Val : Integer)
+Procedure InsertQueue(IO/ Q : Queue, Val : Integer);
 Var
-    T : Queue
-    x : Integer
+    T : Queue;
+    x : Integer;
 Begin
 
     InitQueue(T);
@@ -97,10 +97,10 @@ Begin
 
 End;
 
-Procedure ReverseQueue(IO/ Q : Queue)
+Procedure ReverseQueue(IO/ Q : Queue);
 Var
-    S : Stack
-    x : Integer
+    S : Stack;
+    x : Integer;
 Begin
 
     InitStack(S);

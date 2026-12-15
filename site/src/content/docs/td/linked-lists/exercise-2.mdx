@@ -1,0 +1,34 @@
+---
+title: Exercise 2 — Prefixes and suffixes
+description: Check linked-list prefixes and suffixes, including a faster suffix check.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `L1` and `L2` be two singly linked lists of integers. We say that `L1` is a prefix of `L2` if `L2` starts with `L1`. Example: `L1 = {3, 7}`; `L2 = {3, 7, 1, 4, 0}`.
+
+1. Write a function **isPrefix** that checks if `L1` is a prefix of `L2`. Provide its complexity.
+2. `L1` is called a suffix of `L2` if `L2` ends with `L1`. Example: `L1 = {3, 7}`; `L2 = {1, 4, 0, 3, 7}`. Explain the principle of a function **isSuffix** that checks if a list `L1` is a suffix of a list `L2`. Provide its complexity.
+3. Propose a modification to the structure of the list in order to reduce the complexity of the function **isSuffix**, and then write this function using the new structure.
+
+## Solution
+
+<Solution>
+
+**Idea.** Compare nodes from the head for a prefix. For a singly linked suffix check, align the list lengths first. With doubly linked lists and tail pointers, compare backwards from the tails.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo2.algo" />
+
+<Complexity>
+
+For lengths `m` and `n`, `IsPrefix` compares at most `min(m, n)` nodes, so it takes **O(min(m, n))** time. Singly linked `IsSuffix` first counts both lists, then aligns and compares them, taking **O(m + n)** time. `IsSuffixDoubly` compares backward until a mismatch or the shorter list ends, taking **O(min(m, n))** time.
+
+</Complexity>
+
+</Solution>

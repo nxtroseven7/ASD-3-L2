@@ -1,0 +1,71 @@
+---
+title: Exercice 4 — Comptage des itérations
+description: Compter les itérations de quatre boucles en fonction des entiers positifs m et n.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Déterminer la complexité temporelle des actions suivantes en fonction du nombre d’itérations effectuées, où $m$ et $n$ sont deux entiers positifs.
+
+**Action A**
+
+```text
+i <- 1; j <- 1;
+While i <= n And j <= m Do
+    i <- i + 1; j <- j + 1;
+EndWhile;
+```
+
+**Action B**
+
+```text
+i <- 1; j <- 1;
+While i <= n Or j <= m Do
+    i <- i + 1; j <- j + 1;
+EndWhile;
+```
+
+**Action C**
+
+```text
+i <- 1; j <- 1;
+While i <= n Do
+    If j <= m Then j <- j + 1;
+    Else i <- i + 1;
+    EndIf;
+EndWhile;
+```
+
+**Action D**
+
+```text
+i <- 1; j <- 1;
+While i <= n Do
+    If j <= m Then j <- j + 1;
+    Else i <- i + 1; j <- 1;
+    EndIf;
+EndWhile;
+```
+
+## Solution
+
+<Solution>
+
+| Action | Nombre d’itérations | Complexité temporelle |
+| :--- | :--- | :--- |
+| A | $\min(n,m)$ | $O(\min(n,m))$ |
+| B | $\max(n,m)$ | $O(\max(n,m))$ |
+| C | $m+n$ | $O(m+n)$ |
+| D | $n(m+1)$ | $O(nm)$ |
+
+Dans A, les deux compteurs avancent ensemble et la condition `And` devient fausse lorsque la
+plus petite borne est dépassée. Dans B, `Or` reste vraie jusqu’au dépassement de la plus grande
+borne. Dans C, `j` avance $m$ fois une seule fois, puis `i` avance $n$ fois. Dans D, chacune des
+$n$ valeurs de `i` nécessite $m$ incréments de `j` puis une itération pour réinitialiser `j` et
+incrémenter `i`.
+
+</Solution>

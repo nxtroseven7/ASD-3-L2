@@ -1,0 +1,30 @@
+---
+title: Exercise 3 — Comparing execution times
+description: Compare two running-time formulas and find the size where their order changes.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Algorithms $A$ and $B$ spend exactly
+$T_A(n)=0.1n^2\log_{10}(n)$ and $T_B(n)=2.5n^2$ microseconds, respectively, for a problem of size $n$.
+
+1. Choose the algorithm that is better in the Big-O sense, and find a problem size $n_0$ such that for any larger size $n>n_0$ the chosen algorithm outperforms the other.
+2. If your problems are of size $n\le10^9$, which algorithm will you recommend?
+
+## Solution
+
+<Solution>
+
+1. $A$ takes $\Theta(n^2\log n)$, while $B$ takes $\Theta(n^2)$. Thus $B$ is better in the Big-O sense. For $n>10^{25}$, $\log_{10}(n)>25$, so
+   $T_A(n)>0.1n^2\cdot25=2.5n^2=T_B(n)$. We can choose $n_0=10^{25}$; for every $n>n_0$, $B$ is faster.
+2. For $1\le n\le10^9$, $\log_{10}(n)\le9$, so $T_A(n)\le0.9n^2<2.5n^2=T_B(n)$. For this size range, recommend $A$.
+
+Asymptotically, the logarithmic factor makes $A$ slower than $B$, even though $A$ is faster for
+the stated finite range up to $10^9$. This illustrates why Big-O alone does not determine which
+algorithm is faster for every practical input size.
+
+</Solution>

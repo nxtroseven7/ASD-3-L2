@@ -1,0 +1,27 @@
+---
+title: Exercise 9 — Least common multiple
+description: Calculate the LCM of two integers without calling a GCD algorithm.
+sidebar:
+  order: 9
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+
+## Question
+
+Write a function to calculate the least common multiple (LCM) of two integers `A` and `B` (without using the greatest common divisor, GCD), and then provide its asymptotic complexity.
+
+## Solution
+
+<Solution>
+
+Start at the larger positive input and repeatedly add it until the candidate is divisible by both inputs. The function also handles negative inputs by using their absolute values; if either input is zero, it returns zero.
+
+<SolutionFile file="TD Exercices/Complexity/Exo9.algo" />
+
+Let $M=\max(|A|,|B|)$ and $m=\min(|A|,|B|)$. The candidate increases by $M$ until reaching the LCM.
+Since $\operatorname{lcm}(|A|,|B|)\le |A||B|$, there are at most $m$ iterations. Thus the
+time complexity is **O(min(|A|, |B|))** (assuming constant-time integer arithmetic).
+
+</Solution>

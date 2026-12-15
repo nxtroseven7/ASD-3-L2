@@ -1,0 +1,44 @@
+---
+title: Exercise 4 — Evolving a word
+description: Use a circular linked list to apply letter-replacement rules at each step.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+We want to build a word based on the three letters A, B and C by respecting the following rules:
+
+At the beginning (at step 0) the word is reduced to A. Then at each step of evolution:
+
+- A is transformed into B A C.
+- B is transformed into C A B.
+- C is deleted.
+
+Example: `A → BAC → CAB BAC → BAC CAB CAB BAC → …`
+
+We want to know the word at a given step `n`. Using a circular linked list, where each node contains a letter (A, B, or C):
+
+1. Write a procedure **Display** to display the elements of this list.
+2. Write an algorithm that tracks the evolution of the word and displays the constructed word at each step.
+3. Provide the complexity of this algorithm.
+
+## Solution
+
+<Solution>
+
+**Idea.** At each step, process only the letters that existed at the start of that step. Replace A and B in place and insert their two extra letters; remove C.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo4.algo" />
+
+<Complexity>
+
+Each A or B creates two A/B letters and one C; C is removed at the next step. Therefore the number of A/B letters doubles each step, and the word has `3 × 2^(n - 1)` letters after step `n ≥ 1`. Processing and displaying all steps sums to **O(2^N)** time.
+
+</Complexity>
+
+</Solution>

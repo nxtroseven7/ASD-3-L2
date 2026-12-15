@@ -1,0 +1,34 @@
+Procedure ReverseFirstK(IO/ Q : Queue, I/ K : Integer);
+Var
+    X : Integer;
+Begin
+    If (K > 0) Then
+        Dequeue(Q, X);
+        ReverseFirstK(Q, K - 1);
+        Enqueue(Q, X);
+    EndIf;
+End;
+
+Procedure RotateLeftRec(IO/ Q : Queue, I/ Count : Integer);
+Var
+    X : Integer;
+Begin
+    If (Count > 0 AND NOT IsQEmpty(Q)) Then
+        Dequeue(Q, X);
+        Enqueue(Q, X);
+        RotateLeftRec(Q, Count - 1);
+    EndIf;
+End;
+
+Procedure ReverseK(IO/ Q : Queue, I/ N : Integer, I/ K : Integer);
+Begin
+    If (K > 0 AND N > 1) Then
+        If (K > N) Then
+            K <- N;
+        EndIf;
+        RotateLeftRec(Q, N - K);
+        ReverseFirstK(Q, K);
+    EndIf;
+End;
+
+{ ReverseK takes O(n) time and O(n) recursive stack space. }

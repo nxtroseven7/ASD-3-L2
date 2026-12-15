@@ -1,8 +1,8 @@
-Procedure ReverseFK(IO/ Q : Queue, K : Integer)
+Procedure ReverseFK(IO/ Q : Queue, K : Integer);
 Var
-    S : Stack
-    x : Integer
-    R : Queue
+    S : Stack;
+    x : Integer;
+    R : Queue;
 Begin
 
     InitStack(S);
@@ -27,11 +27,11 @@ Begin
 
 End;
 
-Procedure ReverseLK(IO/ Q : Queue, K : Integer)
+Procedure ReverseLK(IO/ Q : Queue, K : Integer);
 Var
-    n, i, x : Integer
-    T : Queue
-    S : Stack
+    n, i, x : Integer;
+    T : Queue;
+    S : Stack;
 Begin
 
     InitQueue(T);

@@ -1,0 +1,27 @@
+---
+title: Exercice 6 — Recherche dichotomique
+description: Chercher une valeur dans un tableau croissant et analyser l’algorithme.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+
+## Énoncé
+
+Soit `T` un tableau de $n$ entiers trié par ordre croissant. Écrire une fonction qui vérifie si une valeur donnée `V` existe dans ce tableau en utilisant la recherche dichotomique, puis donner sa complexité.
+
+## Solution
+
+<Solution>
+
+À chaque étape, comparer `V` à l’élément du milieu et conserver uniquement la moitié qui peut le contenir.
+
+<SolutionFile file="TD Exercices/Complexity/Exo6.algo" />
+
+L’intervalle de recherche est divisé par deux après chaque comparaison : le temps dans le pire
+cas est **O(log n)**. Si l’élément du milieu est trouvé dès la première comparaison, le meilleur
+cas est **O(1)**.
+
+</Solution>

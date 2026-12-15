@@ -1,0 +1,37 @@
+Function ExistsByOtherSum(I/ N : Integer, I/ A : Array[1..N] Of Integer) : Boolean;
+Var
+    I, J, OtherSum : Integer;
+Begin
+    For I <- 1 To N Do
+        OtherSum <- 0;
+        For J <- 1 To N Do
+            If (J <> I) Then
+                OtherSum <- OtherSum + A[J];
+            EndIf;
+        EndFor;
+
+        If (A[I] = OtherSum) Then
+            Return True;
+        EndIf;
+    EndFor;
+
+    Return False;
+End;
+
+Function ExistsByTotalSum(I/ N : Integer, I/ A : Array[1..N] Of Integer) : Boolean;
+Var
+    I, TotalSum : Integer;
+Begin
+    TotalSum <- 0;
+    For I <- 1 To N Do
+        TotalSum <- TotalSum + A[I];
+    EndFor;
+
+    For I <- 1 To N Do
+        If (A[I] = TotalSum - A[I]) Then
+            Return True;
+        EndIf;
+    EndFor;
+
+    Return False;
+End;

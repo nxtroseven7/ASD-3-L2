@@ -1,0 +1,26 @@
+---
+title: Exercise 6 — Binary search
+description: Search an ascending integer array and analyze the algorithm.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+
+## Question
+
+Let `T` be an array of $n$ integers sorted in ascending order. Write a function that checks if a given value `V` exists in this array using binary search, then provide its complexity.
+
+## Solution
+
+<Solution>
+
+At each step, compare `V` with the middle element and keep only the half that can contain it.
+
+<SolutionFile file="TD Exercices/Complexity/Exo6.algo" />
+
+The search interval is halved after every comparison, so the worst-case time is **O(log n)**.
+If the middle element matches immediately, the best-case time is **O(1)**.
+
+</Solution>

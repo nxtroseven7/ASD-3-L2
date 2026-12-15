@@ -1,0 +1,37 @@
+---
+title: Exercice 4 — Opérations récursives sur une liste
+description: Afficher, rechercher, supprimer et sommer récursivement les éléments d’une liste.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `L` une liste d’entiers. Écrire les fonctions récursives suivantes :
+
+1. Afficher les éléments de `L`.
+2. Afficher les éléments de `L` dans l’ordre inverse.
+3. Vérifier la présence d’une valeur `X` dans `L` et retourner son adresse.
+4. Supprimer tous les éléments de la liste `L`.
+5. Calculer la somme des `K` premiers éléments.
+6. Calculer la somme des `K` derniers éléments.
+
+## Solution
+
+<Solution>
+
+**Idée.** Avancer au nœud suivant à chaque appel récursif. Pour l’affichage inverse, écrire après l’appel; pour les `K` derniers éléments, ignorer d’abord les nœuds précédents.
+
+<SolutionFile file="TD Exercices/Recursion/Exo4.algo" />
+
+<Complexity>
+
+Pour une liste de `n` nœuds, l’affichage, l’affichage inverse, la recherche et la suppression parcourent chaque nœud au plus une fois : **O(n)** en temps. `SumFirstK` visite au plus `min(K, n)` nœuds : **O(min(K, n))** en temps. `SumLastK` compte la liste puis parcourt le suffixe nécessaire : **O(n)** en temps.
+
+</Complexity>
+
+</Solution>

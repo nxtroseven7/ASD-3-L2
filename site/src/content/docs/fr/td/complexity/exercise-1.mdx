@@ -1,0 +1,44 @@
+---
+title: Exercice 1 — Propriétés du grand O
+description: Simplifier sept expressions de complexité à l’aide des termes dominants.
+sidebar:
+  order: 1
+---
+
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+À l’aide des propriétés, déterminer la complexité asymptotique en notation grand O pour les
+complexités suivantes, où $k$ est une constante entière avec $k \ll n$ :
+
+1. $T(n) = 4n^2 + 30n + 2000$
+2. $T(n) = 500n^3 + 10n^2 + 70n + 13$
+3. $T(n) = 2^n + 17n^2 + 20n + 7$
+4. $T(n) = 40k + 3$
+5. $T(n) = 3\log_2(n) + 2n + 4$
+6. $T(n) = 2\log(n) + 3$
+7. $T(n) = 4\log_2(k) + 2kn^2 + 1$
+
+## Solution
+
+<Solution>
+
+On conserve le terme qui croît le plus vite. Comme $k$ est constant, les facteurs qui ne dépendent que de $k$ sont des constantes.
+
+| Item | Grand O |
+| :--- | :--- |
+| 1 | $O(n^2)$ |
+| 2 | $O(n^3)$ |
+| 3 | $O(2^n)$ |
+| 4 | $O(1)$ |
+| 5 | $O(n)$ |
+| 6 | $O(\log n)$ |
+| 7 | $O(n^2)$ |
+
+Un terme exponentiel croît plus vite que tout polynôme, donc l’item 3 est en $O(2^n)$. Pour les
+autres expressions, le terme polynomial de plus haut degré domine ; les logarithmes et les
+constantes croissent moins vite. La base d’un logarithme supérieure à 1 ne change pas sa classe
+de complexité.
+
+</Solution>

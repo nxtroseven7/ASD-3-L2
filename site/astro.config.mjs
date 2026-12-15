@@ -54,7 +54,10 @@ export default defineConfig({
 					label: 'Travaux dirigés',
 					items: [
 						{ label: 'Series 0 — Basics revision', translations: { fr: 'Série 0 — Révision des bases' }, collapsed: true, items: [{ autogenerate: { directory: 'td/series-0' } }] },
+						{ label: 'Series 1 — Algorithm Complexity', translations: { fr: 'Série 1 — Complexité des algorithmes' }, collapsed: true, items: [{ autogenerate: { directory: 'td/complexity' } }] },
+						{ label: 'Series 2 — Linked Lists', translations: { fr: 'Série 2 — Listes chaînées' }, collapsed: true, items: [{ autogenerate: { directory: 'td/linked-lists' } }] },
 						{ label: 'Series 3 — Stacks and Queues', translations: { fr: 'Série 3 — Piles et files' }, collapsed: true, items: [{ autogenerate: { directory: 'td/stack-queues' } }] },
+						{ label: 'Series 4 — Recursion', translations: { fr: 'Série 4 — Récursivité' }, collapsed: true, items: [{ autogenerate: { directory: 'td/recursion' } }] },
 					],
 				},
 				{

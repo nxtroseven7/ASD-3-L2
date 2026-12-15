@@ -1,0 +1,33 @@
+---
+title: Exercice 6 — Préfixe et sous-pile
+description: Vérifier récursivement si une pile est un préfixe ou une sous-pile d’une autre.
+sidebar:
+  order: 6
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Considérer deux piles d’entiers `A` et `B`.
+
+1. Écrire une fonction récursive **Prefix** qui vérifie si `A` est un préfixe de `B` (c’est-à-dire si `B` commence par `A`).
+2. En utilisant **Prefix**, écrire une fonction récursive **SubStack** qui vérifie si `A` est une sous-pile de `B`.
+
+## Solution
+
+<Solution>
+
+**Idée.** Comparer récursivement les sommets correspondants, puis remettre chaque élément dépilé avant le retour. Pour rechercher une sous-pile, tester chaque position de départ possible dans `B`.
+
+<SolutionFile file="TD Exercices/Recursion/Exo6.algo" />
+
+<Complexity>
+
+Pour des piles de tailles `a` et `b`, `Prefix` compare au plus `min(a, b)` paires : **O(min(a, b))** en temps. `SubStack` peut essayer jusqu’à `b` positions et comparer jusqu’à `a` valeurs à chacune : **O(a × b)** en temps.
+
+</Complexity>
+
+</Solution>

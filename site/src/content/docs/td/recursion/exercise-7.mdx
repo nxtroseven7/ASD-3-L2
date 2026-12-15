@@ -1,0 +1,33 @@
+---
+title: Exercise 7 — List position and insertion
+description: Recursively find the kth list node and insert a value at a given position.
+sidebar:
+  order: 7
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+A list of `k` elements can be defined as one element followed by a list of `k - 1` elements.
+
+1. Write a recursive function that returns the address of the `k`th element of the list.
+2. Write a recursive function to insert a value `x` at position `k` in a linked list (positions are counted from the head and follow the order of the list).
+
+## Solution
+
+<Solution>
+
+**Idea.** Move one node forward and decrement the position on each call. At position 1, link a new node before the current node.
+
+<SolutionFile file="TD Exercices/Recursion/Exo7.algo" />
+
+<Complexity>
+
+For a valid position `k`, both functions visit at most `k` nodes: **O(k)** time. If `k` exceeds the list length, they stop at the end of the list.
+
+</Complexity>
+
+</Solution>

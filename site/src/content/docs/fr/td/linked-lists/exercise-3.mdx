@@ -1,0 +1,35 @@
+---
+title: Exercice 3 — Rotations de listes
+description: Effectuer des rotations et réduire leur complexité grâce à la structure des listes.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `L` une liste simplement chaînée.
+
+1. Écrire une procédure **LeftRotation** qui décale les éléments de `L` d’une position vers la gauche et place le premier élément à la fin. Donner sa complexité. Exemple : `LeftRotation({3, 7, 1, 4, 0}) = {7, 1, 4, 0, 3}`.
+2. Proposer une modification de la structure de cette liste afin de réduire la complexité à $O(1)$. Écrire la nouvelle fonction de rotation.
+3. Avec cette nouvelle structure, écrire une procédure **RightRotation** qui décale les éléments de `L` d’une position vers la droite et place le dernier élément en tête. Donner sa complexité. Exemple : `RightRotation({3, 7, 1, 4, 0}) = {0, 3, 7, 1, 4}`.
+4. Comment peut-on réduire sa complexité à $O(1)$ ?
+
+## Solution
+
+<Solution>
+
+**Idée.** Un pointeur de queue dans une liste simplement chaînée circulaire rend la rotation à gauche constante. Pour la rotation à droite, une liste doublement chaînée circulaire donne directement le prédécesseur de la queue.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo3.algo" />
+
+<Complexity>
+
+Pour `n` nœuds, `LeftRotation` cherche la queue : **O(n)** en temps. Dans une liste simplement chaînée circulaire, la rotation à gauche avance seulement le pointeur de queue (**O(1)**); la rotation à droite cherche son prédécesseur (**O(n)**). Dans une liste doublement chaînée circulaire, chaque rotation modifie un nombre fixe de pointeurs (**O(1)**).
+
+</Complexity>
+
+</Solution>

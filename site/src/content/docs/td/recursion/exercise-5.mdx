@@ -1,0 +1,48 @@
+---
+title: Exercise 5 — Reverse a queue
+description: Reverse a queue recursively and trace a recursive stack procedure.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+1. Let `Q` be a queue of integers. Write a recursive procedure **ReverseQueue** to reverse the elements of the queue `Q`, and then provide its complexity.
+2. Let `S` be a stack of integers containing the following elements: `[-1, 6, 8, 0, -7, 0, -3, 9]` (`Top = 9`). Consider the following procedure:
+
+```text
+Procedure ThingStack(I/O S : Stack);
+Var x : integer;
+Begin
+    If Not isEmpty(S) Then
+        Pop(S, x);
+        ThingStack(S);
+        If x > 0 Then Push(S, x) EndIf;
+    Else
+        x ← -20;
+    EndIf;
+    If x < 0 Then Push(S, -x) EndIf;
+End;
+```
+
+Provide the contents of stack `S` after execution of this procedure (specify the top).
+
+## Solution
+
+<Solution>
+
+**Idea.** Dequeue the front value, reverse the remaining queue, then enqueue that value. In the stack trace, follow the recursive calls down to the empty stack and apply each frame's pushes while returning.
+
+<SolutionFile file="TD Exercices/Recursion/Exo5.algo" />
+
+<Complexity>
+
+For `n` queue elements, `ReverseQueue` dequeues and enqueues each element once: **O(n)** time. `ThingStack` also processes each of its `n` elements once: **O(n)** time.
+
+</Complexity>
+
+</Solution>

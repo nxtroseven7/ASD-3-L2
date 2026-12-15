@@ -1,0 +1,39 @@
+Type
+    PIntNode = ^IntNode;
+    IntNode = Record
+        Data : Integer;
+        Next : PIntNode;
+    EndRecord;
+
+Function KthAddress(I/ L : PIntNode, I/ K : Integer) : PIntNode;
+Begin
+    If (L = Nil OR K <= 0) Then
+        Return Nil;
+    EndIf;
+    If (K = 1) Then
+        Return L;
+    EndIf;
+    Return KthAddress(L^.Next, K - 1);
+End;
+
+Function InsertAt(IO/ L : PIntNode, I/ X : Integer, I/ K : Integer) : Boolean;
+Var
+    NewNode : PIntNode;
+Begin
+    If (K <= 0) Then
+        Return False;
+    EndIf;
+    If (K = 1) Then
+        Allocate(NewNode);
+        NewNode^.Data <- X;
+        NewNode^.Next <- L;
+        L <- NewNode;
+        Return True;
+    EndIf;
+    If (L = Nil) Then
+        Return False;
+    EndIf;
+    Return InsertAt(L^.Next, X, K - 1);
+End;
+
+{ KthAddress and InsertAt each take O(k) time. }

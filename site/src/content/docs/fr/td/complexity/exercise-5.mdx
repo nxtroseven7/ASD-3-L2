@@ -1,0 +1,56 @@
+---
+title: Exercice 5 — Somme des factorielles
+description: Comparer deux algorithmes qui calculent la somme des n premières factorielles.
+sidebar:
+  order: 5
+---
+
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soient deux algorithmes qui calculent la somme $S_n=1!+2!+3!+\cdots+n!$. Donner la complexité temporelle en fonction de $n$, puis la complexité asymptotique de chaque algorithme en notation grand O. Quel est le meilleur algorithme ?
+
+Le premier algorithme (`SFac1`) met à jour la factorielle au fur et à mesure :
+
+```text
+F <- 1; S <- 0;
+For i <- 1 To n Do
+    F <- F * i;
+    S <- S + F;
+EndFor;
+```
+
+Le second algorithme (`SFac2`) recalcule chaque factorielle :
+
+```text
+S <- 0;
+For i <- 1 To n Do
+    F <- 1;
+    For j <- 1 To i Do
+        F <- F * j;
+    EndFor;
+    S <- S + F;
+EndFor;
+```
+
+## Solution
+
+<Solution>
+
+Pour `SFac1`, la boucle effectue $n$ multiplications et $n$ additions, donc
+$T_1(n)=2n+O(1)=O(n)$.
+
+Pour `SFac2`, la boucle interne effectue $i$ multiplications pour chaque valeur de $i$ :
+
+$$
+T_2(n)=\sum_{i=1}^{n}i+O(n)=\frac{n(n+1)}{2}+O(n)=O(n^2).
+$$
+
+`SFac1` est donc le meilleur algorithme.
+
+On compte chaque multiplication et addition comme une opération en temps constant. `SFac1`
+réutilise la factorielle précédente, tandis que `SFac2` répète des calculs, pour un total de
+$1+2+\cdots+n$ multiplications.
+
+</Solution>

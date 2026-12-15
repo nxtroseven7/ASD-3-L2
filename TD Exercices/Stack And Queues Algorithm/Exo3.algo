@@ -1,9 +1,9 @@
-Function IsValid(Str : String) : Boolean
+Function IsValid(Str : String) : Boolean;
 Var
-    S : Stack
-    i : Integer
-    c, x : Character
-    Valid : Boolean
+    S : Stack;
+    i : Integer;
+    c, x : Character;
+    Valid : Boolean;
 Begin
 
     InitStack(S);

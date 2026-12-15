@@ -1,0 +1,37 @@
+---
+title: Exercise 4 — Recursive list operations
+description: Recursively display, search, delete, and sum elements of a linked list.
+sidebar:
+  order: 4
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `L` be a list of integers; write the following recursive functions:
+
+1. Display the elements of `L`.
+2. Display the elements of `L` in reverse order.
+3. Check the existence of a value given `X` in `L` and return its address.
+4. Delete all elements from list `L`.
+5. Calculate the sum of the first `K` elements.
+6. Calculate the sum of the last `K` elements.
+
+## Solution
+
+<Solution>
+
+**Idea.** Move to the next node on each recursive call. For reverse display, write after the recursive call; for the last `K` elements, skip the earlier nodes first.
+
+<SolutionFile file="TD Exercices/Recursion/Exo4.algo" />
+
+<Complexity>
+
+For a list of `n` nodes, display, reverse display, search, and deletion visit each node at most once: **O(n)** time. `SumFirstK` visits at most `min(K, n)` nodes: **O(min(K, n))** time. `SumLastK` counts the list, then visits the needed suffix: **O(n)** time.
+
+</Complexity>
+
+</Solution>

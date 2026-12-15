@@ -1,0 +1,32 @@
+Type
+    PNode = ^Node;
+    Node = Record
+        Data : Integer;
+        Next : PNode;
+    EndRecord;
+
+    CircularSList = Record
+        Tail : PNode;
+    EndRecord;
+
+Procedure DeleteX(IO/ L : CircularSList, I/ P : PNode);
+Var
+    Successor : PNode;
+Begin
+    If (P <> Nil AND L.Tail <> Nil) Then
+        If (P^.Next = P) Then
+            Free(P);
+            L.Tail <- Nil;
+        Else
+            Successor <- P^.Next;
+            P^.Data <- Successor^.Data;
+            P^.Next <- Successor^.Next;
+            If (Successor = L.Tail) Then
+                L.Tail <- P;
+            EndIf;
+            Free(Successor);
+        EndIf;
+    EndIf;
+End;
+
+{ DeleteX is O(1), using the successor-copy technique for a circular singly linked list. }

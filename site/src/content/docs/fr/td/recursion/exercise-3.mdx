@@ -1,0 +1,33 @@
+---
+title: Exercice 3 — Recherche dans un tableau décroissant
+description: Programmer des recherches séquentielle et binaire récursives.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../../components/Solution.astro';
+import SolutionFile from '../../../../../components/SolutionFile.astro';
+import Complexity from '../../../../../components/Complexity.astro';
+
+## Énoncé
+
+Soit `A` un tableau de `n` entiers (`n ≤ 50`) trié par ordre décroissant. Écrire une fonction récursive qui vérifie la présence d’une valeur `Val` dans `A`, pour chacune des méthodes suivantes :
+
+1. Recherche séquentielle.
+2. Recherche binaire.
+
+## Solution
+
+<Solution>
+
+**Idée.** La recherche séquentielle vérifie un élément supplémentaire à chaque appel. La recherche binaire divise l’intervalle en deux; dans un tableau décroissant, les valeurs plus grandes que l’élément du milieu sont dans la moitié gauche.
+
+<SolutionFile file="TD Exercices/Recursion/Exo3.algo" />
+
+<Complexity>
+
+La recherche séquentielle peut vérifier les `n` valeurs : **O(n)** en temps dans le pire cas. La recherche binaire divise l’intervalle par deux à chaque appel : **O(log n)** en temps.
+
+</Complexity>
+
+</Solution>

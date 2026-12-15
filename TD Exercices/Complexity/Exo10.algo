@@ -1,0 +1,14 @@
+Function SumDigits(I/ N : Integer) : Integer;
+Var
+    Value, Total : Integer;
+Begin
+    Value <- Abs(N);
+    Total <- 0;
+
+    While (Value > 0) Do
+        Total <- Total + (Value Mod 10);
+        Value <- Value Div 10;
+    EndWhile;
+
+    Return Total;
+End;

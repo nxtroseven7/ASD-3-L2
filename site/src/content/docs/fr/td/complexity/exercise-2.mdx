@@ -1,0 +1,51 @@
+---
+title: Exercice 2 — Comparaison d’algorithmes
+description: Comparer deux coûts polynomiaux, prouver les bornes grand O et analyser une boucle.
+sidebar:
+  order: 2
+---
+
+import Solution from '../../../../../components/Solution.astro';
+
+## Énoncé
+
+Soient $T_1(n)$ et $T_2(n)$ les complexités des algorithmes $A_1$ et $A_2$ :
+
+$$
+T_1(n) = 11n^3 + 20n^2 + 8n + 15
+\qquad
+T_2(n) = 9n^2 + 20n + 12
+$$
+
+1. Déterminer la complexité asymptotique des deux algorithmes en notation grand O. Lequel a la meilleure complexité asymptotique ?
+2. Montrer que les résultats sont corrects à l’aide de la définition formelle du grand O :
+   $T(n)=O(f(n))$ si et seulement s’il existe $c>0$ et $n_0\ge0$ tels que pour tout $n\ge n_0$, $T(n)\le c f(n)$.
+3. Considérer l’algorithme ci-dessous. Quelle est sa complexité asymptotique dans le meilleur et le pire cas ? Justifier.
+
+```text
+Begin
+    i <- 1;
+    While i < n Do
+        If (cond) Then A1; A2;
+        Else A2;
+        EndIf;
+        i <- i + 1;
+    EndWhile;
+End.
+```
+
+## Solution
+
+<Solution>
+
+1. Le terme dominant donne $T_1(n)=O(n^3)$ et $T_2(n)=O(n^2)$. L’algorithme $A_2$ a donc la meilleure complexité asymptotique.
+2. Pour tout $n\ge1$, chaque puissance inférieure de $n$ est au plus égale à la puissance correspondante $n^3$ ou $n^2$ :
+   $T_1(n)\le54n^3$ et $T_2(n)\le41n^2$. On peut donc choisir $(c,n_0)=(54,1)$ pour $T_1$ et $(41,1)$ pour $T_2$.
+3. La boucle s’exécute $n-1$ fois. Dans le meilleur cas, seul $A_2$ est exécuté à chaque itération, soit $O(n\cdot n^2)=O(n^3)$. Dans le pire cas, les deux algorithmes s’exécutent ; $A_1$ domine, soit $O(n\cdot n^3)=O(n^4)$.
+
+Les termes polynomiaux de plus haut degré déterminent les bornes. Répéter une opération en
+$O(n^2)$ pendant $n-1$ itérations donne $O(n^3)$. Répéter une opération en $O(n^3)$ autant de
+fois donne $O(n^4)$. Les bornes sont serrées : $\Theta(n^3)$ dans le meilleur cas et
+$\Theta(n^4)$ dans le pire cas.
+
+</Solution>

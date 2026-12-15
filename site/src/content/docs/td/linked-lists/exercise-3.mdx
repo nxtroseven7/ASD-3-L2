@@ -1,0 +1,35 @@
+---
+title: Exercise 3 — List rotations
+description: Rotate linked lists and reduce rotation time with suitable structures.
+sidebar:
+  order: 3
+---
+
+import Solution from '../../../../components/Solution.astro';
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Complexity from '../../../../components/Complexity.astro';
+
+## Question
+
+Let `L` be a singly linked list.
+
+1. Write a procedure **LeftRotation** that shifts the elements of `L` one position to the left and puts the first element back at the end. Provide its complexity. Example: `LeftRotation({3, 7, 1, 4, 0}) = {7, 1, 4, 0, 3}`.
+2. Propose a modification to the structure of this list in order to reduce the complexity to $O(1)$. Write the new rotation function.
+3. Using this new structure, write a procedure **RightRotation** that shifts the elements of `L` one position to the right and puts the last element back at the top of the list. Give its complexity. Example: `RightRotation({3, 7, 1, 4, 0}) = {0, 3, 7, 1, 4}`.
+4. How can we reduce its complexity to $O(1)$?
+
+## Solution
+
+<Solution>
+
+**Idea.** A tail pointer in a circular singly linked list makes left rotation constant-time. Right rotation still needs the predecessor of the tail; a circular doubly linked list provides that predecessor directly.
+
+<SolutionFile file="TD Exercices/Linked Lists/Exo3.algo" />
+
+<Complexity>
+
+For `n` nodes, `LeftRotation` scans for the tail, so it takes **O(n)** time. In a circular singly linked list, left rotation only advances the tail (**O(1)**); right rotation scans for the tail's predecessor (**O(n)**). In a circular doubly linked list, either rotation updates a fixed number of pointers (**O(1)**).
+
+</Complexity>
+
+</Solution>
