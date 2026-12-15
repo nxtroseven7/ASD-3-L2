@@ -1,157 +1,81 @@
-# Plan: Starlight site for the DSA3 exercises
+# Plan: DSA3 exercises website
+
+**Status: Complete.** This document records the current website scope, repository locations,
+important content decisions, and the checks to run when maintaining the site.
 
 ## Goal
 
-Build a documentation-style website with Astro Starlight that presents every TD
-series and TP lab in this repo. Each TD/TP is a sidebar section; each exercise
-is a page that states the **question** first and the **solution** second.
-The audience is classmates and the author revising, so the questions must read
-exactly as the professor wrote them and the code must be the real code from
-this repo, not a retyped copy.
+Maintain a bilingual English/French Astro Starlight website for the TD exercise series and TP labs
+in this repository. Each series or lab has an overview page and individual exercise pages. Exercise
+questions appear before their solutions, which readers can reveal when ready.
 
-Done means: `bun run build` succeeds inside `site/`, every page listed below
-exists and renders, and the code blocks show the current contents of the source
-files.
+The site is local/static and built with Bun. Do not add a deployment workflow, hosting adapter, or
+an Astro `site` URL unless requested.
 
-## What is in the repo (already checked)
+## Current repository inventory
 
-| Section | Subject PDF | Solution files |
+| Section | Subject PDF | Solutions |
 | :--- | :--- | :--- |
-| TD Series 0 (basics revision) | `TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf` | `Exercise_1.cpp`, `Exercise_2.cpp`, `Exercise_3.hpp`, `Exercise_4.cpp` (one per exercise) |
-| TP Lab 2 (linked lists) | `TP Exercices/TP Lab 2/Lab-2.pdf` | `main.c` = Ex 1 (SLL), `main2.c` = Ex 2 (DLL), `main3.c` = Ex 3 (CLL) |
-| TP Lab 4 (recursion) | `TP Exercices/TP Lab 4/Lab-4.pdf` | `Lab4-1.cpp` = Ex 1, `Lab4-2.cpp` = Ex 2, `Lab4-3.c` = Ex 3, `LibStackQueue.c` = helper used by Ex 3 |
-| TP Lab 3 (stacks and queues) | missing | missing, see below |
+| TD Series 0 — Basics | `TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf` | `Exo1.algo`–`Exo4.algo` |
+| TD Series 1 — Complexity | `TD Exercices/Complexity/Series 1_Complexity-2027.pdf` | `Exo6.algo`–`Exo10.algo`; written analyses for Ex 1–5 are on the exercise pages |
+| TD Series 2 — Linked Lists | `TD Exercices/Linked Lists/Series 2 DynamicStructures-2027.pdf` | `Exo1.algo`–`Exo6.algo` |
+| TD Series 3 — Stacks and Queues | `TD Exercices/Stack And Queues Algorithm/Series 3 Stacks-and-Queues2027.pdf` | `Exo1.algo`–`Exo9.algo` |
+| TD Series 4 — Recursion | `TD Exercices/Recursion/Series 4 Recursion-2027.pdf` | `Exo1.algo`–`Exo9.algo` |
+| TP Lab 2 — Linked Lists | `TP Exercices/TP Lab 2/Lab-2.pdf` | `main.c`, `main2.c`, `main3.c` |
+| TP Lab 3 — Stacks and Queues | `TP Exercices/TP Lab 3/Lab-3.pdf` | `Lab2-1.c`–`Lab2-3.c`, `Lab3-1.c`–`Lab3-3.c` |
+| TP Lab 4 — Recursion | `TP Exercices/TP Lab 4/Lab-4.pdf` | `Lab4-1.cpp`, `Lab4-2.cpp`, `Lab4-3.c`, `LibStackQueue.c` |
 
-- All subjects are in English, so the site is English only.
-- Files are small (30 to 130 lines each), so a full file per page is fine.
-- `README.md` has a table per lab describing each file; use it for the short
-  intro on each section's overview page.
-- The GitHub repo is `https://github.com/Younesidk/ASD-3-L2`.
+## Website locations
 
-**Lab 3 is not available.** `TP Exercices/TP Lab 3` is committed as a gitlink
-(mode 160000) with no `.gitmodules`, and the folder is empty on disk. If it is
-still empty when you start, leave Lab 3 out of the site entirely and say so in
-your final report. Do not write its questions or solutions from the README
-summary or from memory. If the files are there, build it like the other labs.
+- English TD pages: `site/src/content/docs/td/`
+- French TD pages: `site/src/content/docs/fr/td/`
+- English TP pages: `site/src/content/docs/tp/`
+- French TP pages: `site/src/content/docs/fr/tp/`
+- English and French PDF download pages: `site/src/content/docs/downloads.mdx` and
+  `site/src/content/docs/fr/downloads.mdx`
+- Sidebar configuration: `site/astro.config.mjs`
+- Homepage cards: `site/src/content/docs/index.mdx` and `site/src/content/docs/fr/index.mdx`
+- PDF copy mapping: `site/scripts/copy-subjects.ts`
+- Site contribution and page conventions: `site/AGENTS.md`
 
-## Decisions already made
+Each section directory contains an `index.mdx` overview and `exercise-N.mdx` pages. Series 1
+complexity analysis answers are inside the single solution disclosure; those pages do not have a
+second Complexity button. Complexity explanations elsewhere focus on time, not space.
 
-- Astro Starlight, default theme. No custom design work.
-- The site lives in a new `site/` folder. Do not move, rename or edit anything
-  under `TD Exercices/` or `TP Exercices/`, and do not touch `README.md` (it
-  has uncommitted changes).
-- One page per exercise, plus one overview page per series/lab.
-- Solution code is imported from the original files at build time, never
-  pasted into the MDX.
-- Use Bun for everything: scaffolding, installing, scripts, and running the dev,
-  build and preview commands. Do not use npm, pnpm or yarn, and do not leave a
-  `package-lock.json` behind; the lockfile is Bun's. Check the Bun and Astro
-  docs for the current way to scaffold and run Astro under Bun.
-- The site is local only. Do not add a deployment workflow, a hosting adapter,
-  or a `base` path, and do not commit or push.
+## Content and implementation decisions
 
-## Steps
+- Transcribe questions from the subject PDFs and preserve their numbering, formulas, and symbols.
+- Import algorithm/C/C++ solutions with `<SolutionFile>` rather than copying source code into MDX.
+- Keep written explanations and mathematical answers in the relevant exercise page.
+- Show one exercise per page. Use `sidebar.order` to keep overviews first and exercises in numeric
+  order.
+- Localize navigation and exercise content in English and French.
+- Copy source PDFs into `site/public/subjects/` before `dev` and `build`; this generated folder is
+  not committed.
+- Use Bun for installing, developing, previewing, and building. Do not use npm, pnpm, or yarn.
+- Do not edit the subject PDFs. Do not commit or push unless requested.
 
-### 1. Scaffold
+## Verification
 
-Create the project in `site/` from the official Starlight template without
-initialising a new git repo. Starlight's config shape changes between versions
-(for example `social`), so read the current Starlight docs for anything you
-configure rather than relying on memory.
+Run from `site/`:
 
-Title: `DSA3 — TD & TP`. Add a GitHub social link to the repo. Remove the
-template's example pages.
-
-### 2. Content structure
-
-```text
-site/src/content/docs/
-  index.mdx                     landing page (splash) with cards to each section
-  td/series-0/index.mdx         overview
-  td/series-0/exercise-1.mdx    ... exercise-4.mdx
-  tp/lab-2/index.mdx            overview
-  tp/lab-2/exercise-1.mdx       ... exercise-3.mdx
-  tp/lab-4/index.mdx            overview
-  tp/lab-4/exercise-1.mdx       ... exercise-3.mdx
+```powershell
+bun run build
 ```
 
-Sidebar: two top-level groups, "TD (Tutorials)" and "TP (Labs)". Inside them,
-one group per series/lab, autogenerated from its directory, with the overview
-first and exercises in numeric order (`sidebar.order` in frontmatter). Adding a
-future series should need only a new folder plus one sidebar entry.
+The latest full build generated 116 HTML pages and copied all eight subject PDFs. Local links,
+fragments, assets, and `SolutionFile` source paths were checked. `git diff --check` passed.
 
-### 3. Overview pages
+The expected existing build warning is that the sitemap integration is skipped because the Astro
+`site` option is intentionally unset.
 
-Each overview page has: the title as on the subject sheet (for example
-"Lab 2 — Linked lists"), one or two sentences on the topic, a link to download
-the original subject PDF, and a list of links to the exercises with a one-line
-description each (take these from the README tables).
+## Maintenance checklist
 
-For the PDFs, add a small script (run with Bun) before `dev` and `build` that
-copies the three PDFs into `site/public/subjects/` under URL-safe names, and
-gitignore that folder, so the PDFs are not duplicated in git.
+When adding or changing a series or lab:
 
-### 4. Exercise pages
-
-Every exercise page has the same two parts, in this order:
-
-1. `## Question` — the statement transcribed from the PDF.
-2. `## Solution` — the code, then a short mapping where it helps.
-
-**Transcribing questions.** Open the PDFs with a tool that shows the rendered
-page, not only `pdftotext`: text extraction drops symbols in these files (≥, ≤,
-≠, the assignment arrow ←, superscripts) and destroys the formula in Series 0
-Exercise 1. Keep the professor's wording and numbering, including sub-questions
-as a numbered list. Fix only extraction damage, not the original text. Specific
-cases:
-
-- Series 0 Ex 1 has a recurrence formula for the cubic root. Render it as real
-  math (remark-math plus rehype-katex, with the KaTeX stylesheet loaded), and
-  check your reading of it against what `Exercise_1.cpp` computes.
-- Series 0 Ex 3 contains five pseudocode procedures. Put them in a code block,
-  one statement per line, with the arrows and `≠` restored.
-- Lab 2 Ex 3 has an example showing the word at steps 0 to 3; reproduce it as a
-  small table.
-
-**Showing solutions.** Import the source file as a raw string and render it
-with Starlight's `<Code>` component, with the right language (`c` or `cpp`;
-`.hpp` is `cpp`) and the file name as the title. The files sit outside `site/`
-and their paths contain spaces, so confirm early, on one page, that the import
-works in both `dev` and `build` before writing the rest. If Vite refuses to
-read outside the project root, allow the parent directory in the Vite config.
-A small shared component for "solution file" is worth it if it removes
-repetition.
-
-When an exercise has several sub-questions answered in one file (Lab 2 Ex 1 and
-2, Lab 4 Ex 1 to 3, Series 0 Ex 4), add a table under the code mapping each
-sub-question number to the function that answers it. Take the function names
-from the source file; do not assume they match the names in the question.
-
-Lab 4 Ex 3 shows two files: `Lab4-3.c`, then `LibStackQueue.c` as the helper
-library.
-
-Series 0 Ex 3 asks for the list contents after each procedure, so its solution
-is an explanation, not just code. Read `Exercise_3.hpp`, and present the answer
-for each of the five procedures clearly (a table of procedure → resulting list
-→ why), followed by the file itself. Derive the answers from the file; if the
-file and your own trace disagree, show the file's answer and flag the
-disagreement in your final report instead of silently changing it.
-
-Do not add solutions, explanations or complexity analysis that are not in the
-repo. Short connecting sentences are fine.
-
-### 5. Verify
-
-- `bun run build` in `site/` finishes with no errors or warnings about missing
-  content.
-- Run the preview server with Bun and load the landing page, one overview page
-  and every exercise page. Check that the sidebar order
-  is right, code blocks are highlighted and non-empty, the formula renders, the
-  PDF links download, and no internal link 404s.
-- Compare each question page against its PDF once more for dropped symbols.
-
-## Report back
-
-List the pages created, whether Lab 3 was included, any place where a question
-was hard to read from the PDF or a solution file looked inconsistent with its
-question, and the Bun commands to run the site locally.
+1. Confirm its PDF and solution sources exist before creating pages.
+2. Add the overview and one exercise page per prompt in both language trees.
+3. Use `<Solution>` for the reveal control and `<SolutionFile>` for source code.
+4. Add the PDF source-to-output mapping, sidebar group, and homepage cards.
+5. Add its subject PDF to both download pages.
+6. Run `bun run build` and confirm all new pages, imports, and PDF links resolve.

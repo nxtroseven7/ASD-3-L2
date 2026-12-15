@@ -19,6 +19,24 @@ English/French navigation, and a searchable exercise index.
 Algorithm and code solutions are imported from files in `TD Exercices/` and `TP Exercices/`.
 Written analyses, such as the Series 1 complexity answers, are included on their exercise pages.
 
+## Download PDFs
+
+The source PDFs are stored in the folders below. Select a link to open or download the subject:
+
+| Course | Subject | PDF |
+| :--- | :--- | :--- |
+| TD | Series 0 — Basics revision | [Download PDF](<TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf>) |
+| TD | Series 1 — Algorithm Complexity | [Download PDF](<TD Exercices/Complexity/Series 1_Complexity-2027.pdf>) |
+| TD | Series 2 — Linked Lists | [Download PDF](<TD Exercices/Linked Lists/Series 2 DynamicStructures-2027.pdf>) |
+| TD | Series 3 — Stacks and Queues | [Download PDF](<TD Exercices/Stack And Queues Algorithm/Series 3 Stacks-and-Queues2027.pdf>) |
+| TD | Series 4 — Recursion | [Download PDF](<TD Exercices/Recursion/Series 4 Recursion-2027.pdf>) |
+| TP | Lab 2 — Linked Lists | [Download PDF](<TP Exercices/TP Lab 2/Lab-2.pdf>) |
+| TP | Lab 3 — Stacks and Queues | [Download PDF](<TP Exercices/TP Lab 3/Lab-3.pdf>) |
+| TP | Lab 4 — Recursion | [Download PDF](<TP Exercices/TP Lab 4/Lab-4.pdf>) |
+
+The PDFs are also available from the website’s [English downloads page](site/src/content/docs/downloads.mdx)
+and [French downloads page](site/src/content/docs/fr/downloads.mdx).
+
 ### Adding a series or lab to the website
 
 1. Add an overview page and one page per exercise under `site/src/content/docs/td/` or
@@ -39,16 +57,29 @@ See [`site/AGENTS.md`](site/AGENTS.md) for page templates and detailed website-m
 ```text
 ASD3-L2/
 ├── TD Exercices/
-│   ├── ASD-3-Serie-0/              # Series 0 revision algorithms and PDF
-│   ├── Complexity/                 # Series 1 complexity solutions and PDF
-│   ├── Linked Lists/               # Series 2 linked-list algorithms and PDF
-│   ├── Stack And Queues Algorithm/ # Series 3 pseudocode and PDF
-│   └── Recursion/                  # Series 4 recursive algorithms and PDF
+│   ├── ASD-3-Serie-0/
+│   │   ├── Exo1.algo–Exo4.algo
+│   │   └── Series 0_revision-2027.pdf
+│   ├── Complexity/
+│   │   ├── Exo6.algo–Exo10.algo   # Algorithm answers for exercises 6–10
+│   │   └── Series 1_Complexity-2027.pdf
+│   ├── Linked Lists/
+│   │   ├── Exo1.algo–Exo6.algo
+│   │   └── Series 2 DynamicStructures-2027.pdf
+│   ├── Stack And Queues Algorithm/
+│   │   ├── Exo1.algo–Exo9.algo
+│   │   └── Series 3 Stacks-and-Queues2027.pdf
+│   └── Recursion/
+│       ├── Exo1.algo–Exo9.algo
+│       └── Series 4 Recursion-2027.pdf
 ├── TP Exercices/
-│   ├── TP Lab 2/           # Linked lists implementations (.c)
-│   ├── TP Lab 3/           # Stacks & queues implementations (.c)
-│   └── TP Lab 4/           # Recursion implementations (.c / .cpp)
-├── site/                   # Bilingual Astro/Starlight documentation website
+│   ├── TP Lab 2/                   # Linked-list C sources and Lab-2.pdf
+│   ├── TP Lab 3/                   # Stack/queue C sources and Lab-3.pdf
+│   └── TP Lab 4/                   # Recursion C/C++ sources and Lab-4.pdf
+├── site/
+│   ├── src/content/docs/td/        # English TD overviews and exercise pages
+│   ├── src/content/docs/fr/td/     # French TD overviews and exercise pages
+│   └── scripts/copy-subjects.ts    # Copies all subject PDFs for website downloads
 └── README.md
 ```
 
@@ -57,7 +88,9 @@ ASD3-L2/
 ## Practical Labs (`TP Exercices`)
 
 ### TP Lab 2 — Linked Lists
-*Subject reference:* `TP Lab 2/Lab-2.pdf`
+*Subject reference:* `TP Exercices/TP Lab 2/Lab-2.pdf`
+
+**Website pages:** [English](site/src/content/docs/tp/lab-2/) · [Français](site/src/content/docs/fr/tp/lab-2/)
 
 | File | Data Structure | Key Operations Implemented |
 | :--- | :--- | :--- |
@@ -68,7 +101,9 @@ ASD3-L2/
 ---
 
 ### TP Lab 3 — Stacks & Queues
-*Subject reference:* `TP Lab 3/Lab-3.pdf`
+*Subject reference:* `TP Exercices/TP Lab 3/Lab-3.pdf`
+
+**Website pages:** [English](site/src/content/docs/tp/lab-3/) · [Français](site/src/content/docs/fr/tp/lab-3/)
 
 | File | Description |
 | :--- | :--- |
@@ -80,7 +115,9 @@ ASD3-L2/
 ---
 
 ### TP Lab 4 — Recursion
-*Subject reference:* `TP Lab 4/Lab-4.pdf`
+*Subject reference:* `TP Exercices/TP Lab 4/Lab-4.pdf`
+
+**Website pages:** [English](site/src/content/docs/tp/lab-4/) · [Français](site/src/content/docs/fr/tp/lab-4/)
 
 | File | Focus | Recursive Functions Implemented |
 | :--- | :--- | :--- |
@@ -96,6 +133,8 @@ ASD3-L2/
 ### Series 0 — Reminders on Basics of Algorithms
 *Subject reference:* `TD Exercices/ASD-3-Serie-0/Series 0_revision-2027.pdf`
 
+**Website pages:** [English](site/src/content/docs/td/series-0/) · [Français](site/src/content/docs/fr/td/series-0/)
+
 | File | Focus | Key Concepts & Operations |
 | :--- | :--- | :--- |
 | **`Exo1.algo`** | Numerical Methods | Iterative approximation of the cubic root of a real number $A \ge 0$ |
@@ -110,11 +149,20 @@ Ten exercises on Big-O properties and proofs, algorithm comparisons, loop iterat
 factorial sums, binary search, array algorithms, LCM, and digit sums. Algorithm solutions are in
 `Exo6.algo`–`Exo10.algo`; the analysis exercises are answered on the website.
 
+**File locations:** Algorithm answers are in `TD Exercices/Complexity/`. The exercise pages,
+including written answers for exercises 1–5, are in
+[`site/src/content/docs/td/complexity/`](site/src/content/docs/td/complexity/) and
+[`site/src/content/docs/fr/td/complexity/`](site/src/content/docs/fr/td/complexity/).
+
 ### Series 2 — Linked Lists
 *Subject reference:* `TD Exercices/Linked Lists/Series 2 DynamicStructures-2027.pdf`
 
 Six exercises covering singly, doubly, and circular linked lists, including searching, suffix and
 prefix checks, rotations, word transformations, and list operations.
+
+**Solution files:** `TD Exercices/Linked Lists/Exo1.algo`–`Exo6.algo`
+
+**Website pages:** [English](site/src/content/docs/td/linked-lists/) · [Français](site/src/content/docs/fr/td/linked-lists/)
 
 ### Series 3 — Stacks and Queues
 *Subject reference:* `TD Exercices/Stack And Queues Algorithm/Series 3 Stacks-and-Queues2027.pdf`
@@ -122,8 +170,16 @@ prefix checks, rotations, word transformations, and list operations.
 Nine USTHB-style algorithm exercises covering stack and queue operations, balanced delimiters,
 sequence checks, recursive processing, and sorting. The pseudocode sources are in `.algo` files.
 
+**Solution files:** `TD Exercices/Stack And Queues Algorithm/Exo1.algo`–`Exo9.algo`
+
+**Website pages:** [English](site/src/content/docs/td/stack-queues/) · [Français](site/src/content/docs/fr/td/stack-queues/)
+
 ### Series 4 — Recursion
 *Subject reference:* `TD Exercices/Recursion/Series 4 Recursion-2027.pdf`
 
 Nine recursive exercises on numbers, arrays, words, linked lists, queues, and stacks. The
 pseudocode solutions are provided as individual `.algo` files.
+
+**Solution files:** `TD Exercices/Recursion/Exo1.algo`–`Exo9.algo`
+
+**Website pages:** [English](site/src/content/docs/td/recursion/) · [Français](site/src/content/docs/fr/td/recursion/)
