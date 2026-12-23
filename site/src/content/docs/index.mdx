@@ -17,14 +17,20 @@ hero:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+## Course
+
+<CardGrid>
+	<LinkCard title="Chapter 0 — Revision" description="Lecture slides for Chapter 0: Revision." href="/course/chapter-0-revision/" />
+	<LinkCard title="Chapter 1 — Complexity" description="Lecture slides for Chapter 1: Complexity." href="/course/chapter-1-complexity/" />
+	<LinkCard title="Chapter 2 — Linked Lists" description="Lecture slides for Chapter 2: Linked Lists." href="/course/chapter-2-linked-lists/" />
+	<LinkCard title="Chapter 3 — Stacks and Queues" description="Lecture slides for Chapter 3: Stacks and Queues." href="/course/chapter-3-stacks-and-queues/" />
+	<LinkCard title="Chapter 4 — Recursion" description="Lecture slides for Chapter 4: Recursion." href="/course/chapter-4-recursion/" />
+	<LinkCard title="Chapter 5 — Trees" description="Lecture slides for Chapter 5: Trees." href="/course/chapter-5-trees/" />
+</CardGrid>
+
 ## Travaux dirigés (TD)
 
 <CardGrid>
-	<LinkCard
-		title="Series 3 — Stacks and Queues"
-		description="Nine USTHB-style algorithm exercises covering stacks, queues, and their applications."
-		href="/td/stack-queues/"
-	/>
 	<LinkCard
 		title="Series 0 — Reminders on Basics of Algorithms"
 		description="Build confidence with cubic roots, arrays, pointers, and lists of words. 4 exercises."
@@ -39,6 +45,11 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 		title="Series 2 — Linked Lists"
 		description="Practice singly, doubly, and circular linked-list algorithms. 6 exercises."
 		href="/td/linked-lists/"
+	/>
+	<LinkCard
+		title="Series 3 — Stacks and Queues"
+		description="Nine USTHB-style algorithm exercises covering stacks, queues, and their applications."
+		href="/td/stack-queues/"
 	/>
 	<LinkCard
 		title="Series 4 — Recursion"
@@ -67,12 +78,12 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 	/>
 </CardGrid>
 
-## Course PDFs
+## PDF Downloads
 
 <CardGrid>
 	<LinkCard
 		title="Download subject PDFs"
-		description="Browse and download all TD and TP subject PDFs in one place."
+		description="Browse and download all course, TD, and TP PDFs in one place."
 		href="/downloads/"
 	/>
 </CardGrid>

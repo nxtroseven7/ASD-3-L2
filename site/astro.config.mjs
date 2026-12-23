@@ -46,10 +46,16 @@ export default defineConfig({
 			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
 			components: {
+				Search: './src/components/Search.astro',
 				SocialIcons: './src/components/SocialIcons.astro',
 				Footer: './src/components/Footer.astro',
 			},
 			sidebar: [
+				{
+					label: 'Course',
+					translations: { fr: 'Cours' },
+					items: [{ autogenerate: { directory: 'course' } }],
+				},
 				{
 					label: 'Travaux dirigés',
 					items: [

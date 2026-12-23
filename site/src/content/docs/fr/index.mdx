@@ -17,14 +17,20 @@ hero:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+## Cours
+
+<CardGrid>
+	<LinkCard title="Chapitre 0 — Révision" description="Diapositives du chapitre 0 : révision." href="/fr/course/chapter-0-revision/" />
+	<LinkCard title="Chapitre 1 — Complexité" description="Diapositives du chapitre 1 : complexité." href="/fr/course/chapter-1-complexity/" />
+	<LinkCard title="Chapitre 2 — Listes chaînées" description="Diapositives du chapitre 2 : listes chaînées." href="/fr/course/chapter-2-linked-lists/" />
+	<LinkCard title="Chapitre 3 — Piles et files" description="Diapositives du chapitre 3 : piles et files." href="/fr/course/chapter-3-stacks-and-queues/" />
+	<LinkCard title="Chapitre 4 — Récursivité" description="Diapositives du chapitre 4 : récursivité." href="/fr/course/chapter-4-recursion/" />
+	<LinkCard title="Chapitre 5 — Arbres" description="Diapositives du chapitre 5 : arbres." href="/fr/course/chapter-5-trees/" />
+</CardGrid>
+
 ## Travaux dirigés (TD)
 
 <CardGrid>
-	<LinkCard
-		title="Série 3 — Piles et files"
-		description="Neuf exercices d’algorithmique au format USTHB autour des piles, des files et de leurs applications."
-		href="/fr/td/stack-queues/"
-	/>
 	<LinkCard
 		title="Série 0 — Révisions des bases algorithmiques"
 		description="Racine cubique, tableaux, pointeurs et listes de mots. 4 exercices."
@@ -39,6 +45,11 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 		title="Série 2 — Listes chaînées"
 		description="Algorithmes sur les listes simplement, doublement et circulaires. 6 exercices."
 		href="/fr/td/linked-lists/"
+	/>
+	<LinkCard
+		title="Série 3 — Piles et files"
+		description="Neuf exercices d’algorithmique au format USTHB autour des piles, des files et de leurs applications."
+		href="/fr/td/stack-queues/"
 	/>
 	<LinkCard
 		title="Série 4 — Récursivité"
@@ -67,12 +78,12 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 	/>
 </CardGrid>
 
-## Documents PDF
+## Téléchargements PDF
 
 <CardGrid>
 	<LinkCard
 		title="Télécharger les sujets PDF"
-		description="Retrouvez et téléchargez tous les sujets de TD et de TP au même endroit."
+		description="Retrouvez et téléchargez les PDF des cours, TD et TP au même endroit."
 		href="/fr/downloads/"
 	/>
 </CardGrid>

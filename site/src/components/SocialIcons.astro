@@ -4,6 +4,7 @@ import { Icon } from '@astrojs/starlight/components';
 
 const repositories = (config.social ?? []).filter(({ icon }) => icon === 'github');
 const isFrench = Astro.locals.starlightRoute.locale === 'fr';
+const isExercisePage = /\/(?:td|tp)\/.+\/exercise-\d+\/?$/.test(Astro.url.pathname);
 ---
 
 <a
@@ -19,7 +20,7 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 	<span>PDFs</span>
 </a>
 
-{repositories.length > 0 && (
+{repositories.length > 0 && !isExercisePage && (
 	<details class="repository-picker">
 		<summary
 			aria-label={isFrench ? 'Choisir un dépôt GitHub' : 'Choose a GitHub repository'}

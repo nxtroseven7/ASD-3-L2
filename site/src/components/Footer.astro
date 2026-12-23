@@ -4,9 +4,35 @@ import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
+import { getCollection } from 'astro:content';
 
 const isFrench = Astro.locals.starlightRoute.locale === 'fr';
+const isExercisePage = /\/(?:td|tp)\/.+\/exercise-\d+\/?$/.test(Astro.url.pathname);
+const isTdTpPage = /^\/(?:fr\/)?(?:td|tp)(?:\/|$)/.test(Astro.url.pathname);
+const docs = await getCollection('docs');
+const totalSolutions = new Set(
+	docs
+		.map(({ id }) => id.replace(/^fr\//, ''))
+		.filter((id) => /^(td|tp)\/.+\/exercise-\d+(?:\.mdx?)?$/.test(id))
+).size;
 ---
+
+{isTdTpPage && (
+	<aside class="solution-progress" aria-label={isFrench ? 'Progression des solutions' : 'Solution progress'}>
+		<div class="solution-progress-heading">
+			<strong id="solution-progress-title">{isFrench ? 'Solutions consultées' : 'Solutions explored'}</strong>
+			<span data-progress-count aria-live="polite">0 / {totalSolutions}</span>
+		</div>
+		<progress
+			id="solution-progress-bar"
+			max={totalSolutions}
+			value="0"
+			aria-labelledby="solution-progress-title"
+		></progress>
+		<p>{isFrench ? 'Enregistré dans ce profil de navigateur' : 'Saved in this browser profile'}</p>
+		<p class="solution-progress-error" data-progress-error role="alert" hidden></p>
+	</aside>
+)}
 
 <footer class="page-footer">
 	<div class="footer-meta">
@@ -23,16 +49,120 @@ const isFrench = Astro.locals.starlightRoute.locale === 'fr';
 	)}
 </footer>
 
-<aside class="project-credits" aria-label={isFrench ? 'Contributeurs du projet' : 'Project contributors'}>
-	<a href="https://github.com/nxtroseven7" target="_blank" rel="noopener noreferrer">
-		<strong>nxtroseven7</strong>
-		<span>{isFrench ? 'Solutions & décoration du site' : 'Solutions & Site Decoration'}</span>
-	</a>
-	<a href="https://github.com/Younesidk" target="_blank" rel="noopener noreferrer">
-		<strong>Younesidk</strong>
-		<span>{isFrench ? 'Structure du site' : 'Site Structure'}</span>
-	</a>
-</aside>
+{!isExercisePage && (
+	<aside class="project-credits" aria-label={isFrench ? 'Contributeurs du projet' : 'Project contributors'}>
+		<a href="https://github.com/nxtroseven7" target="_blank" rel="noopener noreferrer">
+			<strong>nxtroseven7</strong>
+			<span>{isFrench ? 'Solutions & décoration du site' : 'Solutions & Site Decoration'}</span>
+		</a>
+		<a href="https://github.com/Younesidk" target="_blank" rel="noopener noreferrer">
+			<strong>Younesidk</strong>
+			<span>{isFrench ? 'Structure du site' : 'Site Structure'}</span>
+		</a>
+	</aside>
+)}
+
+<script>
+	const widget = document.querySelector<HTMLElement>('.solution-progress');
+	if (widget) {
+		const progressBar = widget.querySelector<HTMLProgressElement>('#solution-progress-bar');
+		const count = widget.querySelector<HTMLElement>('[data-progress-count]');
+		const errorMessage = widget.querySelector<HTMLElement>('[data-progress-error]');
+		const isFrench = document.documentElement.lang === 'fr';
+		const profileKey = 'dsa3:progress-profile';
+
+		if (progressBar && count && errorMessage) {
+			let progressKey = '';
+			let completed = new Set<string>();
+
+			const readCompleted = () => {
+				const stored = localStorage.getItem(progressKey);
+				if (stored === null) return new Set<string>();
+
+				const parsed: unknown = JSON.parse(stored);
+				if (!Array.isArray(parsed) || !parsed.every((entry): entry is string => typeof entry === 'string')) {
+					throw new Error(
+						isFrench ? 'Les données de progression sont invalides.' : 'Saved progress has an invalid format.'
+					);
+				}
+				return new Set(parsed);
+			};
+
+			const renderProgress = () => {
+				const total = progressBar.max;
+				const value = Math.min(completed.size, total);
+				progressBar.value = value;
+				count.textContent = `${value} / ${total}`;
+			};
+
+			const showError = (error: unknown) => {
+				progressBar.hidden = true;
+				count.textContent = isFrench ? 'Indisponible' : 'Unavailable';
+				errorMessage.textContent = isFrench
+					? `La progression n’a pas pu être enregistrée : ${error instanceof Error ? error.message : String(error)}`
+					: `Progress could not be saved: ${error instanceof Error ? error.message : String(error)}`;
+				errorMessage.hidden = false;
+			};
+
+			try {
+				let profileId = localStorage.getItem(profileKey);
+				if (!profileId) {
+					profileId = crypto.randomUUID();
+					localStorage.setItem(profileKey, profileId);
+				}
+				progressKey = `dsa3:solution-progress:${profileId}`;
+				completed = readCompleted();
+				renderProgress();
+			} catch (error) {
+				showError(error);
+			}
+
+			if (progressKey) {
+				document.addEventListener(
+					'toggle',
+					(event) => {
+						const solution = event.target;
+						if (
+							!(solution instanceof HTMLDetailsElement) ||
+							!solution.classList.contains('solution') ||
+							!solution.open
+						) {
+							return;
+						}
+
+						const solutionId = solution.dataset.solutionId;
+						if (!solutionId) {
+							showError(new Error(isFrench ? 'Identifiant de solution manquant.' : 'Solution ID is missing.'));
+							return;
+						}
+						if (completed.has(solutionId)) return;
+
+						try {
+							const latest = readCompleted();
+							latest.add(solutionId);
+							localStorage.setItem(progressKey, JSON.stringify([...latest]));
+							completed = latest;
+							renderProgress();
+						} catch (error) {
+							showError(error);
+						}
+					},
+					true
+				);
+
+				window.addEventListener('storage', (event) => {
+					if (event.key !== progressKey) return;
+					try {
+						completed = readCompleted();
+						renderProgress();
+					} catch (error) {
+						showError(error);
+					}
+				});
+			}
+		}
+	}
+</script>
 
 <style>
 	.page-footer {

@@ -25,13 +25,33 @@ first and the **solution** (hidden until the reader clicks "Show solution") seco
 site/
   astro.config.mjs                 sidebar, KaTeX (unified processor), Vite fs.allow for ../
   scripts/copy-subjects.ts         copies subject PDFs into public/subjects/ (gitignored)
+  public/course-pdfs/               merged lecture PDFs linked from the Course pages
+  src/components/Search.astro       expandable Starlight search control
+  src/components/Footer.astro       footer and browser-local solution progress
+  src/components/CoursePdf.astro    embedded lecture PDF with a mobile open link
   src/components/SolutionFile.astro  shows one source file from the repo, read at build time
   src/components/Solution.astro      collapsible "Show solution" wrapper
   src/content/docs/
     index.mdx                      landing page (cards to each series/lab)
+    course/                         English lecture chapter pages
     td/series-0/                   index.mdx (overview) + exercise-1.mdx … exercise-4.mdx
     tp/lab-2/, tp/lab-4/           same structure
+    fr/course/                     French lecture chapter pages
 ```
+
+Solution progress is stored per browser profile in local storage; the static site has no account
+system, so progress does not sync across browsers or devices. English and French exercise pages
+share the same progress entry.
+
+## Course lecture pages
+
+The English and French pages under `src/content/docs/course/` and
+`src/content/docs/fr/course/` share six merged PDFs in `public/course-pdfs/`. Keep the files
+lowercase and hyphenated, named `chapter-0-revision.pdf` through
+`chapter-5-trees.pdf`, and preserve the chapter order in each page's `sidebar.order`. Use the
+`CoursePdf.astro` component for the desktop viewer, download link, and mobile "Open PDF" link.
+Keep the Course/Cours sidebar group before TD and TP, and list the chapters on both home pages and
+downloads pages. Link a chapter to TD/TP pages only where the subject clearly matches.
 
 ## How to add a TD series or a TP lab
 
